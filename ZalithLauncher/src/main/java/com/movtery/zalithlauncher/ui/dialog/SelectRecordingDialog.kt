@@ -1,7 +1,7 @@
 package com.movtery.zalithlauncher.ui.dialog
 
 import android.content.Context
-import androidx.core.content.ContextCompat
+import android.graphics.drawable.Drawable
 import androidx.recyclerview.widget.RecyclerView
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.feature.record.ScreenRecorder
@@ -17,8 +17,7 @@ class SelectRecordingDialog(
         setTitleText(R.string.record_start)
 
         val options = listOf(30, 60).flatMap { fps -> ScreenRecorder.QUALITIES.map { fps to it } }
-        val icon = ContextCompat.getDrawable(context, R.drawable.ic_setting_video)
-        val items = options.map { (fps, quality) -> FileItemBean("$fps FPS - ${quality.label}", icon) }
+        val items = options.map { (fps, quality) -> FileItemBean("$fps FPS - ${quality.label}", null as Drawable?) }
 
         FileRecyclerViewCreator(
             context,

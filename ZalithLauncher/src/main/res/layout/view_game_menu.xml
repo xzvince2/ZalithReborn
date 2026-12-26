@@ -5,15 +5,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/background_card"
-    android:padding="@dimen/_8sdp"
+    android:background="@drawable/background_menu_panel"
+    android:padding="@dimen/_14sdp"
     tools:ignore="UseSwitchCompatOrMaterialXml">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/TextAppearance.Material3.TitleMedium"
-        android:gravity="center_horizontal"
         android:text="@string/setting_category_game_menu"/>
 
     <ScrollView
@@ -30,22 +29,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textStyle="bold"
-                android:textColor="@color/black_or_white"
+                android:textColor="@color/background_menu_element"
                 android:text="@string/option_category_debug"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_1sdp"
-                android:background="@color/text_background_fill"/>
-
             <com.movtery.zalithlauncher.ui.view.AnimTextView
                 android:id="@+id/force_close"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:text="@string/option_force_close"
-                android:gravity="center_horizontal"
                 android:paddingVertical="@dimen/_12sdp"
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
@@ -55,9 +47,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:text="@string/record_start"
-                android:gravity="center_horizontal"
                 android:paddingVertical="@dimen/_12sdp"
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
@@ -67,9 +58,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:text="@string/option_log_out"
-                android:gravity="center_horizontal"
                 android:paddingVertical="@dimen/_12sdp"
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
@@ -79,25 +69,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:text="@string/option_send_custom_key"
-                android:gravity="center_horizontal"
                 android:paddingVertical="@dimen/_12sdp"
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_1sdp"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@color/text_background_fill"/>
-
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/open_memory_info_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:padding="@dimen/_8sdp"
                 app:ripple_for_relative="true">
 
@@ -125,7 +107,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:padding="@dimen/_8sdp"
                 app:ripple_for_relative="true">
 
@@ -153,7 +135,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:padding="@dimen/_8sdp"
                 app:ripple_for_relative="true">
 
@@ -180,9 +162,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:text="@string/perf_hud_items"
-                android:gravity="center_horizontal"
                 android:paddingVertical="@dimen/_12sdp"
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
@@ -287,9 +268,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:text="@string/custom_resolution"
-                android:gravity="center_horizontal"
                 android:paddingVertical="@dimen/_12sdp"
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
@@ -299,14 +279,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:textStyle="bold"
-                android:textColor="@color/black_or_white"
+                android:textColor="@color/background_menu_element"
                 android:text="@string/option_category_control"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_1sdp"
-                android:background="@color/text_background_fill"/>
-
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/control_opacity_layout"
                 android:layout_width="match_parent"
@@ -396,7 +370,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:padding="@dimen/_8sdp"
                 app:ripple_for_relative="true">
 
@@ -424,7 +398,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:padding="@dimen/_8sdp"
                 app:ripple_for_relative="true">
 
@@ -588,9 +562,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:text="@string/custom_mouse_title"
-                android:gravity="center_horizontal"
                 android:paddingVertical="@dimen/_12sdp"
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
@@ -600,9 +573,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:text="@string/replacement_customcontrol"
-                android:gravity="center_horizontal"
                 android:paddingVertical="@dimen/_12sdp"
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
@@ -612,9 +584,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:text="@string/option_edit_controls"
-                android:gravity="center_horizontal"
                 android:paddingVertical="@dimen/_12sdp"
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
@@ -624,21 +595,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:textStyle="bold"
-                android:textColor="@color/black_or_white"
+                android:textColor="@color/background_menu_element"
                 android:text="@string/setting_category_gyro_controls"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_1sdp"
-                android:textStyle="bold"
-                android:background="@color/text_background_fill"/>
-
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/enableGyro_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:padding="@dimen/_8sdp"
                 app:ripple_for_relative="true">
 
@@ -740,7 +704,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_8sdp"
-                    android:background="@drawable/background_item"
+                    android:background="@android:color/transparent"
                     android:padding="@dimen/_8sdp"
                     app:ripple_for_relative="true">
 
@@ -768,7 +732,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_8sdp"
-                    android:background="@drawable/background_item"
+                    android:background="@android:color/transparent"
                     android:padding="@dimen/_8sdp"
                     app:ripple_for_relative="true">
 
@@ -798,15 +762,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:textStyle="bold"
-                android:textColor="@color/black_or_white"
+                android:textColor="@color/background_menu_element"
                 android:text="@string/option_category_hotbar"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_1sdp"
-                android:textStyle="bold"
-                android:background="@color/text_background_fill"/>
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -817,7 +774,7 @@
                 android:id="@+id/hotbar_type"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_40sdp"
-                android:background="@drawable/background_item"
+                android:background="@android:color/transparent"
                 android:paddingVertical="@dimen/_12sdp"
                 android:paddingHorizontal="@dimen/padding_heavy"
                 app:spinner_arrow_tint="@color/primary_text"

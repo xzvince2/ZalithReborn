@@ -35,8 +35,6 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_4sdp"
-        android:background="@drawable/background_edit_box"
-        android:paddingHorizontal="@dimen/_8sdp"
         android:paddingVertical="@dimen/_4sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -55,16 +53,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/recyclerView" />
 
-    <ImageButton
+    <com.google.android.material.button.MaterialButton
+        style="@style/Widget.Material3.Button.TextButton"
         android:id="@+id/closeButton"
-        android:layout_width="@dimen/_18sdp"
-        android:layout_height="@dimen/_18sdp"
-        android:layout_marginEnd="@dimen/_12sdp"
-        android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/generic_close"
-        android:src="@drawable/ic_close"
-        app:layout_constraintBottom_toTopOf="@+id/messageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:text="@string/generic_close"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/titleView" />
+        app:layout_constraintTop_toBottomOf="@+id/optionSwitch" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

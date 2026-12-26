@@ -63,7 +63,8 @@
         app:layout_constraintStart_toStartOf="@+id/desc"
         app:layout_constraintEnd_toEndOf="@+id/desc"/>
 
-    <com.movtery.zalithlauncher.ui.view.AnimButton
+    <com.google.android.material.button.MaterialButton
+        style="@style/Widget.Material3.Button.TextButton"
         android:id="@+id/info_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

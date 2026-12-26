@@ -1,7 +1,7 @@
 package com.movtery.zalithlauncher.ui.dialog
 
 import android.content.Context
-import androidx.core.content.ContextCompat
+import android.graphics.drawable.Drawable
 import androidx.recyclerview.widget.RecyclerView
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.subassembly.filelist.FileItemBean
@@ -14,11 +14,9 @@ class SelectRecordingAudioDialog(
 
     override fun initDialog(recyclerView: RecyclerView) {
         setTitleText(R.string.record_audio_title)
-
-        val icon = ContextCompat.getDrawable(context, R.drawable.ic_setting_video)
         val items = mutableListOf(
-            FileItemBean(context.getString(R.string.record_audio_internal), icon),
-            FileItemBean(context.getString(R.string.record_audio_mic), icon)
+            FileItemBean(context.getString(R.string.record_audio_internal), null as Drawable?),
+            FileItemBean(context.getString(R.string.record_audio_mic), null as Drawable?)
         )
 
         FileRecyclerViewCreator(

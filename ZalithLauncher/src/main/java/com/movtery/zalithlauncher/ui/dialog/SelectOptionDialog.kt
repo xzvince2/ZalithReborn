@@ -1,8 +1,8 @@
 package com.movtery.zalithlauncher.ui.dialog
 
 import android.content.Context
+import android.graphics.drawable.Drawable
 import android.view.View
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.subassembly.filelist.FileItemBean
@@ -30,8 +30,7 @@ class SelectOptionDialog @JvmOverloads constructor(
             }
         }
 
-        val icon = ContextCompat.getDrawable(context, R.drawable.ic_setting_launcher)
-        val items = options.map { FileItemBean(it.toString(), icon) }
+        val items = options.map { FileItemBean(it.toString(), null as Drawable?) }
 
         FileRecyclerViewCreator(
             context,
