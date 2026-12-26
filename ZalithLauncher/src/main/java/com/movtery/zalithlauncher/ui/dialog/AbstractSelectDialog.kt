@@ -7,6 +7,7 @@ import android.widget.ImageView
 import com.movtery.zalithlauncher.R
 import androidx.recyclerview.widget.RecyclerView
 import com.movtery.zalithlauncher.databinding.DialogSelectItemBinding
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards
 
 abstract class AbstractSelectDialog(context: Context) : FullScreenDialog(context) {
     protected val binding = DialogSelectItemBinding.inflate(layoutInflater)
@@ -15,7 +16,7 @@ abstract class AbstractSelectDialog(context: Context) : FullScreenDialog(context
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         binding.closeButton.setOnClickListener { this.dismiss() }
-        //Rows are flat inside popups, the cards are only for full screens
+        //Rows are grouped cards, so they look tappable
         binding.recyclerView.addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
             override fun onChildViewAttachedToWindow(view: View) = styleRow(view)
             override fun onChildViewDetachedFromWindow(view: View) {}
@@ -24,7 +25,8 @@ abstract class AbstractSelectDialog(context: Context) : FullScreenDialog(context
     }
 
     protected open fun styleRow(view: View) {
-        view.background = null
+        val count = binding.recyclerView.adapter?.itemCount ?: 1
+        SegmentedCards.apply(view, binding.recyclerView.getChildAdapterPosition(view).coerceAtLeast(0), count)
         //Plain choices have no icon, don't leave a gap for one
         view.findViewById<ImageView>(R.id.image)?.takeIf { it.drawable == null }?.let { image ->
             image.layoutParams = image.layoutParams.apply { width = 0 }

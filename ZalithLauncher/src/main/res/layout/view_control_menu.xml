@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_8sdp">
 
-        <LinearLayout
+        <com.movtery.zalithlauncher.ui.layout.SegmentedLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
@@ -152,6 +152,7 @@
 
             <LinearLayout
                 android:id="@+id/snapping_distance_layout"
+                android:padding="@dimen/_8sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -239,7 +240,7 @@
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
 
-        </LinearLayout>
+        </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>
 
     </ScrollView>
 

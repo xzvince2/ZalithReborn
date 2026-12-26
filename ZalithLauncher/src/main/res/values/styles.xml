@@ -31,7 +31,14 @@
         <item name="android:textSize">@dimen/_12ssp</item>
     </style>
 
+    <!-- AlertDialog reads its list row layouts from this style -->
+    <style name="AppAlertDialogStyle" parent="MaterialAlertDialog.Material3">
+        <item name="singleChoiceItemLayout">@layout/dialog_list_single</item>
+        <item name="multiChoiceItemLayout">@layout/dialog_list_multi</item>
+    </style>
+
     <style name="AppMaterialDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/AppAlertDialogStyle</item>
         <item name="colorSurface">@color/dialog_background</item>
         <item name="colorSurfaceContainerHigh">@color/dialog_background</item>
         <item name="colorOnSurface">@color/primary_text</item>

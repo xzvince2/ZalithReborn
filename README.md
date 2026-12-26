@@ -16,7 +16,7 @@ A Minecraft: Java Edition launcher for Android. ZalithReborn is a community fork
 ## What's new in Reborn
 
 - Newer Minecraft versions, including 26.x (SDL3)
-- Material 3 Expressive UI with color themes and AMOLED black
+- Material 3 Expressive UI with color themes
 - Kopper Zink and MobileGL renderers, custom GPU drivers, force OpenGL/Vulkan
 - Cleanroom loader, loader/version changes per instance, modpack export
 - Quick download for mods, resource packs and shaders
@@ -30,8 +30,8 @@ A Minecraft: Java Edition launcher for Android. ZalithReborn is a community fork
 | Light | Dark |
 |---|---|
 | ![Light](.github/images/home_light.jpg) | ![Dark](.github/images/home_dark.jpg) |
-| **AMOLED** | **In game** |
-| ![AMOLED](.github/images/home_amoled.jpg) | ![In game](.github/images/game.jpg) |
+| **In game** | |
+| ![In game](.github/images/game.jpg) | |
 
 ## License
 

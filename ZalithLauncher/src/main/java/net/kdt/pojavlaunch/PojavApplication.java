@@ -86,13 +86,17 @@ public class PojavApplication extends Application {
 
 		//设置主题
 		String launcherTheme = AllSettings.getLauncherTheme().getValue();
+		//The AMOLED theme was removed, its users get the dark one
+		if ("amoled".equals(launcherTheme)) {
+			launcherTheme = "dark";
+			AllSettings.getLauncherTheme().put(launcherTheme).save();
+		}
 		if (!Objects.equals(launcherTheme, "system")) {
 			switch (launcherTheme) {
 				case "light" :
 					AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
 					break;
 				case "dark" :
-				case "amoled" :
 					AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
 					break;
 			}

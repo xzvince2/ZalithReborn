@@ -7,6 +7,7 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
+import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.databinding.DialogRendererOptionsBinding
 import com.movtery.zalithlauncher.plugins.renderer.ApkRendererPlugin
 import com.movtery.zalithlauncher.plugins.renderer.RendererOption
@@ -67,6 +68,12 @@ class RendererOptionsDialog(
                 config.put(option.key, entry)
             }
             writer
+        }
+
+        val padding = activity.resources.getDimensionPixelSize(R.dimen._8sdp)
+        for (index in 0 until layout.childCount) {
+            val row = layout.getChildAt(index)
+            if (row.isClickable) row.setPadding(padding, padding, padding, padding)
         }
 
         binding.closeButton.setOnClickListener { dismiss() }

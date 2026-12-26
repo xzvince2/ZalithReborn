@@ -17,15 +17,13 @@ class LocaleHelper(context: Context) : ContextWrapper(context) {
             Settings.refreshSettings()
 
             LauncherPreferences.loadPreferences()
-            val amoled = AllSettings.launcherTheme.getValue() == "amoled"
             //The order matches the values-mnc99x folders
             val accent = listOf("dynamic", "velvet", "amethyst", "ocean", "forest", "sunset").indexOf(AllSettings.launcherAccent.getValue())
-            if (!amoled && accent < 0) return LocaleHelper(context)
+            if (accent < 0) return LocaleHelper(context)
             //Only the overridden fields are set, everything else follows the system
             val override = Configuration().apply {
                 fontScale = 0f
-                if (amoled) mcc = 999
-                if (accent >= 0) mnc = 990 + accent
+                mnc = 990 + accent
             }
             return LocaleHelper(context.createConfigurationContext(override))
         }

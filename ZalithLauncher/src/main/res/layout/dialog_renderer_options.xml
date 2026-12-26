@@ -27,7 +27,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/title_view">
 
-        <LinearLayout
+        <com.movtery.zalithlauncher.ui.layout.SegmentedLayout
             android:id="@+id/content_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_8sdp">
 
-        <LinearLayout
+        <com.movtery.zalithlauncher.ui.layout.SegmentedLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
@@ -168,6 +168,12 @@
                 android:paddingHorizontal="@dimen/_8sdp"
                 app:ripple_for_text="true"/>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_8sdp">
+
             <TextView
                 android:id="@+id/perf_hud_opacity_label"
                 android:layout_width="match_parent"
@@ -179,9 +185,11 @@
                 android:id="@+id/perf_hud_opacity"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
+            </LinearLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/resolution_scaler_layout"
+                android:padding="@dimen/_8sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -283,6 +291,7 @@
                 android:text="@string/option_category_control"/>
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/control_opacity_layout"
+                android:padding="@dimen/_8sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -423,6 +432,7 @@
 
             <LinearLayout
                 android:id="@+id/timeLongPressTrigger_layout"
+                android:padding="@dimen/_8sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -491,6 +501,7 @@
 
             <LinearLayout
                 android:id="@+id/mouse_speed_layout"
+                android:padding="@dimen/_8sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -627,6 +638,7 @@
 
             <LinearLayout
                 android:id="@+id/gyro_layout"
+                android:padding="@dimen/_8sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -764,6 +776,12 @@
                 android:textStyle="bold"
                 android:textColor="@color/background_menu_element"
                 android:text="@string/option_category_hotbar"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_8sdp">
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -781,9 +799,11 @@
                 app:spinner_item_height="@dimen/_40sdp"
                 app:spinner_popup_max_height="@dimen/_240sdp"
                 app:spinner_popup_background="@drawable/background_edit_box" />
+            </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/hotbar_width_layout"
+                android:padding="@dimen/_8sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -851,6 +871,7 @@
 
             <LinearLayout
                 android:id="@+id/hotbar_height_layout"
+                android:padding="@dimen/_8sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -916,7 +937,7 @@
 
             </LinearLayout>
 
-        </LinearLayout>
+        </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>
 
     </ScrollView>
 
