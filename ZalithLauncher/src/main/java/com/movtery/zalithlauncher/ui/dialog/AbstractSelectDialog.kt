@@ -26,9 +26,8 @@ abstract class AbstractSelectDialog(context: Context) : FullScreenDialog(context
     protected open fun styleRow(view: View) {
         view.background = null
         //Plain choices have no icon, don't leave a gap for one
-        view.findViewById<ImageView>(R.id.image)?.let { image ->
-            val width = if (image.drawable == null) 0 else context.resources.getDimensionPixelSize(R.dimen._18sdp)
-            image.layoutParams = image.layoutParams.apply { this.width = width }
+        view.findViewById<ImageView>(R.id.image)?.takeIf { it.drawable == null }?.let { image ->
+            image.layoutParams = image.layoutParams.apply { width = 0 }
         }
     }
 
