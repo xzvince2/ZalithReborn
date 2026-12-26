@@ -2,8 +2,10 @@ package com.movtery.zalithlauncher.ui.dialog
 
 import android.content.Context
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.View
 import android.widget.ImageView
+import android.widget.TextView
 import com.movtery.zalithlauncher.R
 import androidx.recyclerview.widget.RecyclerView
 import com.movtery.zalithlauncher.databinding.DialogSelectItemBinding
@@ -27,6 +29,11 @@ abstract class AbstractSelectDialog(context: Context) : FullScreenDialog(context
     protected open fun styleRow(view: View) {
         val count = binding.recyclerView.adapter?.itemCount ?: 1
         SegmentedCards.apply(view, binding.recyclerView.getChildAdapterPosition(view).coerceAtLeast(0), count)
+        //Tall rows with large text
+        view.findViewById<TextView>(R.id.name)?.let { name ->
+            name.setTextSize(TypedValue.COMPLEX_UNIT_PX, context.resources.getDimension(R.dimen._13ssp))
+            view.layoutParams = view.layoutParams.apply { height = context.resources.getDimensionPixelSize(R.dimen._50sdp) }
+        }
         //Plain choices have no icon, don't leave a gap for one
         view.findViewById<ImageView>(R.id.image)?.takeIf { it.drawable == null }?.let { image ->
             image.layoutParams = image.layoutParams.apply { width = 0 }

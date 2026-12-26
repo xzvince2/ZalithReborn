@@ -3,9 +3,9 @@
     android:id="@android:id/text1"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="@dimen/_40sdp"
+    android:minHeight="@dimen/_50sdp"
     android:gravity="center_vertical"
     android:drawableStart="?android:attr/listChoiceIndicatorSingle"
     android:drawablePadding="@dimen/_10sdp"
     android:textColor="?attr/colorOnSurface"
-    android:textSize="@dimen/_12sdp" />
+    android:textSize="@dimen/_13ssp" />

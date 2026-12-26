@@ -70,10 +70,13 @@ class RendererOptionsDialog(
             writer
         }
 
-        val padding = activity.resources.getDimensionPixelSize(R.dimen._8sdp)
+        val padding = activity.resources.getDimensionPixelSize(R.dimen._14sdp)
         for (index in 0 until layout.childCount) {
             val row = layout.getChildAt(index)
-            if (row.isClickable) row.setPadding(padding, padding, padding, padding)
+            if (row.isClickable) {
+                row.setPadding(padding, padding, padding, padding)
+                row.minimumHeight = activity.resources.getDimensionPixelSize(R.dimen._50sdp)
+            }
         }
 
         binding.closeButton.setOnClickListener { dismiss() }

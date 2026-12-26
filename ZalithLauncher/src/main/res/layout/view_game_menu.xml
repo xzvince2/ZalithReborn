@@ -32,58 +32,68 @@
                 android:textColor="@color/background_menu_element"
                 android:text="@string/option_category_debug"/>
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/force_close"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/option_force_close"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/screen_record"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/record_start"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/log_output"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/option_log_out"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/send_custom_key"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/option_send_custom_key"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:minHeight="@dimen/_50sdp"
                 android:id="@+id/open_memory_info_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 app:ripple_for_relative="true">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:id="@+id/open_memory_info_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -103,15 +113,17 @@
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:minHeight="@dimen/_50sdp"
                 android:id="@+id/open_fps_info_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 app:ripple_for_relative="true">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:id="@+id/open_fps_info_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -131,15 +143,17 @@
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:minHeight="@dimen/_50sdp"
                 android:id="@+id/perf_hud_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 app:ripple_for_relative="true">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
@@ -158,23 +172,26 @@
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/perf_hud_items"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/perf_hud_items"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/_8sdp">
+                android:padding="@dimen/_14sdp">
 
             <TextView
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/perf_hud_opacity_label"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -189,13 +206,14 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/resolution_scaler_layout"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:orientation="vertical">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="@string/setting_resolution_scaler_title"
@@ -205,6 +223,7 @@
                     app:layout_constraintEnd_toStartOf="@id/resolution_scaler_preview"/>
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:id="@+id/resolution_scaler_preview"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -258,6 +277,7 @@
                         tools:ignore="HardcodedText" />
 
                     <TextView
+                android:textSize="@dimen/_13ssp"
                         android:id="@+id/resolution_scaler_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -272,14 +292,16 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/custom_resolution"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/custom_resolution"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <TextView
@@ -291,13 +313,14 @@
                 android:text="@string/option_category_control"/>
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/control_opacity_layout"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:orientation="vertical">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="@string/control_opacity_title"
@@ -307,6 +330,7 @@
                     app:layout_constraintEnd_toStartOf="@id/control_opacity_preview"/>
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:id="@+id/control_opacity_preview"
                     android:visibility="invisible"
                     android:layout_width="wrap_content"
@@ -361,6 +385,7 @@
                         tools:ignore="HardcodedText" />
 
                     <TextView
+                android:textSize="@dimen/_13ssp"
                         android:id="@+id/control_opacity_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -375,15 +400,17 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:minHeight="@dimen/_50sdp"
                 android:id="@+id/disableGestures_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 app:ripple_for_relative="true">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:id="@+id/disableGestures_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -403,15 +430,17 @@
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:minHeight="@dimen/_50sdp"
                 android:id="@+id/disableDoubleTap_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 app:ripple_for_relative="true">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:id="@+id/disableDoubleTap_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -432,13 +461,14 @@
 
             <LinearLayout
                 android:id="@+id/timeLongPressTrigger_layout"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:orientation="vertical">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/setting_longpress_trigger_title"/>
@@ -486,6 +516,7 @@
                         tools:ignore="HardcodedText" />
 
                     <TextView
+                android:textSize="@dimen/_13ssp"
                         android:id="@+id/timeLongPressTrigger_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -501,13 +532,14 @@
 
             <LinearLayout
                 android:id="@+id/mouse_speed_layout"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:orientation="vertical">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/mouse_settings_speed_name"/>
@@ -555,6 +587,7 @@
                         tools:ignore="HardcodedText" />
 
                     <TextView
+                android:textSize="@dimen/_13ssp"
                         android:id="@+id/mouse_speed_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -569,36 +602,42 @@
             </LinearLayout>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/custom_mouse"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/custom_mouse_title"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/replacement_customcontrol"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/replacement_customcontrol"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/edit_control"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/option_edit_controls"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <TextView
@@ -609,15 +648,17 @@
                 android:textColor="@color/background_menu_element"
                 android:text="@string/setting_category_gyro_controls"/>
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:minHeight="@dimen/_50sdp"
                 android:id="@+id/enableGyro_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 app:ripple_for_relative="true">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:id="@+id/enableGyro_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -638,7 +679,7 @@
 
             <LinearLayout
                 android:id="@+id/gyro_layout"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -651,6 +692,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                android:textSize="@dimen/_13ssp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/setting_gyro_sensitivity_title"/>
@@ -698,6 +740,7 @@
                             tools:ignore="HardcodedText" />
 
                         <TextView
+                android:textSize="@dimen/_13ssp"
                             android:id="@+id/gyro_sensitivity_value"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -712,15 +755,17 @@
                 </LinearLayout>
 
                 <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:minHeight="@dimen/_50sdp"
                     android:id="@+id/gyroInvertX_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_8sdp"
                     android:background="@android:color/transparent"
-                    android:padding="@dimen/_8sdp"
+                    android:padding="@dimen/_14sdp"
                     app:ripple_for_relative="true">
 
                     <TextView
+                android:textSize="@dimen/_13ssp"
                         android:id="@+id/gyroInvertX_title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -740,15 +785,17 @@
                 </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
                 <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:minHeight="@dimen/_50sdp"
                     android:id="@+id/gyroInvertY_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_8sdp"
                     android:background="@android:color/transparent"
-                    android:padding="@dimen/_8sdp"
+                    android:padding="@dimen/_14sdp"
                     app:ripple_for_relative="true">
 
                     <TextView
+                android:textSize="@dimen/_13ssp"
                         android:id="@+id/gyroInvertY_title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -780,15 +827,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/_8sdp">
+                android:padding="@dimen/_14sdp">
 
             <TextView
+                android:textSize="@dimen/_13ssp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:text="@string/option_hotbar_type"/>
 
             <com.skydoves.powerspinner.PowerSpinnerView
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/hotbar_type"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_40sdp"
@@ -803,13 +852,14 @@
 
             <LinearLayout
                 android:id="@+id/hotbar_width_layout"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:orientation="vertical">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/option_hotbar_width"/>
@@ -856,6 +906,7 @@
                         tools:ignore="HardcodedText" />
 
                     <TextView
+                android:textSize="@dimen/_13ssp"
                         android:id="@+id/hotbar_width_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -871,13 +922,14 @@
 
             <LinearLayout
                 android:id="@+id/hotbar_height_layout"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:orientation="vertical">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/option_hotbar_height"/>
@@ -924,6 +976,7 @@
                         tools:ignore="HardcodedText" />
 
                     <TextView
+                android:textSize="@dimen/_13ssp"
                         android:id="@+id/hotbar_height_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

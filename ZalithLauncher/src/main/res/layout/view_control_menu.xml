@@ -32,36 +32,42 @@
                 android:textColor="@color/background_menu_element"
                 android:text="@string/option_edit_controls"/>
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/add_button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/customctrl_addbutton"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/add_drawer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/customctrl_addbutton_drawer"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/add_joystick"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/customctrl_addbutton_joystick"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <TextView
@@ -72,47 +78,55 @@
                 android:textColor="@color/background_menu_element"
                 android:text="@string/generic_save"/>
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/load"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/generic_load"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/save"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/generic_save"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/save_and_exit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/global_save_and_exit"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/save_and_export"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/customctrl_export"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <TextView
@@ -123,15 +137,17 @@
                 android:textColor="@color/background_menu_element"
                 android:text="@string/pedit_control"/>
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:minHeight="@dimen/_50sdp"
                 android:id="@+id/snapping_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 app:ripple_for_relative="true">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:id="@+id/snapping_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -152,13 +168,14 @@
 
             <LinearLayout
                 android:id="@+id/snapping_distance_layout"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_14sdp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:orientation="vertical">
 
                 <TextView
+                android:textSize="@dimen/_13ssp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/controls_settings_button_snapping_distance"/>
@@ -205,6 +222,7 @@
                         tools:ignore="HardcodedText" />
 
                     <TextView
+                android:textSize="@dimen/_13ssp"
                         android:id="@+id/snapping_distance_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -219,25 +237,29 @@
             </LinearLayout>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/select_default"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/customctrl_selectdefault"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/exit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
                 android:text="@string/customctrl_editor_exit"
-                android:paddingVertical="@dimen/_12sdp"
-                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
         </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>
