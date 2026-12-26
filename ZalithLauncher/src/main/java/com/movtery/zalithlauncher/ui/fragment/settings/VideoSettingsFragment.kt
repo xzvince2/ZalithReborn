@@ -1,5 +1,8 @@
 package com.movtery.zalithlauncher.ui.fragment.settings
 
+import android.content.Context
+import com.movtery.zalithlauncher.ui.dialog.SelectOptionDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.net.Uri
@@ -169,16 +172,8 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
 
         binding.driverImport.setOnClickListener { openDriverLauncher.launch("zip") }
 
-        val driverNames = DriverPluginManager.getDriverNameList().toTypedArray()
-        ListSettingsWrapper(
-            context,
-            AllSettings.driver,
-            binding.driverLayout,
-            binding.driverTitle,
-            binding.driverValue,
-            driverNames,
-            driverNames
-        )
+        bindDriverList(context)
+        binding.driverRemove.setOnClickListener { showRemoveDriverDialog(context) }
 
         binding.driverDownload.setOnClickListener { ZHTools.openLink(context, UrlManager.URL_FCL_DRIVER_PLUGIN) }
 
@@ -317,5 +312,39 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
 
             return "$previewWidth x $previewHeight"
         }
+    }
+
+    private fun bindDriverList(context: Context) {
+        val driverNames = DriverPluginManager.getDriverNameList().toTypedArray()
+        ListSettingsWrapper(
+            context,
+            AllSettings.driver,
+            binding.driverLayout,
+            binding.driverTitle,
+            binding.driverValue,
+            driverNames,
+            driverNames
+        )
+    }
+
+    private fun showRemoveDriverDialog(context: Context) {
+        val names = DriverPluginManager.getImportedNameList()
+        if (names.isEmpty()) {
+            Toast.makeText(context, R.string.setting_driver_remove_none, Toast.LENGTH_SHORT).show()
+            return
+        }
+        SelectOptionDialog(context, R.string.setting_driver_remove, names.toTypedArray<CharSequence>(), { index ->
+            val name = names[index]
+            MaterialAlertDialogBuilder(context)
+                .setTitle(R.string.setting_driver_remove)
+                .setMessage(context.getString(R.string.setting_driver_remove_confirm, name))
+                .setPositiveButton(R.string.generic_delete) { _, _ ->
+                    DriverPluginManager.removeImported(name)
+                    if (AllSettings.driver.getValue() == name) AllSettings.driver.reset()
+                    bindDriverList(context)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }).show()
     }
 }

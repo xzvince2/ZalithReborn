@@ -773,4 +773,7 @@
     <string name="perf_hud_battery_temp">Battery temperature</string>
     <string name="perf_hud_fps">FPS</string>
     <string name="perf_hud_opacity">Performance bar background: %d%%</string>
+    <string name="setting_driver_remove">Remove driver</string>
+    <string name="setting_driver_remove_confirm">Delete the imported driver %s?</string>
+    <string name="setting_driver_remove_none">There are no imported drivers to remove</string>
 </resources>

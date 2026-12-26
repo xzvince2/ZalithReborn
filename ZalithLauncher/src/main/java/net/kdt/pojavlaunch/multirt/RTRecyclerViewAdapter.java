@@ -18,6 +18,7 @@ import com.movtery.zalithlauncher.R;
 import com.movtery.zalithlauncher.setting.AllSettings;
 import com.movtery.zalithlauncher.task.Task;
 import com.movtery.zalithlauncher.ui.dialog.SelectRuntimeDialog;
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards;
 import com.movtery.zalithlauncher.utils.runtime.RuntimeSelectedListener;
 
 import net.kdt.pojavlaunch.Architecture;
@@ -63,6 +64,7 @@ public class RTRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.Vie
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+        SegmentedCards.apply(holder.itemView, position, getItemCount());
         if (getItemViewType(position) == TYPE_MODE_EDIT) {
             ((RTEditViewHolder) holder).bindRuntime(mData.get(position), position);
         } else {

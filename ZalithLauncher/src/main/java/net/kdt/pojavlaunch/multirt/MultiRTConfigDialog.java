@@ -39,6 +39,8 @@ public class MultiRTConfigDialog {
         mDialogView.setLayoutManager(new LinearLayoutManager(activity, LinearLayoutManager.VERTICAL, false));
         RTRecyclerViewAdapter adapter = new RTRecyclerViewAdapter(MultiRTUtils.getRuntimes());
         mDialogView.setAdapter(adapter);
+        int side = activity.getResources().getDimensionPixelSize(R.dimen._14sdp);
+        mDialogView.setPadding(side, 0, side, 0);
 
         mDialog = new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.multirt_config_title)

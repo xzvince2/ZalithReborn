@@ -32,7 +32,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/checkLibraries_title"
@@ -43,7 +43,7 @@
                     android:layout_toStartOf="@+id/checkLibraries"
                     android:text="@string/setting_check_libraries_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -70,7 +70,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/verifyManifest_title"
@@ -81,7 +81,7 @@
                     android:layout_toStartOf="@+id/verifyManifest"
                     android:text="@string/setting_verify_manifest_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -108,7 +108,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/resourceImageCache_title"
@@ -119,7 +119,7 @@
                     android:layout_toStartOf="@+id/resourceImageCache"
                     android:text="@string/setting_resource_image_cache_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -145,7 +145,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/addFullResourceName_title"
@@ -156,7 +156,7 @@
                     android:layout_toStartOf="@+id/addFullResourceName"
                     android:text="@string/setting_resource_full_name_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -183,7 +183,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/downloadSource_title"
@@ -193,7 +193,7 @@
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_download_source_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -231,7 +231,7 @@
                     android:layout_marginTop="@dimen/_12sdp"
                     android:text="@string/setting_max_download_threads_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -289,7 +289,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/launcherTheme_title"
@@ -299,7 +299,7 @@
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_launcher_theme"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -317,7 +317,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/launcherAccent_title"
@@ -327,7 +327,7 @@
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_launcher_accent"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -345,7 +345,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/custom_background_title"
@@ -355,7 +355,7 @@
                     android:layout_alignParentEnd="true"
                     android:text="@string/custom_background_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -373,7 +373,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/animation_title"
@@ -384,7 +384,7 @@
                     android:layout_toStartOf="@+id/animation"
                     android:text="@string/setting_animation_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -422,7 +422,7 @@
                     android:layout_marginTop="@dimen/_12sdp"
                     android:text="@string/setting_animation_speed_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -473,7 +473,7 @@
                     android:layout_marginTop="@dimen/_12sdp"
                     android:text="@string/setting_page_opacity_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -531,7 +531,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/enableLogOutput_title"
@@ -542,7 +542,7 @@
                     android:layout_toStartOf="@+id/enableLogOutput"
                     android:text="@string/setting_enable_log_output_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -568,7 +568,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/quitLauncher_title"
@@ -579,7 +579,7 @@
                     android:layout_toStartOf="@+id/quitLauncher"
                     android:text="@string/setting_quit_launcher_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -606,7 +606,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/clean_up_cache_title"
@@ -616,7 +616,7 @@
                     android:layout_alignParentEnd="true"
                     android:text="@string/clear_up_cache"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -634,7 +634,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/check_update_title"
@@ -644,7 +644,7 @@
                     android:layout_alignParentEnd="true"
                     android:text="@string/update"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -662,7 +662,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/acceptPreReleaseUpdates_title"
@@ -673,7 +673,7 @@
                     android:layout_toStartOf="@+id/acceptPreReleaseUpdates"
                     android:text="@string/setting_accept_pre_release_updates_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -700,7 +700,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/notification_permission_request_title"
@@ -711,7 +711,7 @@
                     android:layout_toStartOf="@+id/notification_permission_request"
                     android:text="@string/setting_ask_for_notification_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView

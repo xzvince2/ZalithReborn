@@ -52,6 +52,15 @@ object DriverPluginManager {
         }.onFailure { Log.w("DriverPluginManager", "Skipped driver in $directory", it) }
     }
 
+    /** Drivers imported from a zip. Plugin apps are removed by uninstalling them */
+    fun getImportedNameList(): List<String> = driverList.filter { it.directory != null }.map { it.driver }
+
+    fun removeImported(name: String) {
+        val driver = driverList.find { it.driver == name && it.directory != null } ?: return
+        File(driver.directory!!).deleteRecursively()
+        driverList.remove(driver)
+    }
+
     /** Imports an adrenotools-format driver zip (meta.json and the library). Returns success */
     fun importDriver(context: Context, zip: File): Boolean = runCatching {
         val directory = File(File(context.filesDir, IMPORT_DIR), zip.nameWithoutExtension)

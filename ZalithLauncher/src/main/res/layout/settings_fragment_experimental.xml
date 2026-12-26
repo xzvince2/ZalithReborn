@@ -32,7 +32,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/dump_shaders_title"
@@ -43,7 +43,7 @@
                     android:layout_toStartOf="@+id/dump_shaders"
                     android:text="@string/setting_shader_dump_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -69,7 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_12sdp">
+                android:padding="@dimen/_16sdp">
 
                 <TextView
                     android:id="@+id/bigCoreAffinity_title"
@@ -80,7 +80,7 @@
                     android:layout_toStartOf="@+id/bigCoreAffinity"
                     android:text="@string/setting_force_big_core_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -135,7 +135,7 @@
                     android:layout_marginTop="@dimen/_12sdp"
                     android:text="@string/setting_touch_controller_vibrate_duration_title"
                     android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_13ssp"
+                    android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
