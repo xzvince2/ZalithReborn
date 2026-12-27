@@ -144,6 +144,23 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
             renderers.rendererIdentifier.toTypedArray()
         )
 
+        ListSettingsWrapper(
+            context,
+            AllSettings.performancePreset,
+            binding.performancePresetLayout,
+            binding.performancePresetTitle,
+            binding.performancePresetValue,
+            arrayOf(
+                getString(R.string.generic_default),
+                getString(R.string.performance_preset_very_low),
+                getString(R.string.performance_preset_low),
+                getString(R.string.performance_preset_mid),
+                getString(R.string.performance_preset_high),
+                getString(R.string.performance_preset_very_high)
+            ),
+            arrayOf("default", "very_low", "low", "mid", "high", "very_high")
+        )
+
         binding.rendererDownload.setOnClickListener { ZHTools.openLink(context, UrlManager.URL_FCL_RENDERER_PLUGIN) }
 
         rendererWrapper.onValueChanged = { updateRendererOptionsVisibility() }

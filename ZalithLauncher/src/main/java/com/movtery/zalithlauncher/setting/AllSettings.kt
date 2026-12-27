@@ -26,6 +26,9 @@ class AllSettings {
         val keepAspectRatio = BooleanSettingUnit("keepAspectRatio", false)
 
         @JvmStatic
+        val performancePreset = StringSettingUnit("performancePreset", "default")
+
+        @JvmStatic
         val renderer = StringSettingUnit("renderer", "opengles2")
 
         @JvmStatic

@@ -139,6 +139,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         if (AllSettings.getAutoSetGameLanguage().getValue()) {
             ProfileLanguageSelector.setGameLanguage(minecraftVersion, AllSettings.getGameLanguageOverridden().getValue());
         }
+        com.movtery.zalithlauncher.feature.PerformancePreset.apply();
 
         Intent gameServiceIntent = new Intent(this, GameService.class);
         // Start the service a bit early

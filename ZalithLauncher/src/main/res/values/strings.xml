@@ -420,6 +420,13 @@
     <string name="setting_category_experimental">Experimental Settings</string>
     <string name="setting_category_experimental_patches">Experimental Patches</string>
     <string name="setting_category_support">External Support</string>
+    <string name="setting_performance_preset_title">Performance Preset</string>
+    <string name="setting_performance_preset_desc">Sets Minecraft\'s video options at every launch. Default leaves them as they are.</string>
+    <string name="performance_preset_very_low">Very low</string>
+    <string name="performance_preset_low">Low</string>
+    <string name="performance_preset_mid">Mid</string>
+    <string name="performance_preset_high">High</string>
+    <string name="performance_preset_very_high">Very high</string>
     <string name="setting_renderer_title">Renderer</string>
     <string name="setting_renderer_from_plugins">From %s Plugin</string>
     <string name="setting_renderer_local_import_title">Local Renderer Import</string>
@@ -767,7 +774,7 @@
     <string name="file_editor_next">Next</string>
     <string name="version_config_ram_custom">Amount in MB. 0 follows the launcher setting.</string>
     <string name="version_config_ram_title">Memory for this instance (MB)</string>
-    <string name="version_config_ram_desc">Leave empty to use the launcher setting. Device total: %1$d MB</string>
+    <string name="version_config_ram_desc">Default follows the launcher setting. Device total: %1$d MB</string>
     <string name="version_manager_export">Export modpack</string>
     <string name="version_manager_export_done">Exported: %1$d files linked, %2$d bundled</string>
     <string name="version_manager_export_offline">Could not reach the platform, so mods are bundled inside the pack</string>
