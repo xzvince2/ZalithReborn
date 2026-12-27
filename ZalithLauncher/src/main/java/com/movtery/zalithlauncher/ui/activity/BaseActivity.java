@@ -1,5 +1,10 @@
 package com.movtery.zalithlauncher.ui.activity;
 
+import android.view.View;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import com.movtery.zalithlauncher.utils.anim.Overscroll;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -34,6 +39,12 @@ public abstract class BaseActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(new FragmentManager.FragmentLifecycleCallbacks() {
+            @Override
+            public void onFragmentViewCreated(@NonNull FragmentManager fm, @NonNull Fragment f, @NonNull View v, @Nullable Bundle state) {
+                Overscroll.install(v);
+            }
+        }, true);
         LocaleHelper.Companion.setLocale(this);
         Tools.setFullscreen(this);
         Tools.updateWindowSize(this);
@@ -99,5 +110,11 @@ public abstract class BaseActivity extends AppCompatActivity {
     private void checkStoragePermissions() {
         //检查所有文件管理权限
         StoragePermissionsUtils.checkPermissions(this);
+    }
+
+    @Override
+    public void onContentChanged() {
+        super.onContentChanged();
+        Overscroll.install(getWindow().getDecorView());
     }
 }

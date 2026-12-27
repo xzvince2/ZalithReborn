@@ -106,6 +106,17 @@ class ControlSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fra
             "%"
         )
 
+        SeekBarSettingsWrapper(
+            context,
+            AllSettings.cameraSensitivity,
+            binding.camerasensitivityLayout,
+            binding.camerasensitivityTitle,
+            binding.camerasensitivitySummary,
+            binding.camerasensitivityValue,
+            binding.camerasensitivity,
+            "%"
+        )
+
         SwitchSettingsWrapper(
             context,
             AllSettings.virtualMouseStart,

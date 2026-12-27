@@ -601,6 +601,77 @@
 
             </LinearLayout>
 
+            <LinearLayout
+                android:id="@+id/camera_sensitivity_layout"
+                android:padding="@dimen/_14sdp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:orientation="vertical">
+
+                <TextView
+                android:textSize="@dimen/_13ssp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/setting_camera_sensitivity_title"/>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/camera_sensitivity_remove"
+                        android:layout_width="@dimen/_16sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:layout_marginEnd="@dimen/_4sdp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:gravity="center_horizontal"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:text="-"
+                        android:textSize="@dimen/_16sdp"
+                        tools:ignore="HardcodedText" />
+
+                    <SeekBar
+                        android:id="@+id/camera_sensitivity"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@id/camera_sensitivity_remove"
+                        android:layout_toStartOf="@id/camera_sensitivity_add"
+                        android:max="500"
+                        android:min="10"/>
+
+                    <TextView
+                        android:id="@+id/camera_sensitivity_add"
+                        android:layout_width="@dimen/_16sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_4sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/camera_sensitivity_value"
+                        android:gravity="center_horizontal"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:text="+"
+                        android:textSize="@dimen/_16sdp"
+                        tools:ignore="HardcodedText" />
+
+                    <TextView
+                android:textSize="@dimen/_13ssp"
+                        android:id="@+id/camera_sensitivity_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_8sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentEnd="true"
+                        android:background="@drawable/background_text"
+                        tools:text="0"/>
+
+                </RelativeLayout>
+
+            </LinearLayout>
+
             <com.movtery.zalithlauncher.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"

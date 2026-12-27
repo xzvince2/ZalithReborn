@@ -81,6 +81,9 @@ class AllSettings {
         val mouseSpeed = IntSettingUnit("mousespeed", 100)
 
         @JvmStatic
+        val cameraSensitivity = IntSettingUnit("cameraSensitivity", 100)
+
+        @JvmStatic
         val virtualMouseStart = BooleanSettingUnit("mouse_start", true)
 
         @JvmStatic

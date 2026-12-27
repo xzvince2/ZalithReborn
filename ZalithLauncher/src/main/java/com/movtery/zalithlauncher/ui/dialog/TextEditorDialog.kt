@@ -1,5 +1,9 @@
 package com.movtery.zalithlauncher.ui.dialog
 
+import com.google.android.material.button.MaterialButton
+import android.widget.FrameLayout
+import android.graphics.drawable.GradientDrawable
+import android.content.res.ColorStateList
 import android.app.Dialog
 import android.content.Context
 import android.graphics.Typeface
@@ -31,6 +35,7 @@ class TextEditorDialog(context: Context, private val file: File) : Dialog(contex
     private lateinit var editor: CodeEditor
     private var savedText = ""
     private lateinit var root: LinearLayout
+    private lateinit var editorCard: FrameLayout
     private lateinit var toolbar: LinearLayout
     private lateinit var searchBar: LinearLayout
     private lateinit var searchInput: EditText
@@ -107,16 +112,25 @@ class TextEditorDialog(context: Context, private val file: File) : Dialog(contex
             }
         }
 
+        editorCard = FrameLayout(context).apply {
+            setPadding(dp(8), dp(8), dp(8), dp(8))
+            clipToOutline = true
+            addView(editor, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        }
+
         root = LinearLayout(context).apply {
+            setPadding(dp(8), dp(8), dp(8), dp(8))
             orientation = LinearLayout.VERTICAL
             addView(toolbar, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
             addView(searchBar, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-            addView(editor, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+            addView(editorCard, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f).apply { topMargin = dp(6) })
         }
         setContentView(root)
         applyTheme(preferences.getBoolean(KEY_DARK, true))
 
         window?.apply {
+            setBackgroundDrawable(null)
+            decorView.setPadding(0, 0, 0, 0)
             setLayout(MATCH_PARENT, MATCH_PARENT)
             setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         }
@@ -124,16 +138,25 @@ class TextEditorDialog(context: Context, private val file: File) : Dialog(contex
         setOnDismissListener { editor.release() }
     }
 
+    private fun dp(value: Int) = (value * context.resources.displayMetrics.density).toInt()
+
+    private fun rounded(color: Int, radius: Int) = GradientDrawable().apply {
+        setColor(color)
+        cornerRadius = dp(radius).toFloat()
+    }
+
     private fun LinearLayout.addButton(textId: Int, onClick: () -> Unit): Button {
-        val button = Button(context, null, android.R.attr.borderlessButtonStyle).apply {
+        val button = MaterialButton(context).apply {
             setText(textId)
             isAllCaps = false
             minWidth = 0
             minimumWidth = 0
-            setPadding(20, 0, 20, 0)
+            insetTop = 0
+            insetBottom = 0
+            setPadding(dp(14), 0, dp(14), 0)
             setOnClickListener { onClick() }
         }
-        addView(button, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        addView(button, LinearLayout.LayoutParams(WRAP_CONTENT, dp(40)).apply { marginStart = dp(4) })
         return button
     }
 
@@ -141,21 +164,34 @@ class TextEditorDialog(context: Context, private val file: File) : Dialog(contex
         dark = useDark
         preferences.edit().putBoolean(KEY_DARK, useDark).apply()
 
+        val background = color(useDark, 0xff16181d, 0xffeef0f6)
+        val surface = color(useDark, 0xff1e2128, 0xffffffff)
+        val tonal = color(useDark, 0xff323845, 0xffdde3f2)
+        val foreground = color(useDark, 0xffe6e8ee, 0xff1a1c22)
+
         editor.colorScheme = (if (useDark) SchemeDarcula() else EditorColorScheme()).apply {
-            setColor(EditorColorScheme.ATTRIBUTE_NAME, color(useDark, 0xff9cdcfe, 0xff0451a5))
-            setColor(EditorColorScheme.FUNCTION_NAME, color(useDark, 0xffffc66d, 0xff795e26))
-            setColor(EditorColorScheme.LITERAL, color(useDark, 0xff6aab73, 0xffa31515))
-            setColor(EditorColorScheme.KEYWORD, color(useDark, 0xffcc7832, 0xff0000ff))
-            setColor(EditorColorScheme.COMMENT, color(useDark, 0xff808080, 0xff008000))
-            setColor(EditorColorScheme.OPERATOR, color(useDark, 0xffd4d4d4, 0xff222222))
+            setColor(EditorColorScheme.WHOLE_BACKGROUND, surface)
+            setColor(EditorColorScheme.LINE_NUMBER_BACKGROUND, surface)
+            setColor(EditorColorScheme.TEXT_NORMAL, foreground)
+            // Keys, strings, constants and punctuation each get their own colour
+            setColor(EditorColorScheme.ATTRIBUTE_NAME, color(useDark, 0xffff7a85, 0xffc4183c))
+            setColor(EditorColorScheme.LITERAL, color(useDark, 0xff98e06f, 0xff1b7f2a))
+            setColor(EditorColorScheme.KEYWORD, color(useDark, 0xffffb454, 0xffb35c00))
+            setColor(EditorColorScheme.FUNCTION_NAME, color(useDark, 0xff61c8ff, 0xff0b5fd0))
+            setColor(EditorColorScheme.COMMENT, color(useDark, 0xff7f8796, 0xff6b7280))
+            setColor(EditorColorScheme.OPERATOR, color(useDark, 0xffd18cff, 0xff7b2cbf))
         }
 
-        val background = color(useDark, 0xff1e1e1e, 0xfff3f3f3)
-        val foreground = color(useDark, 0xffffffff, 0xff000000)
         root.setBackgroundColor(background)
+        editorCard.background = rounded(surface, 24)
         listOf(toolbar, searchBar).forEach { bar ->
+            bar.background = rounded(background, 28)
             for (index in 0 until bar.childCount) {
-                (bar.getChildAt(index) as? TextView)?.setTextColor(foreground)
+                val child = bar.getChildAt(index)
+                if (child is MaterialButton) {
+                    child.backgroundTintList = ColorStateList.valueOf(tonal)
+                    child.setTextColor(foreground)
+                } else (child as? TextView)?.setTextColor(foreground)
             }
         }
         searchInput.setHintTextColor(color(useDark, 0xff909090, 0xff707070))

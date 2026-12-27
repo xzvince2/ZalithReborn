@@ -1,5 +1,6 @@
 package net.kdt.pojavlaunch.customcontrols.mouse;
 
+import com.movtery.zalithlauncher.setting.AllSettings;
 import android.view.InputDevice;
 import android.view.MotionEvent;
 import android.view.View;
@@ -82,8 +83,9 @@ public class AndroidPointerCapture implements ViewTreeObserver.OnWindowFocusChan
             }
         } else {
             // Position is updated by many events, hence it is send regardless of the event value
-            CallbackBridge.mouseX += (mVector[0] * AllStaticSettings.scaleX);
-            CallbackBridge.mouseY += (mVector[1] * AllStaticSettings.scaleY);
+            float camera = AllSettings.getCameraSensitivity().getValue() / 100f;
+            CallbackBridge.mouseX += (mVector[0] * AllStaticSettings.scaleX * camera);
+            CallbackBridge.mouseY += (mVector[1] * AllStaticSettings.scaleY * camera);
             CallbackBridge.sendCursorPos(CallbackBridge.mouseX, CallbackBridge.mouseY);
         }
 

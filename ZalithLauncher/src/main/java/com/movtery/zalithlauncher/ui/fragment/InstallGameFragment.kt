@@ -79,6 +79,7 @@ class InstallGameFragment : FragmentWithAnim(R.layout.fragment_install_game), Vi
             nameEdit.isEnabled = modifyName == null
 
             val clickListener = this@InstallGameFragment
+            (addonsLayout.getChildAt(0) as View).clipToOutline = true
             optifineLayout.setOnClickListener(clickListener)
             optifineDelete.setOnClickListener(clickListener)
             forgeLayout.setOnClickListener(clickListener)

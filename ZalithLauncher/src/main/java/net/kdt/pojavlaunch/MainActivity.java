@@ -258,6 +258,8 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 tipString = StringUtils.insertNewline(tipString, StringUtils.insertSpace(getString(R.string.game_tip_mc_info), mcInfo));
             }
             binding.gameTipText.setText(tipString);
+            // The log is already open: keep the popup out of its way
+            if (AllSettings.getEnableLogOutput().getValue()) binding.gameTip.setTranslationX(100000);
             binding.gameTipClose.setOnClickListener(v -> {
                 binding.gameTip.animate().cancel();
                 binding.gameTip.clearAnimation();
@@ -576,6 +578,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             showCustomResolution();
             MenuUtils.initSeekBarValue(this.binding.timeLongPressTrigger, AllSettings.getTimeLongPressTrigger().getValue(), this.binding.timeLongPressTriggerValue, "ms");
             MenuUtils.initSeekBarValue(this.binding.mouseSpeed, AllSettings.getMouseSpeed().getValue(), this.binding.mouseSpeedValue, "%");
+            MenuUtils.initSeekBarValue(this.binding.cameraSensitivity, AllSettings.getCameraSensitivity().getValue(), this.binding.cameraSensitivityValue, "%");
             MenuUtils.initSeekBarValue(this.binding.gyroSensitivity, AllSettings.getGyroSensitivity().getValue(), this.binding.gyroSensitivityValue, "%");
             MenuUtils.initSeekBarValue(this.binding.hotbarHeight, AllSettings.getHotbarHeight().getValue().getValue(), this.binding.hotbarHeightValue, "px");
             MenuUtils.initSeekBarValue(this.binding.hotbarWidth, AllSettings.getHotbarWidth().getValue().getValue(), this.binding.hotbarWidthValue, "px");
@@ -625,6 +628,9 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             this.binding.mouseSpeed.setOnSeekBarChangeListener(this);
             this.binding.mouseSpeedRemove.setOnClickListener(this);
             this.binding.mouseSpeedAdd.setOnClickListener(this);
+            this.binding.cameraSensitivity.setOnSeekBarChangeListener(this);
+            this.binding.cameraSensitivityRemove.setOnClickListener(this);
+            this.binding.cameraSensitivityAdd.setOnClickListener(this);
 
             this.binding.customMouse.setOnClickListener(this);
             this.binding.replacementCustomcontrol.setOnClickListener(this);
@@ -784,7 +790,14 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         @Override public void onClick(View v) {
             if (v == binding.forceClose) ZHTools.dialogForceClose(MainActivity.this);
             else if (v == binding.screenRecord) toggleRecording();
-            else if (v == binding.logOutput) MainActivity.binding.mainLoggerView.toggleViewWithAnim();
+            else if (v == binding.logOutput) {
+                MainActivity.binding.gameTip.animate().cancel();
+                MainActivity.binding.gameTip.clearAnimation();
+                if (MainActivity.binding.gameTip.getParent() != null) {
+                    ((android.view.ViewGroup) MainActivity.binding.gameTip.getParent()).removeView(MainActivity.binding.gameTip);
+                }
+                MainActivity.binding.mainLoggerView.toggleViewWithAnim();
+            }
             else if (v == binding.sendCustomKey) dialogSendCustomKey();
             else if (v == binding.openMemoryInfoLayout) MenuUtils.toggleSwitchState(binding.openMemoryInfo);
             else if (v == binding.openFpsInfoLayout) MenuUtils.toggleSwitchState(binding.openFpsInfo);
@@ -801,6 +814,8 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             else if (v == binding.timeLongPressTriggerAdd) MenuUtils.adjustSeekbar(binding.timeLongPressTrigger, 1);
             else if (v == binding.mouseSpeedRemove) MenuUtils.adjustSeekbar(binding.mouseSpeed, -1);
             else if (v == binding.mouseSpeedAdd) MenuUtils.adjustSeekbar(binding.mouseSpeed, 1);
+            else if (v == binding.cameraSensitivityRemove) MenuUtils.adjustSeekbar(binding.cameraSensitivity, -1);
+            else if (v == binding.cameraSensitivityAdd) MenuUtils.adjustSeekbar(binding.cameraSensitivity, 1);
             else if (v == binding.customMouse) new SelectMouseDialog(MainActivity.this, () -> MainActivity.binding.mainTouchpad.updateMouseDrawable()).show();
             else if (v == binding.replacementCustomcontrol) replacementCustomControls();
             else if (v == binding.editControl) openCustomControls();
@@ -850,6 +865,10 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 if (saveValue) AllSettings.getMouseSpeed().put(progress).save();
 
                 MenuUtils.updateSeekbarValue(progress, binding.mouseSpeedValue, "%");
+            } else if (seekbar == binding.cameraSensitivity) {
+                if (saveValue) AllSettings.getCameraSensitivity().put(progress).save();
+
+                MenuUtils.updateSeekbarValue(progress, binding.cameraSensitivityValue, "%");
             } else if (seekbar == binding.gyroSensitivity) {
                 if (saveValue) AllSettings.getGyroSensitivity().put(progress).save();
 

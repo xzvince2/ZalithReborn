@@ -71,6 +71,7 @@
 
     <ScrollView
         android:id="@+id/addons_layout"
+        android:overScrollMode="never"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_8sdp">
@@ -78,6 +79,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/background_group_clip"
             android:orientation="vertical">
 
             <LinearLayout
@@ -90,9 +92,9 @@
                     android:id="@+id/optifine_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:layout_marginEnd="@dimen/_1sdp"
                     android:layout_weight="1"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_segment_middle"
                     android:paddingHorizontal="@dimen/_8sdp"
                     android:paddingVertical="@dimen/_12sdp"
                     app:ripple_for_constraint="true">
@@ -170,9 +172,9 @@
                     android:id="@+id/forge_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_4sdp"
+                    android:layout_marginStart="@dimen/_1sdp"
                     android:layout_weight="1"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_segment_middle"
                     android:paddingHorizontal="@dimen/_8sdp"
                     android:paddingVertical="@dimen/_12sdp"
                     app:ripple_for_constraint="true">
@@ -250,8 +252,8 @@
                 android:id="@+id/neoforge_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:background="@drawable/background_segment_middle"
                 android:paddingHorizontal="@dimen/_8sdp"
                 android:paddingVertical="@dimen/_12sdp"
                 app:ripple_for_constraint="true">
@@ -329,8 +331,8 @@
                 android:id="@+id/cleanroom_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/background_item"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:background="@drawable/background_segment_middle"
                 android:paddingHorizontal="@dimen/_8sdp"
                 android:paddingVertical="@dimen/_12sdp"
                 app:ripple_for_constraint="true">
@@ -407,7 +409,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_2sdp"
                 android:baselineAligned="false"
                 android:orientation="horizontal">
 
@@ -415,9 +417,9 @@
                     android:id="@+id/fabric_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:layout_marginEnd="@dimen/_1sdp"
                     android:layout_weight="1"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_segment_middle"
                     android:paddingHorizontal="@dimen/_8sdp"
                     android:paddingVertical="@dimen/_12sdp"
                     app:ripple_for_constraint="true">
@@ -493,9 +495,9 @@
                     android:id="@+id/fabric_api_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_4sdp"
+                    android:layout_marginStart="@dimen/_1sdp"
                     android:layout_weight="1"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_segment_middle"
                     android:paddingHorizontal="@dimen/_8sdp"
                     android:paddingVertical="@dimen/_12sdp"
                     app:ripple_for_constraint="true">
@@ -580,9 +582,9 @@
                     android:id="@+id/quilt_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:layout_marginEnd="@dimen/_1sdp"
                     android:layout_weight="1"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_segment_middle"
                     android:paddingHorizontal="@dimen/_8sdp"
                     android:paddingVertical="@dimen/_12sdp"
                     app:ripple_for_constraint="true">
@@ -658,9 +660,9 @@
                     android:id="@+id/quilt_api_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_4sdp"
+                    android:layout_marginStart="@dimen/_1sdp"
                     android:layout_weight="1"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_segment_middle"
                     android:paddingHorizontal="@dimen/_8sdp"
                     android:paddingVertical="@dimen/_12sdp"
                     app:ripple_for_constraint="true">
