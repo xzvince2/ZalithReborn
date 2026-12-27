@@ -203,7 +203,8 @@ class BuiltinKeyboard(context: Context) : LinearLayout(context) {
         }
     }
 
-    private fun press(keycode: Int, char: Char = '\u0000') {
+    private fun press(key: Short, char: Char = '\u0000') {
+        val keycode = key.toInt()
         CallbackBridge.sendKeycode(keycode, char, 0, CallbackBridge.getCurrentMods(), true)
         CallbackBridge.sendKeycode(keycode, char, 0, CallbackBridge.getCurrentMods(), false)
     }
