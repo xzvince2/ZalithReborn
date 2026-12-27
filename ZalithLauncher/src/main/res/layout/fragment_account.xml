@@ -170,15 +170,61 @@
                 app:layout_constraintStart_toStartOf="parent"
                 tools:ignore="MissingConstraints" />
 
+            <com.movtery.zalithlauncher.ui.view.SkinViewer
+                android:id="@+id/skin_viewer"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/_8sdp"
+                app:layout_constraintBottom_toTopOf="@id/view_account"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <include
                 android:id="@+id/view_account"
                 layout="@layout/view_account"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_4sdp"
+                app:layout_constraintBottom_toTopOf="@id/skin_buttons"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <LinearLayout
+                android:id="@+id/skin_buttons"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_6sdp"
+                android:orientation="horizontal"
                 app:layout_constraintBottom_toTopOf="@id/return_button"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintStart_toStartOf="parent">
+
+                <com.movtery.zalithlauncher.ui.view.AnimButton
+                    android:id="@+id/import_skin"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:paddingHorizontal="0dp"
+                    android:text="@string/account_skin" />
+                <com.movtery.zalithlauncher.ui.view.AnimButton
+                    android:id="@+id/import_cape"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:paddingHorizontal="0dp"
+                    android:text="@string/account_cape" />
+                <com.movtery.zalithlauncher.ui.view.AnimButton
+                    android:id="@+id/reset_skin"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:paddingHorizontal="0dp"
+                    android:text="@string/generic_reset" />
+            </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

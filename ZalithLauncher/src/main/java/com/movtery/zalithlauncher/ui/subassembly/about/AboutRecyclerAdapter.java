@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.subassembly.about;
 
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -27,6 +28,7 @@ public class AboutRecyclerAdapter extends RecyclerView.Adapter<AboutRecyclerAdap
 
     @Override
     public void onBindViewHolder(@NonNull AboutRecyclerAdapter.InnerHolder holder, int position) {
+        SegmentedCards.apply(holder.itemView, position, getItemCount());
         holder.setData(this.itemBeans.get(position));
     }
 

@@ -1,5 +1,10 @@
 package com.movtery.zalithlauncher.ui.fragment
 
+import com.movtery.zalithlauncher.feature.accounts.AccountType
+import com.movtery.zalithlauncher.utils.skin.OfflineSkin
+import androidx.activity.result.contract.ActivityResultContracts
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.graphics.Typeface
@@ -79,10 +84,18 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
     private val mAccountsData: MutableList<MinecraftAccount> = AccountsManager.allAccounts.toMutableList()
     private val mAccountAdapter = AccountAdapter(mAccountsData)
 
+    private val skinPicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        uri?.let { importTexture(it, false) }
+    }
+    private val capePicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        uri?.let { importTexture(it, true) }
+    }
+
     private val selectAccountListener = object : SelectAccountListener {
         override fun onSelect(account: MinecraftAccount) {
             if (!isTaskRunning()) {
                 AccountsManager.currentAccount = account
+                refreshSkin()
             } else {
                 TaskExecutors.runInUIThread {
                     Toast.makeText(
@@ -152,6 +165,7 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
                             File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".png")
                         if (accountFile.exists()) FileUtils.deleteQuietly(accountFile)
                         if (userSkinFile.exists()) FileUtils.deleteQuietly(userSkinFile)
+                        FileUtils.deleteQuietly(OfflineSkin.capeFile(account))
                         reloadAccounts()
                     }.showDialog()
             }
@@ -223,6 +237,16 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
 
             addServer.setOnClickListener(this@AccountFragment)
             returnButton.setOnClickListener(this@AccountFragment)
+            viewAccount.userIcon.visibility = View.GONE
+            importSkin.setOnClickListener { skinPicker.launch("image/png") }
+            importCape.setOnClickListener { capePicker.launch("image/png") }
+            resetSkin.setOnClickListener {
+                AccountsManager.currentAccount?.let { account ->
+                    FileUtils.deleteQuietly(OfflineSkin.skinFile(account))
+                    FileUtils.deleteQuietly(OfflineSkin.capeFile(account))
+                }
+                EventBus.getDefault().post(AccountUpdateEvent())
+            }
         }
 
         reloadAccounts()
@@ -244,7 +268,34 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
         }.ended(TaskExecutors.getAndroidUI()) {
             reloadRecyclerView()
             mAccountViewWrapper.refreshAccountInfo()
+            refreshSkin()
         }.execute()
+    }
+
+    private fun refreshSkin() {
+        val account = AccountsManager.currentAccount
+        val skin = OfflineSkin.loadSkin(requireContext(), account)
+        binding.skinViewer.setSkin(skin, OfflineSkin.loadCape(account), OfflineSkin.isSlim(skin))
+        binding.skinButtons.visibility =
+            if (account?.accountType == AccountType.LOCAL.type) View.VISIBLE else View.GONE
+    }
+
+    private fun importTexture(uri: Uri, cape: Boolean) {
+        val account = AccountsManager.currentAccount ?: return
+        val context = requireContext()
+        runCatching {
+            val bytes = context.contentResolver.openInputStream(uri)!!.use { it.readBytes() }
+            val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+            val valid = bitmap != null && if (cape) OfflineSkin.isCape(bitmap) else OfflineSkin.isSkin(bitmap)
+            if (!valid) {
+                Toast.makeText(context, if (cape) R.string.account_cape_invalid else R.string.account_skin_invalid, Toast.LENGTH_SHORT).show()
+                return
+            }
+            val file = if (cape) OfflineSkin.capeFile(account) else OfflineSkin.skinFile(account)
+            file.parentFile?.mkdirs()
+            file.writeBytes(bytes)
+            EventBus.getDefault().post(AccountUpdateEvent())
+        }.onFailure { Tools.showError(context, it) }
     }
 
     private fun SpannableString.spanText(start: Int, end: Int, what: Any) {
@@ -495,6 +546,7 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun event(event: AccountUpdateEvent) {
         mAccountViewWrapper.refreshAccountInfo()
+            refreshSkin()
         reloadRecyclerView()
     }
 

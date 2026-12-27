@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.subassembly.about;
 
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards;
 import android.annotation.SuppressLint;
 import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
@@ -28,6 +29,7 @@ public class SponsorRecyclerAdapter extends RecyclerView.Adapter<SponsorRecycler
 
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
+        SegmentedCards.apply(holder.itemView, position, getItemCount());
         holder.bind(mMeta.sponsors[position]);
     }
 

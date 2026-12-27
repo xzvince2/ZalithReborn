@@ -4,6 +4,10 @@
     <string name="generic_open">Open</string>
     <string name="generic_close">Close</string>
     <string name="generic_return">Return</string>
+    <string name="account_skin">Skin</string>
+    <string name="account_cape">Cape</string>
+    <string name="account_skin_invalid">Not a valid skin (64×64 or 64×32 PNG)</string>
+    <string name="account_cape_invalid">Not a valid cape (64×32 PNG)</string>
     <string name="download_ui_filter">Filters</string>
     <string name="generic_edit">Edit</string>
     <string name="generic_share">Share</string>

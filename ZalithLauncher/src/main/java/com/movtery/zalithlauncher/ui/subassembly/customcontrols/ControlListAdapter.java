@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.subassembly.customcontrols;
 
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
@@ -46,6 +47,7 @@ public class ControlListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         ControlItemBean controlItemBean = this.mData.get(position);
+        SegmentedCards.apply(holder.itemView, position, getItemCount());
         if (getItemViewType(position) == VIEW_TYPE_VALID) {
             ((ValidViewHolder) holder).setData(controlItemBean);
             holder.itemView.setOnClickListener(v -> {

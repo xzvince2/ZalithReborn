@@ -1,5 +1,8 @@
 package com.movtery.zalithlauncher.launch
 
+import com.movtery.zalithlauncher.utils.skin.OfflineSkinServer
+import com.movtery.zalithlauncher.utils.skin.OfflineSkin
+import com.movtery.zalithlauncher.feature.accounts.AccountType
 import androidx.collection.ArrayMap
 import com.movtery.zalithlauncher.InfoDistributor
 import com.movtery.zalithlauncher.feature.accounts.AccountUtils
@@ -27,6 +30,8 @@ class LaunchArgs(
     private val runtime: Runtime,
     private val launchClassPath: String
 ) {
+    private var offlineSkin = false
+
     fun getAllArgs(): List<String> {
         val argsList: MutableList<String> = ArrayList()
 
@@ -64,6 +69,13 @@ class LaunchArgs(
                 argsList.add("-Dnide8auth.client=true")
             } else {
                 argsList.add("-javaagent:${LibPath.AUTHLIB_INJECTOR.absolutePath}=${account.otherBaseUrl}")
+            }
+        }
+
+        if (account.accountType == AccountType.LOCAL.type) {
+            OfflineSkinServer.start(account)?.let { url ->
+                argsList.add("-javaagent:${LibPath.AUTHLIB_INJECTOR.absolutePath}=$url")
+                offlineSkin = true
             }
         }
 
@@ -124,7 +136,8 @@ class LaunchArgs(
         verArgMap["auth_session"] = account.accessToken
         verArgMap["auth_access_token"] = account.accessToken
         verArgMap["auth_player_name"] = account.username
-        verArgMap["auth_uuid"] = account.profileId.replace("-", "")
+        verArgMap["auth_uuid"] =
+            if (offlineSkin) OfflineSkin.offlineUuid(account.username) else account.profileId.replace("-", "")
         verArgMap["auth_xuid"] = account.xuid
         verArgMap["assets_root"] = ProfilePathHome.getAssetsHome()
         verArgMap["assets_index_name"] = versionInfo.assets
