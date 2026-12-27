@@ -74,7 +74,8 @@
         android:overScrollMode="never"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_8sdp">
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginBottom="@dimen/_8sdp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -574,7 +575,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_2sdp"
                 android:baselineAligned="false"
                 android:orientation="horizontal">
 
