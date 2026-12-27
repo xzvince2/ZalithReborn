@@ -825,7 +825,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             else if (v == binding.perfHudItems) mPerfHud.chooseItems();
             else if (v == binding.multiplayer) {
                 if (terracottaDialog == null) terracottaDialog = new com.movtery.zalithlauncher.terracotta.TerracottaDialog(MainActivity.this);
-                binding.mainDrawerOptions.closeDrawers();
+                MainActivity.binding.mainDrawerOptions.closeDrawers();
                 terracottaDialog.show();
             }
             else if (v == binding.customResolution) chooseResolution();
