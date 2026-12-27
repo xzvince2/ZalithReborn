@@ -13,7 +13,7 @@ jobs:
       contents: write
     strategy:
       matrix:
-        arch: [ "all", "arm64" ]
+        arch: [ "all", "arm64", "arm", "x86_64", "x86" ]
       fail-fast: false
 
     steps:
