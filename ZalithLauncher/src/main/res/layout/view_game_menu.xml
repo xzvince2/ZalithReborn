@@ -144,6 +144,35 @@
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:minHeight="@dimen/_50sdp"
+                android:id="@+id/builtin_keyboard_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@android:color/transparent"
+                android:padding="@dimen/_14sdp"
+                app:ripple_for_relative="true">
+
+                <TextView
+                android:textSize="@dimen/_13ssp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_toStartOf="@+id/builtin_keyboard"
+                    android:text="@string/setting_builtin_keyboard_title"
+                    android:textColor="@color/black_or_white" />
+
+                <Switch
+                    android:id="@+id/builtin_keyboard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:minHeight="@dimen/_50sdp"
                 android:id="@+id/perf_hud_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

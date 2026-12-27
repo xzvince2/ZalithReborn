@@ -119,6 +119,13 @@ class ControlSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fra
 
         SwitchSettingsWrapper(
             context,
+            AllSettings.builtinKeyboard,
+            binding.builtinKeyboardLayout,
+            binding.builtinKeyboard
+        )
+
+        SwitchSettingsWrapper(
+            context,
             AllSettings.virtualMouseStart,
             binding.mouseStartLayout,
             binding.mouseStart

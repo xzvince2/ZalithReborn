@@ -436,8 +436,19 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         return handleEvent;
     }
 
+    private static com.movtery.zalithlauncher.ui.view.BuiltinKeyboard builtinKeyboard;
+
     public static void switchKeyboardState() {
-        if (binding != null) binding.mainTouchCharInput.switchKeyboardState();
+        if (binding == null) return;
+        if (AllSettings.getBuiltinKeyboard().getValue()) {
+            if (builtinKeyboard == null || builtinKeyboard.getParent() != binding.contentFrame) {
+                builtinKeyboard = com.movtery.zalithlauncher.ui.view.BuiltinKeyboard.attach(binding.contentFrame);
+            }
+            builtinKeyboard.toggle();
+        } else {
+            if (builtinKeyboard != null) builtinKeyboard.setVisibility(View.GONE);
+            binding.mainTouchCharInput.switchKeyboardState();
+        }
     }
 
     private static void setUri(Context context, String input) {
@@ -587,6 +598,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             this.binding.openMemoryInfo.setChecked(AllSettings.getGameMenuShowMemory().getValue());
             this.binding.openFpsInfo.setChecked(AllSettings.getGameMenuShowFPS().getValue());
             this.binding.perfHud.setChecked(AllSettings.getPerfHud().getValue());
+            this.binding.builtinKeyboard.setChecked(AllSettings.getBuiltinKeyboard().getValue());
             this.binding.disableGestures.setChecked(AllSettings.getDisableGestures().getValue());
             this.binding.disableDoubleTap.setChecked(AllSettings.getDisableDoubleTap().getValue());
             this.binding.enableGyro.setChecked(AllSettings.getEnableGyro().getValue());
@@ -607,7 +619,9 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             this.binding.openFpsInfo.setOnCheckedChangeListener(this);
             this.binding.openFpsInfoLayout.setOnClickListener(this);
             this.binding.perfHud.setOnCheckedChangeListener(this);
+            this.binding.builtinKeyboard.setOnCheckedChangeListener(this);
             this.binding.perfHudLayout.setOnClickListener(this);
+            this.binding.builtinKeyboardLayout.setOnClickListener(this);
             this.binding.perfHudItems.setOnClickListener(this);
             mPerfHud.bindOpacity(this.binding.perfHudOpacity, this.binding.perfHudOpacityLabel);
 
@@ -802,6 +816,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             else if (v == binding.openMemoryInfoLayout) MenuUtils.toggleSwitchState(binding.openMemoryInfo);
             else if (v == binding.openFpsInfoLayout) MenuUtils.toggleSwitchState(binding.openFpsInfo);
             else if (v == binding.perfHudLayout) MenuUtils.toggleSwitchState(binding.perfHud);
+            else if (v == binding.builtinKeyboardLayout) MenuUtils.toggleSwitchState(binding.builtinKeyboard);
             else if (v == binding.perfHudItems) mPerfHud.chooseItems();
             else if (v == binding.customResolution) chooseResolution();
             else if (v == binding.controlOpacityRemove) MenuUtils.adjustSeekbar(binding.controlOpacity, -1);
@@ -894,6 +909,9 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             } else if (v == binding.perfHud) {
                 AllSettings.getPerfHud().put(isChecked).save();
                 mPerfHud.refresh();
+            } else if (v == binding.builtinKeyboard) {
+                AllSettings.getBuiltinKeyboard().put(isChecked).save();
+                if (!isChecked && builtinKeyboard != null) builtinKeyboard.setVisibility(View.GONE);
             } else if (v == binding.openFpsInfo) {
                 AllSettings.getGameMenuShowFPS().put(isChecked).save();
                 mGameMenuWrapper.refreshSettingsState();

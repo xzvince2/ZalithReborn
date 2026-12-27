@@ -213,6 +213,18 @@ class AllSettings {
         val pageOpacity = IntSettingUnit("pageOpacity", 100)
 
         @JvmStatic
+        val builtinKeyboard = BooleanSettingUnit("builtinKeyboard", false)
+
+        @JvmStatic
+        val builtinKeyboardOpacity = IntSettingUnit("builtinKeyboardOpacity", 90)
+
+        @JvmStatic
+        val builtinKeyboardX = IntSettingUnit("builtinKeyboardX", 0)
+
+        @JvmStatic
+        val builtinKeyboardY = IntSettingUnit("builtinKeyboardY", 0)
+
+        @JvmStatic
         val enableLogOutput = BooleanSettingUnit("enableLogOutput", false)
 
         @JvmStatic

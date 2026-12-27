@@ -10,6 +10,8 @@
     <string name="account_cape_invalid">Not a valid cape (64×32 PNG)</string>
     <string name="download_ui_filter">Filters</string>
     <string name="task_hide">Hide</string>
+    <string name="setting_builtin_keyboard_title">Built-in Keyboard</string>
+    <string name="setting_builtin_keyboard_desc">Uses a light in-game keyboard instead of your keyboard app, which helps when RAM is low</string>
     <string name="setting_camera_sensitivity_title">Camera Sensitivity</string>
     <string name="setting_camera_sensitivity_desc">How fast the camera turns in game, without changing Minecraft\'s own option</string>
     <string name="task_show">Show tasks</string>
