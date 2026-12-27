@@ -251,13 +251,18 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 mcInfo = versionInfo.getInfoString();
             }
             String tipString = StringUtils.insertNewline(
-                    binding.gameTip.getText(),
+                    binding.gameTipText.getText(),
                     StringUtils.insertSpace(getString(R.string.game_tip_version), minecraftVersion.getVersionName())
             );
             if (!mcInfo.isEmpty()) {
                 tipString = StringUtils.insertNewline(tipString, StringUtils.insertSpace(getString(R.string.game_tip_mc_info), mcInfo));
             }
-            binding.gameTip.setText(tipString);
+            binding.gameTipText.setText(tipString);
+            binding.gameTipClose.setOnClickListener(v -> {
+                binding.gameTip.animate().cancel();
+                binding.gameTip.clearAnimation();
+                ((android.view.ViewGroup) binding.gameTip.getParent()).removeView(binding.gameTip);
+            });
             AnimUtils.setVisibilityAnim(binding.gameTip, 1000, true, 300, new AnimUtils.AnimationListener() {
                 @Override public void onStart() {}
                 @Override public void onEnd() {

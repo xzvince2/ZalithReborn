@@ -9,6 +9,10 @@
     <string name="account_skin_invalid">Not a valid skin (64×64 or 64×32 PNG)</string>
     <string name="account_cape_invalid">Not a valid cape (64×32 PNG)</string>
     <string name="download_ui_filter">Filters</string>
+    <string name="task_hide">Hide</string>
+    <string name="task_show">Show tasks</string>
+    <string name="task_details">Details</string>
+    <string name="task_installing_loader">Installing loader…</string>
     <string name="generic_edit">Edit</string>
     <string name="generic_share">Share</string>
     <string name="generic_move">Move</string>

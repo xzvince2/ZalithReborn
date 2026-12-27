@@ -19,6 +19,7 @@ class InstallArgsUtils(private val mcVersion: String, private val loaderVersion:
         val args = "-DprofileName=\"$customName\" -javaagent:${LibPath.MIO_FABRIC_AGENT.absolutePath}" +
                 " -jar ${jarFile.absolutePath} client -mcversion \"$mcVersion\" -loader \"$loaderVersion\" -dir \"${ProfilePathHome.getGameHome()}\""
         intent.putExtra("javaArgs", args)
+        intent.putExtra(JavaGUILauncherActivity.SHOW_INSTALL_DIALOG, true)
         intent.putExtra(JavaGUILauncherActivity.SUBSCRIBE_JVM_EXIT_EVENT, true)
         intent.putExtra(JavaGUILauncherActivity.FORCE_SHOW_LOG, true)
     }
@@ -27,6 +28,7 @@ class InstallArgsUtils(private val mcVersion: String, private val loaderVersion:
     fun setQuilt(intent: Intent, jarFile: File) {
         val args = "-jar ${jarFile.absolutePath} install client \"$mcVersion\" \"$loaderVersion\" --install-dir=\"${ProfilePathHome.getGameHome()}\""
         intent.putExtra("javaArgs", args)
+        intent.putExtra(JavaGUILauncherActivity.SHOW_INSTALL_DIALOG, true)
         intent.putExtra(JavaGUILauncherActivity.SUBSCRIBE_JVM_EXIT_EVENT, true)
         intent.putExtra(JavaGUILauncherActivity.FORCE_SHOW_LOG, true)
     }
@@ -37,6 +39,7 @@ class InstallArgsUtils(private val mcVersion: String, private val loaderVersion:
 
         val args = "-javaagent:${LibPath.FORGE_INSTALLER.absolutePath}=\"$loaderVersion\" -jar ${jarFile.absolutePath}"
         intent.putExtra("javaArgs", args)
+        intent.putExtra(JavaGUILauncherActivity.SHOW_INSTALL_DIALOG, true)
     }
 
     @Throws(Throwable::class)
@@ -45,6 +48,7 @@ class InstallArgsUtils(private val mcVersion: String, private val loaderVersion:
 
         val args = "-jar ${jarFile.absolutePath} --installClient \"${ProfilePathHome.getGameHome()}\""
         intent.putExtra("javaArgs", args)
+        intent.putExtra(JavaGUILauncherActivity.SHOW_INSTALL_DIALOG, true)
         intent.putExtra(JavaGUILauncherActivity.SUBSCRIBE_JVM_EXIT_EVENT, true)
         intent.putExtra(JavaGUILauncherActivity.FORCE_SHOW_LOG, true)
         intent.putExtra("disableSecurityManager", true)
@@ -55,6 +59,7 @@ class InstallArgsUtils(private val mcVersion: String, private val loaderVersion:
                 "-javaagent:${LibPath.OPTIFINE_RENAMER.absolutePath}=\"$customName\" " +
                 "-jar ${jarFile.absolutePath}"
         intent.putExtra("javaArgs", args)
+        intent.putExtra(JavaGUILauncherActivity.SHOW_INSTALL_DIALOG, true)
     }
 
     /**

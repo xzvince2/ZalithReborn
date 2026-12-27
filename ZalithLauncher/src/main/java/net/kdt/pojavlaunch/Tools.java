@@ -1,5 +1,6 @@
 package net.kdt.pojavlaunch;
 
+import net.kdt.pojavlaunch.progresskeeper.TaskCancel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.movtery.zalithlauncher.task.TaskExecutors;
 import com.movtery.zalithlauncher.feature.version.install.CleanroomInstaller;
@@ -333,6 +334,7 @@ public final class Tools {
     }
 
     private static void showError(final Context ctx, final int titleId, final String rolledMessage, final Throwable e, final boolean exitIfOk, final boolean showMore) {
+        if(TaskCancel.isCancellation(e)) return;
         if(e instanceof ContextExecutorTask) {
             ContextExecutor.executeTask((ContextExecutorTask) e);
             return;
@@ -399,6 +401,7 @@ public final class Tools {
         // abstraction?
 
         // Add your Context-related rage here
+        if(TaskCancel.isCancellation(e)) return;
         ContextExecutor.executeTask(new ShowErrorActivity.RemoteErrorTask(e, rolledMessage));
     }
 

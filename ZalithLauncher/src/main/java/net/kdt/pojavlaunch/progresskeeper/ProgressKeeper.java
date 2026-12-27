@@ -1,5 +1,7 @@
 package net.kdt.pojavlaunch.progresskeeper;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -16,6 +18,7 @@ public class ProgressKeeper {
         if(shouldCallEnded) {
             shouldCallStarted = false;
             sProgressStates.remove(progressRecord);
+            if(sProgressStates.isEmpty()) TaskCancel.reset();
             updateTaskCount();
         }else if(shouldCallStarted){
             sProgressStates.put(progressRecord, (progressState = new ProgressState()));
@@ -101,6 +104,10 @@ public class ProgressKeeper {
             }
         };
         addTaskCountListener(listener);
+    }
+
+    public static synchronized Map<String, ProgressState> snapshot() {
+        return new LinkedHashMap<>(sProgressStates);
     }
 
     public static synchronized int getTaskCount() {

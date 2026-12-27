@@ -1,5 +1,6 @@
 package net.kdt.pojavlaunch;
 
+import com.movtery.zalithlauncher.ui.dialog.TaskProgressDialog;
 import static com.movtery.zalithlauncher.launch.LaunchGame.preLaunch;
 import static net.kdt.pojavlaunch.Tools.currentDisplayMetrics;
 
@@ -38,7 +39,6 @@ import com.movtery.zalithlauncher.event.single.PageOpacityChangeEvent;
 import com.movtery.zalithlauncher.event.single.SwapToLoginEvent;
 import com.movtery.zalithlauncher.event.sticky.MinecraftVersionValueEvent;
 import com.movtery.zalithlauncher.event.value.AddFragmentEvent;
-import com.movtery.zalithlauncher.event.value.DownloadProgressKeyEvent;
 import com.movtery.zalithlauncher.event.value.InstallGameEvent;
 import com.movtery.zalithlauncher.event.value.InstallLocalModpackEvent;
 import com.movtery.zalithlauncher.event.value.LocalLoginEvent;
@@ -136,6 +136,31 @@ public class LauncherActivity extends BaseActivity {
             }
         }
     };
+
+    private TaskProgressDialog mTaskDialog;
+    private boolean mTaskDialogShown = false;
+    private final TaskCountListener mTaskDialogListener = count -> TaskExecutors.runInUIThread(this::updateTasks);
+
+    private void updateTasks() {
+        if (mTaskDialog == null || isFinishing() || isDestroyed()) return;
+        java.util.Set<String> keys = ProgressKeeper.snapshot().keySet();
+        binding.taskButton.setVisibility(keys.isEmpty() ? View.GONE : View.VISIBLE);
+        if (keys.isEmpty()) {
+            mTaskDialogShown = false;
+            mTaskDialog.dismiss();
+            return;
+        }
+        // Quiet background work does not open the dialog by itself
+        boolean worthShowing = false;
+        for (String key : keys) {
+            if (!key.equals(ProgressLayout.LOGIN_ACCOUNT) && !key.equals(ProgressLayout.DOWNLOAD_VERSION_LIST)
+                    && !key.equals(ProgressLayout.CHECKING_MODS)) worthShowing = true;
+        }
+        if (worthShowing && !mTaskDialogShown) {
+            mTaskDialogShown = true;
+            mTaskDialog.show();
+        }
+    }
 
     private final TaskCountListener mDoubleLaunchPreventionListener = taskCount -> {
         // Hide the notification that starts the game if there are tasks executing.
@@ -318,15 +343,6 @@ public class LauncherActivity extends BaseActivity {
     }
 
     @Subscribe()
-    public void event(DownloadProgressKeyEvent event) {
-        if (event.getObserve()) {
-            binding.progressLayout.observe(event.getProgressKey());
-        } else {
-            binding.progressLayout.unObserve(event.getProgressKey());
-        }
-    }
-
-    @Subscribe()
     public synchronized void event(AddFragmentEvent event) {
         Fragment currentFragment = getCurrentFragment();
         if (currentFragment != null) {
@@ -372,7 +388,9 @@ public class LauncherActivity extends BaseActivity {
 
         ProgressKeeper.addTaskCountListener(mDoubleLaunchPreventionListener);
         ProgressKeeper.addTaskCountListener((mProgressServiceKeeper = new ProgressServiceKeeper(this)));
-        ProgressKeeper.addTaskCountListener(binding.progressLayout);
+        mTaskDialog = new TaskProgressDialog(this);
+        binding.taskButton.setOnClickListener(v -> mTaskDialog.show());
+        ProgressKeeper.addTaskCountListener(mTaskDialogListener);
 
         new AsyncVersionList().getVersionList(versions -> EventBus.getDefault().postSticky(
                         new MinecraftVersionValueEvent(versions)),
@@ -449,12 +467,6 @@ public class LauncherActivity extends BaseActivity {
             binding.appTitleText.setText(shiftedString);
         });
 
-        binding.progressLayout.observe(ProgressLayout.DOWNLOAD_MINECRAFT);
-        binding.progressLayout.observe(ProgressLayout.UNPACK_RUNTIME);
-        binding.progressLayout.observe(ProgressLayout.INSTALL_RESOURCE);
-        binding.progressLayout.observe(ProgressLayout.LOGIN_ACCOUNT);
-        binding.progressLayout.observe(ProgressLayout.DOWNLOAD_VERSION_LIST);
-        binding.progressLayout.observe(ProgressLayout.CHECKING_MODS);
 
         binding.noticeGotButton.setOnClickListener(v -> {
             setNotice(false);
@@ -503,8 +515,8 @@ public class LauncherActivity extends BaseActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        binding.progressLayout.cleanUpObservers();
-        ProgressKeeper.removeTaskCountListener(binding.progressLayout);
+        ProgressKeeper.removeTaskCountListener(mTaskDialogListener);
+        mTaskDialog.dismiss();
         ProgressKeeper.removeTaskCountListener(mProgressServiceKeeper);
 
         getSupportFragmentManager().unregisterFragmentLifecycleCallbacks(mFragmentCallbackListener);
@@ -610,6 +622,7 @@ public class LauncherActivity extends BaseActivity {
                 ColorStateList colorStateList = ColorStateList.valueOf(mutedColor);
                 binding.appTitleText.setTextColor(mutedColor);
                 binding.downloadButton.setImageTintList(colorStateList);
+                binding.taskButton.setImageTintList(colorStateList);
                 binding.settingButton.setImageTintList(colorStateList);
 
                 return;
@@ -618,6 +631,7 @@ public class LauncherActivity extends BaseActivity {
         binding.topLayout.setBackgroundColor(backgroundMenuTop);
         binding.appTitleText.setTextColor(ContextCompat.getColor(this, R.color.menu_bar_text));
         ColorStateList colorStateList = ColorStateList.valueOf(0xFFFFFFFF);
+        binding.taskButton.setImageTintList(colorStateList);
         binding.downloadButton.setImageTintList(colorStateList);
         binding.settingButton.setImageTintList(colorStateList);
     }

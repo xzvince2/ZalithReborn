@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.activity
 
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards
 import android.os.Handler
 import android.os.Looper
 import android.view.LayoutInflater
@@ -24,6 +25,7 @@ class InstallableAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        SegmentedCards.apply(holder.itemView, position, itemCount)
         holder.setData(items[position])
     }
 

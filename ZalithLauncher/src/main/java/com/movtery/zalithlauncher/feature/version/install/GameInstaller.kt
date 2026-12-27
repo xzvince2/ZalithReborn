@@ -90,6 +90,7 @@ class GameInstaller(
                             }
                         }
                     }.onThrowable { e ->
+                        ProgressLayout.clearProgress(ProgressLayout.INSTALL_RESOURCE)
                         Tools.showErrorRemote(e)
                     }.execute()
                 }

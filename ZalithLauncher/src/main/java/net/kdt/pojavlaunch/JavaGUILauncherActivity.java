@@ -59,6 +59,7 @@ public class JavaGUILauncherActivity extends BaseActivity implements View.OnTouc
     public static final String EXTRAS_JRE_NAME = "jre_name";
     public static final String SUBSCRIBE_JVM_EXIT_EVENT = "subscribe_jvm_exit_event";
     public static final String FORCE_SHOW_LOG = "force_show_log";
+    public static final String SHOW_INSTALL_DIALOG = "show_install_dialog";
     private ActivityJavaGuiLauncherBinding binding;
     private GestureDetector mGestureDetector;
 
@@ -173,9 +174,15 @@ public class JavaGUILauncherActivity extends BaseActivity implements View.OnTouc
                 return;
             }
             mSubscribeJvmExitEvent = extras.getBoolean(SUBSCRIBE_JVM_EXIT_EVENT, false);
+            boolean showInstallDialog = extras.getBoolean(SHOW_INSTALL_DIALOG, false);
+            if (showInstallDialog) {
+                binding.installOverlay.setVisibility(View.VISIBLE);
+                binding.installCancel.setOnClickListener(v -> forceClose());
+                binding.installDetails.setOnClickListener(v -> binding.installOverlay.setVisibility(View.GONE));
+            }
             if (extras.getBoolean(FORCE_SHOW_LOG, false)) {
                 binding.launcherLoggerView.forceShow(this::forceClose);
-                showLogFloodWarning();
+                if (!showInstallDialog) showLogFloodWarning();
             }
 
             final String javaArgs = extras.getString("javaArgs");

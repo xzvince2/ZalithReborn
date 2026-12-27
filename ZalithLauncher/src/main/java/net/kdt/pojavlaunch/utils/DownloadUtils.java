@@ -1,5 +1,6 @@
 package net.kdt.pojavlaunch.utils;
 
+import net.kdt.pojavlaunch.progresskeeper.TaskCancel;
 import androidx.annotation.Nullable;
 
 import com.movtery.zalithlauncher.feature.log.Logging;
@@ -74,6 +75,7 @@ public class DownloadUtils {
     public static void downloadFileMonitored(String urlInput, File outputFile, @Nullable byte[] buffer,
                                              Tools.DownloaderFeedback monitor) throws IOException {
         FileUtils.ensureParentDirectory(outputFile);
+        TaskCancel.check();
 
         HttpURLConnection conn = (HttpURLConnection) new URL(urlInput).openConnection();
         conn.setReadTimeout(UrlManager.TIME_OUT.getFirst());
@@ -86,6 +88,14 @@ public class DownloadUtils {
             if (buffer == null) buffer = new byte[65535];
 
             while ((current = readStr.read(buffer)) != -1) {
+                try {
+                    TaskCancel.check();
+                } catch (TaskCancel.CancelledException e) {
+                    // A partial file must not pass for a finished one
+                    outputFile.delete();
+                    conn.disconnect();
+                    throw e;
+                }
                 overall += current;
                 fos.write(buffer, 0, current);
                 monitor.updateProgress(overall, length);

@@ -11,7 +11,7 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/_8sdp"
+        android:layout_marginHorizontal="@dimen/_14sdp"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="@+id/image_layout"
         app:layout_constraintEnd_toStartOf="@+id/image_layout"
@@ -40,14 +40,14 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/image_layout"
-        android:layout_width="@dimen/_20sdp"
-        android:layout_height="@dimen/_20sdp"
-        android:layout_marginEnd="@dimen/_8sdp"
+        android:layout_width="@dimen/_28sdp"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_marginEnd="@dimen/_12sdp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ProgressBar
+        <com.google.android.material.loadingindicator.LoadingIndicator
             android:id="@+id/progress"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
