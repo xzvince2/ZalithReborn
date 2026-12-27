@@ -26,6 +26,8 @@ import net.kdt.pojavlaunch.Logger;
  */
 public class LoggerView extends ConstraintLayout {
     private Logger.eventLogListener mLogListener;
+    private static final int MAX_LINES = 1000, TRIM_LINES = 200;
+    private int mLineCount = 0;
     private ViewLoggerBinding binding;
     private boolean isShowing = false;
 
@@ -88,6 +90,7 @@ public class LoggerView extends ConstraintLayout {
                         Logger.setLogListener(mLogListener);
                     } else {
                         binding.logView.setText("");
+                        mLineCount = 0;
                         Logger.setLogListener(null); // Makes the JNI code be able to skip expensive logger callbacks
                         // NOTE: was tested by rapidly smashing the log on/off button, no sync issues found :)
                     }
@@ -129,6 +132,19 @@ public class LoggerView extends ConstraintLayout {
         SpannableString line = new SpannableString(text + '\n');
         if (color != 0) line.setSpan(new ForegroundColorSpan(color), 0, line.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         binding.logView.append(line);
+        trimLines();
+    }
+
+    /** Keeps only the newest lines, the log file still has everything */
+    private void trimLines() {
+        if (++mLineCount <= MAX_LINES + TRIM_LINES) return;
+        CharSequence text = binding.logView.getText();
+        int end = 0, removed = 0;
+        for (; end < text.length() && mLineCount - removed > MAX_LINES; end++) {
+            if (text.charAt(end) == '\n') removed++;
+        }
+        binding.logView.getEditableText().delete(0, end);
+        mLineCount -= removed;
     }
 
     public ViewLoggerBinding getBinding() {

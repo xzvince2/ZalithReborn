@@ -234,6 +234,8 @@ public final class JREUtils {
             envMap.put("LIBGL_VGPU_DUMP", "1");
         if (AllSettings.getZinkPreferSystemDriver().getValue())
             envMap.put("POJAV_ZINK_PREFER_SYSTEM_DRIVER", "1");
+        if (AllSettings.getMesaGlThread().getValue())
+            envMap.put("mesa_glthread", "true");
         if (AllSettings.getVsyncInZink().getValue())
             envMap.put("POJAV_VSYNC_IN_ZINK", "1");
         if (!"off".equals(AllSettings.getCoreAffinity().getValue()))

@@ -244,6 +244,9 @@ class AllSettings {
         val coreAffinity = StringSettingUnit("coreAffinity", "off")
 
         @JvmStatic
+        val mesaGlThread = BooleanSettingUnit("mesaGlThread", false)
+
+        @JvmStatic
         val jvmProfile = StringSettingUnit("jvmProfile", "default")
 
         @JvmStatic

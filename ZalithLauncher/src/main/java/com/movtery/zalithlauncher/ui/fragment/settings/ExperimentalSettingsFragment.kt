@@ -36,6 +36,13 @@ class ExperimentalSettingsFragment :
             binding.dumpShaders
         )
 
+        SwitchSettingsWrapper(
+            context,
+            AllSettings.mesaGlThread,
+            binding.mesaGlthreadLayout,
+            binding.mesaGlthread
+        )
+
         ListSettingsWrapper(
             context,
             AllSettings.jvmProfile,
