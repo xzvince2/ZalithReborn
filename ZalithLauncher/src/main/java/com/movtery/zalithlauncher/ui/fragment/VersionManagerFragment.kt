@@ -56,7 +56,7 @@ class VersionManagerFragment : FragmentWithAnim(R.layout.fragment_version_manage
             .setMultiChoiceItems(entries.map { it.path }.toTypedArray(), checked) { _, index, isChecked ->
                 checked[index] = isChecked
             }
-            .setNegativeButton(R.string.generic_cancel, null)
+            .setNegativeButton(android.R.string.cancel, null)
             .setNeutralButton(R.string.version_manager_export_toggle, null)
             .setPositiveButton(R.string.generic_confirm) { _, _ ->
                 exportSelection = entries.filterIndexed { index, _ -> checked[index] }.map { it.path }
