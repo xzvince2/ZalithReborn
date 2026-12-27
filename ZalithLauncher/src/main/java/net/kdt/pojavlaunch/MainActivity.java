@@ -103,6 +103,7 @@ import java.io.IOException;
 
 public class MainActivity extends BaseActivity implements ControlButtonMenuListener, EditorExitable, ServiceConnection, ViewTreeObserver.OnGlobalLayoutListener {
     public static volatile ClipboardManager GLOBAL_CLIPBOARD;
+    private com.movtery.zalithlauncher.terracotta.TerracottaDialog terracottaDialog;
     public static final String INTENT_VERSION = "intent_version";
 
     volatile public static boolean isInputStackCall;
@@ -363,6 +364,9 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
+        if (requestCode == com.movtery.zalithlauncher.terracotta.TerracottaDialog.VPN_REQUEST && terracottaDialog != null) {
+            terracottaDialog.onVpnResult(resultCode == Activity.RESULT_OK);
+        }
         if (requestCode == 1 && resultCode == Activity.RESULT_OK) {
             try {
                 binding.mainControlLayout.loadLayout((String) null);
@@ -623,6 +627,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             this.binding.perfHudLayout.setOnClickListener(this);
             this.binding.builtinKeyboardLayout.setOnClickListener(this);
             this.binding.perfHudItems.setOnClickListener(this);
+            this.binding.multiplayer.setOnClickListener(this);
             mPerfHud.bindOpacity(this.binding.perfHudOpacity, this.binding.perfHudOpacityLabel);
 
             this.binding.resolutionScaler.setOnSeekBarChangeListener(this);
@@ -818,6 +823,11 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             else if (v == binding.perfHudLayout) MenuUtils.toggleSwitchState(binding.perfHud);
             else if (v == binding.builtinKeyboardLayout) MenuUtils.toggleSwitchState(binding.builtinKeyboard);
             else if (v == binding.perfHudItems) mPerfHud.chooseItems();
+            else if (v == binding.multiplayer) {
+                if (terracottaDialog == null) terracottaDialog = new com.movtery.zalithlauncher.terracotta.TerracottaDialog(MainActivity.this);
+                binding.mainDrawerOptions.closeDrawers();
+                terracottaDialog.show();
+            }
             else if (v == binding.customResolution) chooseResolution();
             else if (v == binding.controlOpacityRemove) MenuUtils.adjustSeekbar(binding.controlOpacity, -1);
             else if (v == binding.controlOpacityAdd) MenuUtils.adjustSeekbar(binding.controlOpacity, 1);

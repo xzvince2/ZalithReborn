@@ -203,6 +203,19 @@
             <com.movtery.zalithlauncher.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
+                android:id="@+id/multiplayer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@android:color/transparent"
+                android:text="@string/terracotta_title"
+                android:paddingVertical="@dimen/_17sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
+                app:ripple_for_text="true"/>
+
+            <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:textStyle="bold"
+                android:textSize="@dimen/_13ssp"
                 android:id="@+id/perf_hud_items"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
