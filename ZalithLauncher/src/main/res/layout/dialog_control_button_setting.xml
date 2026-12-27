@@ -13,8 +13,8 @@
         android:id="@+id/edit_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="@dimen/padding_moderate"
-        android:paddingVertical="@dimen/padding_moderate"
+        android:paddingHorizontal="@dimen/_14sdp"
+        android:paddingVertical="@dimen/_14sdp"
         app:layout_optimizationLevel="standard|dimensions|chains">
 
 
@@ -26,7 +26,10 @@
             android:gravity="center"
             android:text="@string/generic_name"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
         <com.movtery.zalithlauncher.ui.view.AnimEditText
             android:id="@+id/editName_editText"
@@ -51,7 +54,10 @@
             android:text="@string/customctrl_size"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/editName_editText"
-            tools:visibility="visible" />
+            tools:visibility="visible"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
         <com.movtery.zalithlauncher.ui.view.AnimEditText
             android:id="@+id/editSize_editTextX"
@@ -94,7 +100,10 @@
             android:layout_height="wrap_content"
             android:text="@string/customctrl_mapping"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editSize_editTextX" />
+            app:layout_constraintTop_toBottomOf="@+id/editSize_editTextX"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
         <!--
             Spinners are hidden to handle to workaround the horizontal offset.
@@ -162,9 +171,12 @@
 
         <TextView
             android:id="@+id/mapping_1_textview"
+            android:background="@drawable/background_field"
             style="?android:attr/spinnerItemStyle"
             android:layout_width="0dp"
-            android:layout_height="@dimen/_30sdp"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_margin="@dimen/_2sdp"
+            android:padding="0dp"
             android:ellipsize="marquee"
             android:gravity="center"
             android:singleLine="true"
@@ -187,9 +199,12 @@
 
         <TextView
             android:id="@+id/mapping_2_textview"
+            android:background="@drawable/background_field"
             style="?android:attr/spinnerItemStyle"
             android:layout_width="0dp"
-            android:layout_height="@dimen/_30sdp"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_margin="@dimen/_2sdp"
+            android:padding="0dp"
             android:ellipsize="marquee"
             android:gravity="center"
             android:singleLine="true"
@@ -201,9 +216,12 @@
 
         <TextView
             android:id="@+id/mapping_3_textview"
+            android:background="@drawable/background_field"
             style="?android:attr/spinnerItemStyle"
             android:layout_width="0dp"
-            android:layout_height="@dimen/_30sdp"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_margin="@dimen/_2sdp"
+            android:padding="0dp"
             android:ellipsize="marquee"
             android:gravity="center"
             android:singleLine="true"
@@ -226,9 +244,12 @@
 
         <TextView
             android:id="@+id/mapping_4_textview"
+            android:background="@drawable/background_field"
             style="?android:attr/spinnerItemStyle"
             android:layout_width="0dp"
-            android:layout_height="@dimen/_30sdp"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_margin="@dimen/_2sdp"
+            android:padding="0dp"
             android:ellipsize="marquee"
             android:gravity="center"
             android:singleLine="true"
@@ -248,7 +269,10 @@
             android:gravity="center"
             android:text="@string/customctrl_orientation"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/mapping_3_textview" />
+            app:layout_constraintTop_toBottomOf="@+id/mapping_3_textview"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
         <Spinner
             android:id="@+id/editOrientation_spinner"
@@ -335,7 +359,10 @@
             android:paddingEnd="@dimen/_5sdp"
             android:text="@string/customctrl_stroke_width"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/editStrokeColor_textView" />
+            app:layout_constraintTop_toBottomOf="@id/editStrokeColor_textView"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
         <SeekBar
             android:id="@+id/editStrokeWidth_seekbar"
@@ -381,7 +408,10 @@
             android:gravity="center"
             android:text="@string/customctrl_corner_radius"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/editStrokeWidth_seekbar" />
+            app:layout_constraintTop_toBottomOf="@id/editStrokeWidth_seekbar"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
         <SeekBar
             android:id="@+id/editCornerRadius_seekbar"
@@ -409,7 +439,10 @@
             android:gravity="center"
             android:text="@string/customctrl_button_opacity"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editCornerRadius_seekbar" />
+            app:layout_constraintTop_toBottomOf="@+id/editCornerRadius_seekbar"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
         <SeekBar
             android:id="@+id/editButtonOpacity_seekbar"
@@ -436,7 +469,10 @@
             android:layout_height="wrap_content"
             android:text="@string/controls_visibility"
             app:layout_constraintTop_toBottomOf="@+id/editButtonOpacity_seekbar"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
         <CheckBox
             android:id="@+id/visibility_game_checkbox"

@@ -23,7 +23,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/_8sdp"
-        android:text="@string/other_login_email"/>
+        android:text="@string/other_login_email"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
     <com.movtery.zalithlauncher.ui.view.AnimEditText
         android:id="@+id/email_edit"
@@ -44,7 +47,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_8sdp"
         android:layout_marginHorizontal="@dimen/_8sdp"
-        android:text="@string/other_login_password"/>
+        android:text="@string/other_login_password"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
     <com.movtery.zalithlauncher.ui.view.AnimEditText
         android:id="@+id/password_edit"
@@ -66,7 +72,9 @@
         android:layout_marginHorizontal="@dimen/_8sdp"
         android:background="?attr/selectableItemBackground"
         android:text="@string/other_login_registry_now"
-        android:textColor="@android:color/holo_green_dark"/>
+        android:textColor="@android:color/holo_green_dark"
+            android:textStyle="bold"
+            android:paddingVertical="@dimen/_4sdp" />
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:layout_width="match_parent"
@@ -77,22 +85,24 @@
             android:gravity="end">
 
         <com.google.android.material.button.MaterialButton
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Widget.Material3.Button.TonalButton"
             android:id="@+id/cancel_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/_2sdp"
             android:text="@android:string/cancel"
-            android:minHeight="@dimen/_40sdp"/>
+            android:minHeight="@dimen/_40sdp"
+                    android:minWidth="@dimen/_90sdp" />
 
         <com.google.android.material.button.MaterialButton
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Widget.Material3.Button"
             android:id="@+id/login_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_2sdp"
             android:text="@string/generic_login"
-            android:minHeight="@dimen/_40sdp"/>
+            android:minHeight="@dimen/_40sdp"
+                    android:minWidth="@dimen/_90sdp" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 

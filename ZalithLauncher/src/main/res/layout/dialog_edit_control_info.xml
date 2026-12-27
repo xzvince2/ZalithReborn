@@ -41,7 +41,10 @@
                     android:layout_height="wrap_content"
                     android:text="@string/controls_info_file_name"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
                 <com.movtery.zalithlauncher.ui.view.AnimEditText
                     android:id="@+id/file_name_edit"
@@ -64,7 +67,10 @@
                     android:layout_height="wrap_content"
                     android:text="@string/controls_info_name"
                     app:layout_constraintStart_toStartOf="@+id/name_edit"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
                 <com.movtery.zalithlauncher.ui.view.AnimEditText
                     android:id="@+id/name_edit"
@@ -95,7 +101,10 @@
                     android:layout_height="wrap_content"
                     android:text="@string/controls_info_version"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
                 <com.movtery.zalithlauncher.ui.view.AnimEditText
                     android:id="@+id/version_edit"
@@ -118,7 +127,10 @@
                     android:layout_height="wrap_content"
                     android:text="@string/controls_info_author"
                     app:layout_constraintStart_toStartOf="@+id/author_edit"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
                 <com.movtery.zalithlauncher.ui.view.AnimEditText
                     android:id="@+id/author_edit"
@@ -142,7 +154,10 @@
                 android:layout_marginTop="@dimen/_8sdp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/controls_info_desc"/>
+                android:text="@string/controls_info_desc"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:paddingVertical="@dimen/_4sdp" />
 
             <com.movtery.zalithlauncher.ui.view.AnimEditText
                 android:id="@+id/desc_edit"
@@ -165,22 +180,24 @@
             android:gravity="end">
 
                 <com.google.android.material.button.MaterialButton
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Widget.Material3.Button.TonalButton"
                     android:id="@+id/cancel_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/_2sdp"
                     android:text="@android:string/cancel"
-                    android:minHeight="@dimen/_40sdp"/>
+                    android:minHeight="@dimen/_40sdp"
+                    android:minWidth="@dimen/_90sdp" />
 
                 <com.google.android.material.button.MaterialButton
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Widget.Material3.Button"
                     android:id="@+id/confirm_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_2sdp"
                     android:text="@string/generic_confirm"
-                    android:minHeight="@dimen/_40sdp"/>
+                    android:minHeight="@dimen/_40sdp"
+                    android:minWidth="@dimen/_90sdp" />
 
             </androidx.appcompat.widget.LinearLayoutCompat>
 

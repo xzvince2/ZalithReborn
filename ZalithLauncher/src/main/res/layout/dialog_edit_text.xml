@@ -52,10 +52,12 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_8sdp"
-                    app:boxCornerRadiusBottomEnd="@dimen/_12sdp"
-                    app:boxCornerRadiusBottomStart="@dimen/_12sdp"
-                    app:boxCornerRadiusTopEnd="@dimen/_12sdp"
-                    app:boxCornerRadiusTopStart="@dimen/_12sdp"
+                    app:boxBackgroundColor="@color/field_fill"
+                    app:boxStrokeColor="@color/menu_progress"
+                    app:boxCornerRadiusBottomEnd="@dimen/_18sdp"
+                    app:boxCornerRadiusBottomStart="@dimen/_18sdp"
+                    app:boxCornerRadiusTopEnd="@dimen/_18sdp"
+                    app:boxCornerRadiusTopStart="@dimen/_18sdp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/check_box"
                     app:layout_constraintTop_toTopOf="parent"
@@ -93,22 +95,24 @@
             android:gravity="end">
 
                 <com.google.android.material.button.MaterialButton
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Widget.Material3.Button.TonalButton"
                     android:id="@+id/cancel_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/_2sdp"
                     android:text="@android:string/cancel"
-                    android:minHeight="@dimen/_40sdp"/>
+                    android:minHeight="@dimen/_40sdp"
+                    android:minWidth="@dimen/_90sdp" />
 
                 <com.google.android.material.button.MaterialButton
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Widget.Material3.Button"
                     android:id="@+id/confirm_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_2sdp"
                     android:text="@string/generic_confirm"
-                    android:minHeight="@dimen/_40sdp"/>
+                    android:minHeight="@dimen/_40sdp"
+                    android:minWidth="@dimen/_90sdp" />
 
             </androidx.appcompat.widget.LinearLayoutCompat>
 

@@ -106,6 +106,7 @@ class TerracottaDialog(private val activity: Activity) {
         card(0, 3, R.string.terracotta_host, R.string.terracotta_host_desc) { Terracotta.host(player) }
 
         val input = EditText(activity).apply {
+            setBackgroundResource(R.drawable.background_field)
             hint = "U/XXXX-XXXX-XXXX-XXXX"
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
         }
