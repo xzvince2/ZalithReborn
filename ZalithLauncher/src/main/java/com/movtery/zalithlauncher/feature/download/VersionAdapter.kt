@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.feature.download
 
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards
 import android.graphics.Color
 import com.movtery.zalithlauncher.feature.download.install.DependencyInstaller
 import com.movtery.zalithlauncher.feature.download.install.InstalledFiles
@@ -48,6 +49,7 @@ class VersionAdapter(
     }
 
     override fun onBindViewHolder(holder: InnerHolder, position: Int) {
+        SegmentedCards.apply(holder.itemView, position, itemCount)
         holder.setData(mData!![position])
     }
 

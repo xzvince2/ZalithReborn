@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.feature.mod.modloader
 
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -26,6 +27,7 @@ class ModVersionListAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        SegmentedCards.apply(holder.itemView, position, itemCount)
         holder.setView(mData[position])
     }
 

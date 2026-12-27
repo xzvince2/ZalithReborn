@@ -59,6 +59,7 @@ abstract class AbstractResourceDownloadFragment(
     private lateinit var mModLoaderAdapter: ObjectSpinnerAdapter<ModLoader>
     private var mCurrentPlatform: Platform = Platform.CURSEFORGE
     private val mFilters: Filters = Filters()
+    private var mFiltersChanged = false
 
     private val mInfoAdapter = InfoAdapter(parentFragment,
         object : InfoAdapter.CallSearchListener {
@@ -131,6 +132,7 @@ abstract class AbstractResourceDownloadFragment(
                     override fun onVersionSelected(version: String?) {
                         selectedMcVersionView.text = version
                         mFilters.mcVersion = version
+                        mFiltersChanged = true
                         selectVersionDialog.dismiss()
                     }
                 })
@@ -138,6 +140,8 @@ abstract class AbstractResourceDownloadFragment(
             }
             selectedMcVersionView.setOnLongClickListener {
                 selectedMcVersionView.text = null
+                mFilters.mcVersion = null
+                mFiltersChanged = true
                 true
             }
         }
@@ -159,15 +163,22 @@ abstract class AbstractResourceDownloadFragment(
             }
 
             setSpinner(sortSpinner, mSortAdapter)
-            setSpinnerListener<Sort>(sortSpinner) { mFilters.sort = it }
+            setSpinnerListener<Sort>(sortSpinner) {
+                mFilters.sort = it
+                mFiltersChanged = true
+            }
 
             setSpinner(categorySpinner, mCategoryAdapter)
-            setSpinnerListener<Category>(binding.categorySpinner) { mFilters.category = it }
+            setSpinnerListener<Category>(binding.categorySpinner) {
+                mFilters.category = it
+                mFiltersChanged = true
+            }
 
             modloaderLayout.visibility = if (showModloader) {
                 setSpinner(modloaderSpinner, mModLoaderAdapter)
                 setSpinnerListener<ModLoader>(modloaderSpinner) {
                     mFilters.modloader = it.takeIf { loader -> loader != ModLoader.ALL }
+                    mFiltersChanged = true
                 }
                 View.VISIBLE
             } else {
@@ -182,7 +193,12 @@ abstract class AbstractResourceDownloadFragment(
                 initSpinnerIndex()
                 binding.selectedMcVersionView.text = null
                 mFilters.mcVersion = null
+                mFiltersChanged = true
             }
+
+            filterButton.setOnClickListener { setFilterPanel(filterPanel.visibility != View.VISIBLE) }
+            filterScrim.setOnClickListener { setFilterPanel(false) }
+            mFiltersChanged = false
 
             returnButton.setOnClickListener { ZHTools.onBackPressed(requireActivity()) }
         }
@@ -196,6 +212,14 @@ abstract class AbstractResourceDownloadFragment(
             setIsFocusable(true)
             lifecycleOwner = this@AbstractResourceDownloadFragment
         }
+    }
+
+    /** Changed filters are searched for when the panel closes */
+    private fun setFilterPanel(show: Boolean) {
+        if (!show) closeSpinner()
+        binding.filterPanel.visibility = if (show) View.VISIBLE else View.GONE
+        binding.filterScrim.visibility = binding.filterPanel.visibility
+        if (!show && mFiltersChanged) search()
     }
 
     private fun initSpinnerIndex() {
@@ -241,14 +265,14 @@ abstract class AbstractResourceDownloadFragment(
 
     override fun slideIn(animPlayer: AnimPlayer) {
         binding.apply {
-            animPlayer.apply(AnimPlayer.Entry(operateLayout, Animations.BounceInLeft))
+            animPlayer.apply(AnimPlayer.Entry(operateLayout, Animations.BounceInDown))
                 .apply(AnimPlayer.Entry(downloadLayout, Animations.BounceInDown))
         }
     }
 
     override fun slideOut(animPlayer: AnimPlayer) {
         binding.apply {
-            animPlayer.apply(AnimPlayer.Entry(operateLayout, Animations.FadeOutRight))
+            animPlayer.apply(AnimPlayer.Entry(operateLayout, Animations.FadeOutUp))
                 .apply(AnimPlayer.Entry(downloadLayout, Animations.FadeOutUp))
         }
     }
@@ -283,6 +307,7 @@ abstract class AbstractResourceDownloadFragment(
      * 清除上一次的搜索状态，然后执行搜索
      */
     private fun search() {
+        mFiltersChanged = false
         setStatusText(false)
         setRecyclerView(false)
         setLoadingLayout(true)

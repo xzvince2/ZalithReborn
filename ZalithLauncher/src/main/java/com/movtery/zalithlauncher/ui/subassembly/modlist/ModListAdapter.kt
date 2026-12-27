@@ -1,7 +1,9 @@
 package com.movtery.zalithlauncher.ui.subassembly.modlist
 
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
 import android.view.View
@@ -27,6 +29,7 @@ class ModListAdapter(
     }
 
     override fun onBindViewHolder(holder: InnerHolder, position: Int) {
+        SegmentedCards.apply(holder.itemView, position, itemCount)
         holder.setData(mData!![position])
     }
 
@@ -69,10 +72,10 @@ class ModListAdapter(
 
                 val visibility = if (item.isAdapt) run {
                     mIconUtils.value?.start(currentVersionIcon)
-                    root.background.setTint(DependencyType.OPTIONAL.color)
+                    root.backgroundTintList = ColorStateList.valueOf(DependencyType.OPTIONAL.color)
                     View.VISIBLE
                 } else run {
-                    root.background.setTintList(null)
+                    root.backgroundTintList = null
                     View.GONE
                 }
 

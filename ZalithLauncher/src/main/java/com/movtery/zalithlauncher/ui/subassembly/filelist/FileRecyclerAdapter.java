@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.subassembly.filelist;
 
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
@@ -42,6 +43,7 @@ public class FileRecyclerAdapter extends RecyclerView.Adapter<FileRecyclerAdapte
 
     @Override
     public void onBindViewHolder(@NonNull InnerHolder holder, int position) {
+        SegmentedCards.apply(holder.itemView, position, getItemCount());
         holder.setData(mData.get(position), position);
     }
 

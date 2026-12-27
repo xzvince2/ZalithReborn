@@ -4,6 +4,7 @@
     <string name="generic_open">Open</string>
     <string name="generic_close">Close</string>
     <string name="generic_return">Return</string>
+    <string name="download_ui_filter">Filters</string>
     <string name="generic_edit">Edit</string>
     <string name="generic_share">Share</string>
     <string name="generic_move">Move</string>

@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.feature.download
 
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards
 import com.movtery.zalithlauncher.feature.download.enums.Classify
 import com.movtery.zalithlauncher.feature.download.install.QuickInstaller
 import com.movtery.zalithlauncher.feature.download.install.InstalledFiles
@@ -73,7 +74,10 @@ class InfoAdapter(
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (getItemViewType(position)) {
-            VIEW_TYPE_MOD_ITEM -> (holder as ViewHolder).setStateLimited(mItems[position])
+            VIEW_TYPE_MOD_ITEM -> {
+                SegmentedCards.apply(holder.itemView, position, mItems.size)
+                (holder as ViewHolder).setStateLimited(mItems[position])
+            }
             VIEW_TYPE_LOADING -> listener.loadMoreResult()
             else -> throw RuntimeException("Unimplemented view type!")
         }

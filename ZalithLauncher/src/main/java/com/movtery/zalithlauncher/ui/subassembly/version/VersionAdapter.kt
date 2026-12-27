@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.subassembly.version
 
+import com.movtery.zalithlauncher.ui.layout.SegmentedCards
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
@@ -97,6 +98,7 @@ class VersionAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        SegmentedCards.apply(holder.itemView, position, itemCount)
         holder.bind(versions[position])
     }
 
