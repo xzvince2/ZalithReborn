@@ -1,5 +1,11 @@
 package com.movtery.zalithlauncher.ui.dialog
 
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.ViewCompat
+import android.view.Window
+import android.os.Build
 import com.google.android.material.button.MaterialButton
 import android.widget.FrameLayout
 import android.graphics.drawable.GradientDrawable
@@ -128,14 +134,38 @@ class TextEditorDialog(context: Context, private val file: File) : Dialog(contex
         setContentView(root)
         applyTheme(preferences.getBoolean(KEY_DARK, true))
 
-        window?.apply {
-            setBackgroundDrawable(null)
-            decorView.setPadding(0, 0, 0, 0)
-            setLayout(MATCH_PARENT, MATCH_PARENT)
-            setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
-        }
+        window?.let { fillScreen(it) }
         setCancelable(false)
         setOnDismissListener { editor.release() }
+    }
+
+    /** Covers the whole display, including the status bar, navigation bar and cutout */
+    private fun fillScreen(window: Window) {
+        window.setBackgroundDrawable(null)
+        window.decorView.setPadding(0, 0, 0, 0)
+        window.setLayout(MATCH_PARENT, MATCH_PARENT)
+        window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
+        }
+        // Keep the buttons clear of the cutout, and the text above the keyboard
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+            val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+            view.setPadding(
+                dp(8) + cutout.left, dp(8) + cutout.top,
+                dp(8) + cutout.right, dp(8) + maxOf(cutout.bottom, keyboard.bottom)
+            )
+            insets
+        }
     }
 
     private fun dp(value: Int) = (value * context.resources.displayMetrics.density).toInt()
