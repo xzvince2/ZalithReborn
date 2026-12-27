@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.fragment.settings
 
+import com.movtery.zalithlauncher.ui.fragment.settings.wrapper.ListSettingsWrapper
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -35,11 +36,44 @@ class ExperimentalSettingsFragment :
             binding.dumpShaders
         )
 
-        SwitchSettingsWrapper(
+        ListSettingsWrapper(
             context,
-            AllSettings.bigCoreAffinity,
-            binding.bigCoreAffinityLayout,
-            binding.bigCoreAffinity
+            AllSettings.jvmProfile,
+            binding.jvmProfileLayout,
+            binding.jvmProfileTitle,
+            binding.jvmProfileValue,
+            arrayOf(
+                getString(R.string.generic_default),
+                getString(R.string.jvm_profile_smooth),
+                getString(R.string.jvm_profile_low_memory)
+            ),
+            arrayOf("default", "smooth", "low_memory")
+        )
+
+        ListSettingsWrapper(
+            context,
+            AllSettings.coreAffinity,
+            binding.coreAffinityLayout,
+            binding.coreAffinityTitle,
+            binding.coreAffinityValue,
+            arrayOf(
+                getString(R.string.core_affinity_off),
+                getString(R.string.core_affinity_fastest),
+                getString(R.string.core_affinity_big),
+                getString(R.string.core_affinity_all)
+            ),
+            arrayOf("off", "fastest", "big", "all")
+        )
+
+        val threads = (1..Runtime.getRuntime().availableProcessors()).map { it.toString() }
+        ListSettingsWrapper(
+            context,
+            AllSettings.javaThreads,
+            binding.javaThreadsLayout,
+            binding.javaThreadsTitle,
+            binding.javaThreadsValue,
+            (listOf(getString(R.string.java_threads_auto)) + threads).toTypedArray(),
+            (listOf("auto") + threads).toTypedArray()
         )
 
         SeekBarSettingsWrapper(

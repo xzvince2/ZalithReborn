@@ -226,7 +226,10 @@ EXTERNAL_API void pojavSwapBuffers() {
 
 }
 
+void bigcore_apply_render_affinity(void);
+
 EXTERNAL_API void pojavMakeCurrent(void* window) {
+    bigcore_apply_render_affinity();
     if (pojav_environ->config_renderer == RENDERER_VK_ZINK
      || pojav_environ->config_renderer == RENDERER_GL4ES)
     {

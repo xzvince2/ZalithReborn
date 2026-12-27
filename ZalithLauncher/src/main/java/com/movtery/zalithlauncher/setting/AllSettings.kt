@@ -241,7 +241,13 @@ class AllSettings {
         val dumpShaders = BooleanSettingUnit("dump_shaders", false)
 
         @JvmStatic
-        val bigCoreAffinity = BooleanSettingUnit("bigCoreAffinity", false)
+        val coreAffinity = StringSettingUnit("coreAffinity", "off")
+
+        @JvmStatic
+        val jvmProfile = StringSettingUnit("jvmProfile", "default")
+
+        @JvmStatic
+        val javaThreads = StringSettingUnit("javaThreads", "auto")
 
         @JvmStatic
         val tcVibrateDuration = IntSettingUnit("tcVibrateDuration", 100)

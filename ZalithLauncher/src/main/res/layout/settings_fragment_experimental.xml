@@ -65,40 +65,96 @@
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
-                android:id="@+id/bigCoreAffinity_layout"
+                android:id="@+id/jvm_profile_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/ripple_rounded"
                 android:padding="@dimen/_16sdp">
 
                 <TextView
-                    android:id="@+id/bigCoreAffinity_title"
+                    android:id="@+id/jvm_profile_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:layout_toStartOf="@+id/bigCoreAffinity"
-                    android:text="@string/setting_force_big_core_title"
+                    android:text="@string/setting_jvm_profile_title"
                     android:textColor="@color/black_or_white"
                     android:textSize="@dimen/_14ssp"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/bigCoreAffinity_summary"
-                    android:layout_width="0dp"
+                    android:id="@+id/jvm_profile_summary"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/bigCoreAffinity_title"
-                    android:layout_alignParentStart="true"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:layout_toStartOf="@+id/bigCoreAffinity"
-                    android:text="@string/setting_force_big_core_desc" />
+                    android:layout_below="@+id/jvm_profile_title"
+                    android:text="@string/setting_jvm_profile_desc" />
 
-                <Switch
-                    android:id="@+id/bigCoreAffinity"
+                <TextView
+                    android:id="@+id/jvm_profile_value"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/jvm_profile_summary"
+                    android:textStyle="bold" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/core_affinity_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/ripple_rounded"
+                android:padding="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/core_affinity_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
+                    android:text="@string/setting_core_affinity_title"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_14ssp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/core_affinity_summary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/core_affinity_title"
+                    android:text="@string/setting_core_affinity_desc" />
+
+                <TextView
+                    android:id="@+id/core_affinity_value"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/core_affinity_summary"
+                    android:textStyle="bold" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/java_threads_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/ripple_rounded"
+                android:padding="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/java_threads_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/setting_java_threads_title"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_14ssp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/java_threads_summary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/java_threads_title"
+                    android:text="@string/setting_java_threads_desc" />
+
+                <TextView
+                    android:id="@+id/java_threads_value"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/java_threads_summary"
+                    android:textStyle="bold" />
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
         </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>

@@ -236,8 +236,8 @@ public final class JREUtils {
             envMap.put("POJAV_ZINK_PREFER_SYSTEM_DRIVER", "1");
         if (AllSettings.getVsyncInZink().getValue())
             envMap.put("POJAV_VSYNC_IN_ZINK", "1");
-        if (AllSettings.getBigCoreAffinity().getValue())
-            envMap.put("POJAV_BIG_CORE_AFFINITY", "1");
+        if (!"off".equals(AllSettings.getCoreAffinity().getValue()))
+            envMap.put("POJAV_CORE_AFFINITY", AllSettings.getCoreAffinity().getValue());
         if (FFmpegPlugin.isAvailable)
             envMap.put("POJAV_FFMPEG_PATH", FFmpegPlugin.executablePath);
     }
@@ -378,9 +378,51 @@ public final class JREUtils {
         }
     }
 
+    public static native void applyCoreAffinity();
+
+    private static int javaThreadCount() {
+        int cores = java.lang.Runtime.getRuntime().availableProcessors();
+        try {
+            return Math.max(1, Math.min(cores, Integer.parseInt(AllSettings.getJavaThreads().getValue())));
+        } catch (NumberFormatException e) {
+            return cores;
+        }
+    }
+
+    /** JVM flags of the chosen profile */
+    private static List<String> profileArgs(int javaVersion, List<String> otherArgs) {
+        List<String> args = new ArrayList<>();
+        String profile = AllSettings.getJvmProfile().getValue();
+        if ("default".equals(profile)) return args;
+        //Two collectors at once stop Java from starting, so a chosen one is kept
+        boolean hasCollector = false;
+        for (String arg : otherArgs) {
+            if (arg.startsWith("-XX:+Use") && arg.endsWith("GC")) hasCollector = true;
+        }
+        args.add("-XX:+IgnoreUnrecognizedVMOptions");
+        if ("smooth".equals(profile)) {
+            if (!hasCollector) args.add("-XX:+UseG1GC");
+            args.add("-XX:+UnlockExperimentalVMOptions");
+            args.add("-XX:MaxGCPauseMillis=50");
+            args.add("-XX:G1NewSizePercent=20");
+            args.add("-XX:G1ReservePercent=20");
+            args.add("-XX:+ParallelRefProcEnabled");
+            args.add("-XX:+DisableExplicitGC");
+        } else {
+            if (!hasCollector) args.add("-XX:+UseSerialGC");
+            args.add("-XX:MinHeapFreeRatio=10");
+            args.add("-XX:MaxHeapFreeRatio=20");
+            args.add("-XX:ReservedCodeCacheSize=128M");
+            //Only newer Java can do this without G1
+            if (javaVersion >= 18) args.add("-XX:+UseStringDeduplication");
+        }
+        return args;
+    }
+
     private static void launchJavaVM(
             final AppCompatActivity activity,
             String runtimeHome,
+            int javaVersion,
             Version gameVersion,
             final List<String> JVMArgs,
             final String userArgsString
@@ -404,7 +446,9 @@ public final class JREUtils {
         userArgs.add("-javaagent:" + LibPath.MIO_LIB_PATCHER.getAbsolutePath());
 
         //Add automatically generated args
-        userArgs.add("-Xms" + VersionConfig.currentRamAllocation() + "M");
+        boolean lowMemory = gameVersion != null && "low_memory".equals(AllSettings.getJvmProfile().getValue());
+        int ram = VersionConfig.currentRamAllocation();
+        userArgs.add("-Xms" + (lowMemory ? Math.min(256, ram) : ram) + "M");
         userArgs.add("-Xmx" + VersionConfig.currentRamAllocation() + "M");
         if (Renderers.INSTANCE.isCurrentRendererValid()) userArgs.add("-Dorg.lwjgl.opengl.libname=" + loadGraphicsLibrary());
 
@@ -413,9 +457,11 @@ public final class JREUtils {
         userArgs.add("-Dorg.lwjgl.freetype.libname="+ DIR_NATIVE_LIB +"/libfreetype.so");
 
         // Some phones are not using the right number of cores, fix that
-        userArgs.add("-XX:ActiveProcessorCount=" + java.lang.Runtime.getRuntime().availableProcessors());
+        userArgs.add("-XX:ActiveProcessorCount=" + javaThreadCount());
 
         userArgs.addAll(JVMArgs);
+        //First, so the user's own arguments win
+        if (gameVersion != null) userArgs.addAll(0, profileArgs(javaVersion, userArgs));
         activity.runOnUiThread(() -> Toast.makeText(activity, activity.getString(R.string.autoram_info_msg, VersionConfig.currentRamAllocation()), Toast.LENGTH_SHORT).show());
         System.out.println(JVMArgs);
         for (int i = 0; i < userArgs.size(); i++) {
@@ -431,6 +477,8 @@ public final class JREUtils {
         chdir(gameVersion == null ? ProfilePathHome.getGameHome() : gameVersion.getGameDir().getAbsolutePath());
         userArgs.add(0,"java"); //argv[0] is the program name according to C standard.
 
+        //The threads of the game inherit this
+        applyCoreAffinity();
         final int exitCode = VMLauncher.launchJVM(userArgs.toArray(new String[0]));
         Logger.appendToLog("Java Exit code: " + exitCode);
         if (exitCode != 0) {
@@ -458,7 +506,7 @@ public final class JREUtils {
 
         initGraphicAndSoundEngine(gameVersion != null);
 
-        launchJavaVM(activity, runtimeHome, gameVersion, JVMArgs, userArgsString);
+        launchJavaVM(activity, runtimeHome, runtime.javaVersion, gameVersion, JVMArgs, userArgsString);
     }
 
     /**
