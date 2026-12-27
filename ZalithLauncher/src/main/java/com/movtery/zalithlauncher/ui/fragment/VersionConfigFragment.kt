@@ -1,5 +1,8 @@
 package com.movtery.zalithlauncher.ui.fragment
 
+import com.movtery.zalithlauncher.ui.dialog.EditTextDialog
+import android.widget.SeekBar
+import android.text.InputType
 import android.content.Context
 import android.net.Uri
 import android.os.Bundle
@@ -113,10 +116,30 @@ class VersionConfigFragment : FragmentWithAnim(R.layout.fragment_version_config)
 
             val totalRam = Tools.getTotalDeviceMemory(requireContext())
             ramDesc.text = getString(R.string.version_config_ram_desc, totalRam)
-            ramEdit.doAfterTextChanged { text ->
-                //Empty follows the launcher setting; anything else stays within what the device has
-                val value = getEditableValue(text).toIntOrNull()
-                mTempConfig?.setRamAllocation(value?.coerceIn(256, maxOf(totalRam, 256)) ?: 0)
+            val maxRam = maxOf(totalRam, 256)
+            ramSeekbar.max = maxRam
+            ramSeekbar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
+                    if (fromUser) setRam(progress)
+                }
+                override fun onStartTrackingTouch(seekBar: SeekBar) {}
+                override fun onStopTrackingTouch(seekBar: SeekBar) {
+                    if (seekBar.progress < 256) seekBar.progress = 0
+                }
+            })
+            ramValue.setOnClickListener {
+                EditTextDialog.Builder(requireContext())
+                    .setTitle(R.string.version_config_ram_title)
+                    .setMessage(R.string.version_config_ram_custom)
+                    .setEditText(ramSeekbar.progress.toString())
+                    .setInputType(InputType.TYPE_CLASS_NUMBER)
+                    .setConfirmListener { editBox, _ ->
+                        val value = editBox.text.toString().toIntOrNull() ?: 0
+                        val ram = if (value <= 0) 0 else value.coerceIn(256, maxRam)
+                        ramSeekbar.progress = ram
+                        setRam(ram)
+                        true
+                    }.showDialog()
             }
 
             initSpinners(isolationType, rendererSpinner, driverSpinner, runtimeSpinner)
@@ -136,6 +159,13 @@ class VersionConfigFragment : FragmentWithAnim(R.layout.fragment_version_config)
     private fun disableCustomPath(disable: Boolean) {
         binding.customPath.isEnabled = !disable
         binding.resetCustomPath.isEnabled = !disable
+    }
+
+    /** Below 256 MB means following the launcher setting */
+    private fun setRam(progress: Int) {
+        val ram = if (progress < 256) 0 else progress
+        mTempConfig?.setRamAllocation(ram)
+        binding.ramValue.text = if (ram == 0) getString(R.string.pedit_default) else "$ram MB"
     }
 
     private fun initSpinners(vararg spinners: PowerSpinnerView) {
@@ -338,7 +368,8 @@ class VersionConfigFragment : FragmentWithAnim(R.layout.fragment_version_config)
                 //JVM 启动参数
                 jvmArgsEdit.setText(config.getJavaArgs())
 
-                ramEdit.setText(config.getRamAllocation().takeIf { it > 0 }?.toString() ?: "")
+                ramSeekbar.progress = config.getRamAllocation()
+                setRam(config.getRamAllocation())
 
                 //Java 运行环境
                 val runtimes = MultiRTUtils.getRuntimes()

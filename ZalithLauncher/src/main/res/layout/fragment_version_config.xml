@@ -267,17 +267,27 @@
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/_10ssp" />
 
-                    <com.movtery.zalithlauncher.ui.view.AnimEditText
-                        android:id="@+id/ram_edit"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/background_item"
-                        android:ems="10"
-                        android:hint="@string/pedit_default"
-                        android:inputType="number"
-                        android:maxLength="6"
-                        android:padding="@dimen/padding_heavy"
-                        android:textSize="@dimen/_13ssp" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <SeekBar
+                            android:id="@+id/ram_seekbar"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/ram_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/background_item"
+                            android:padding="@dimen/padding_heavy"
+                            android:textColor="@color/black_or_white"
+                            android:textSize="@dimen/_13ssp" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/runtime_title"
