@@ -23,3 +23,6 @@
  }
 
 
+
+# Terracotta multiplayer (native code looks these up by name)
+-keep class net.burningtnt.terracotta.** { *; }

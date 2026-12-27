@@ -117,6 +117,20 @@
         <service
             android:name="net.kdt.pojavlaunch.services.ProgressService"
             android:foregroundServiceType="dataSync" />
+        <service
+            android:name="com.movtery.zalithlauncher.terracotta.TerracottaVpnService"
+            android:exported="true"
+            android:foregroundServiceType="specialUse"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:process=":game"
+            tools:ignore="VpnServicePolicy">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="VPN tunnel for the multiplayer feature" />
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
         <service android:name="net.kdt.pojavlaunch.services.GameService" android:process=":game"
             android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="terracotta_title">Multiplayer (Terracotta)</string>
+    <string name="terracotta_notification">Multiplayer connection is running</string>
+    <string name="terracotta_vpn_failed">Could not start the VPN connection</string>
+    <string name="terracotta_host">Host a room</string>
+    <string name="terracotta_host_desc">Get an invite code for your world</string>
+    <string name="terracotta_join">Join a room</string>
+    <string name="terracotta_join_desc">Enter a friend\'s invite code</string>
+    <string name="terracotta_credit">Powered by Terracotta (AGPL-3.0) and EasyTier. Tap for the source.</string>
+    <string name="terracotta_invalid_code">That invite code is not valid</string>
+    <string name="terracotta_paste">Paste</string>
+    <string name="terracotta_copy">Copy</string>
+    <string name="terracotta_copied">Copied</string>
+    <string name="terracotta_stop">Leave</string>
+    <string name="terracotta_scanning">Now open your world to LAN from the pause menu. Waiting for it…</string>
+    <string name="terracotta_starting">Creating the room…</string>
+    <string name="terracotta_connecting">Connecting to the room…</string>
+    <string name="terracotta_hosting">Room is ready. Share this code:</string>
+    <string name="terracotta_joined">Connected. Open Multiplayer and pick the LAN world, or use this address:</string>
+    <string name="terracotta_players">Players: %1$s</string>
+    <string name="terracotta_error">Connection failed</string>
+    <string name="terracotta_error_0">Could not reach the host</string>
+    <string name="terracotta_error_1">The host closed the connection</string>
+    <string name="terracotta_error_2">The network core stopped (guest)</string>
+    <string name="terracotta_error_3">The network core stopped (host)</string>
+    <string name="terracotta_error_4">The world is no longer reachable</string>
+    <string name="terracotta_error_5">The host sent an invalid response. Check that both launchers are up to date.</string>
+</resources>
