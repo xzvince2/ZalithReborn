@@ -44,6 +44,12 @@ static void bigcore_set_affinity(const char* mode) {
         if (lowest == 0 || freqs[i] < lowest) lowest = freqs[i];
     }
 
+    //No readable frequencies: any choice would be a guess, leave the affinity alone
+    if (highest == 0 && strcmp(mode, "all") != 0) {
+        printf("bigcore: CPU frequencies unavailable, %s affinity not applied\n", mode);
+        return;
+    }
+
     cpu_set_t set;
     CPU_ZERO(&set);
     if (!strcmp(mode, "fastest")) {
