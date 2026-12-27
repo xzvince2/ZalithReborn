@@ -776,6 +776,8 @@
     <string name="version_config_ram_title">Memory for this instance (MB)</string>
     <string name="version_config_ram_desc">Default follows the launcher setting. Device total: %1$d MB</string>
     <string name="version_manager_export">Export modpack</string>
+    <string name="version_manager_export_select">Choose what to export</string>
+    <string name="version_manager_export_toggle">All / none</string>
     <string name="version_manager_export_done">Exported: %1$d files linked, %2$d bundled</string>
     <string name="version_manager_export_offline">Could not reach the platform, so mods are bundled inside the pack</string>
     <string name="version_manager_modify">Change version or loader</string>

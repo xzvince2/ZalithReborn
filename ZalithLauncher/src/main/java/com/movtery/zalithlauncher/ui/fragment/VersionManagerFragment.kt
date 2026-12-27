@@ -1,5 +1,7 @@
 package com.movtery.zalithlauncher.ui.fragment
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import androidx.appcompat.app.AlertDialog
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
@@ -32,6 +34,7 @@ class VersionManagerFragment : FragmentWithAnim(R.layout.fragment_version_manage
     private lateinit var binding: FragmentVersionManagerBinding
 
     private var exportFormat = ModPackExporter.Format.MODRINTH
+    private var exportSelection: List<String> = emptyList()
     private val exportLauncher = registerForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip")
     ) { uri -> uri?.let { export(it) } }
@@ -41,19 +44,45 @@ class VersionManagerFragment : FragmentWithAnim(R.layout.fragment_version_manage
             requireActivity(), R.string.version_manager_export,
             arrayOf("Modrinth (.mrpack)", "CurseForge (.zip)"), { position ->
             exportFormat = ModPackExporter.Format.entries[position]
-            val extension = if (exportFormat == ModPackExporter.Format.MODRINTH) "mrpack" else "zip"
-            exportLauncher.launch("${version.getVersionName()}.$extension")
+            chooseExportFiles(version)
         }).show()
+    }
+
+    private fun chooseExportFiles(version: Version) {
+        val entries = ModPackExporter.listEntries(version.getGameDir())
+        val checked = BooleanArray(entries.size) { entries[it].selected }
+        val dialog = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.version_manager_export_select)
+            .setMultiChoiceItems(entries.map { it.path }.toTypedArray(), checked) { _, index, isChecked ->
+                checked[index] = isChecked
+            }
+            .setNegativeButton(R.string.generic_cancel, null)
+            .setNeutralButton(R.string.version_manager_export_toggle, null)
+            .setPositiveButton(R.string.generic_confirm) { _, _ ->
+                exportSelection = entries.filterIndexed { index, _ -> checked[index] }.map { it.path }
+                val extension = if (exportFormat == ModPackExporter.Format.MODRINTH) "mrpack" else "zip"
+                exportLauncher.launch("${version.getVersionName()}.$extension")
+            }
+            .show()
+        //Set here so the dialog stays open
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            val target = checked.any { !it }
+            for (index in checked.indices) {
+                checked[index] = target
+                dialog.listView.setItemChecked(index, target)
+            }
+        }
     }
 
     private fun export(uri: Uri) {
         val activity = requireActivity()
         val version = VersionsManager.getCurrentVersion() ?: return
         val format = exportFormat
+        val selection = exportSelection
         val dialog = ZHTools.showTaskRunningDialog(activity)
         Task.runTask {
             activity.contentResolver.openOutputStream(uri, "wt")!!.use {
-                ModPackExporter.export(version, format, it)
+                ModPackExporter.export(version, format, selection, it)
             }
         }.ended(TaskExecutors.getAndroidUI()) { result ->
             result ?: return@ended

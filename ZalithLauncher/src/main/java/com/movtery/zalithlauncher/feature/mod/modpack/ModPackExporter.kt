@@ -20,17 +20,30 @@ import java.util.zip.ZipOutputStream
 object ModPackExporter {
     enum class Format { MODRINTH, CURSEFORGE }
 
-    /** Saves are left out on purpose */
+    /** Worlds are offered too, but not selected by default */
     private val FOLDERS = listOf("mods", "config", "defaultconfigs", "kubejs", "scripts", "resourcepacks", "shaderpacks")
     private val FILES = listOf("options.txt", "servers.dat")
     private val REFERENCED = listOf("mods/", "resourcepacks/", "shaderpacks/")
 
     class Result(val referenced: Int, val bundled: Int, val lookupFailed: Boolean)
 
-    fun export(version: Version, format: Format, output: OutputStream): Result {
+    /** A file or folder the user can pick, as a path inside the game directory */
+    class Entry(val path: String, val selected: Boolean)
+
+    fun listEntries(gameDir: File): List<Entry> {
+        fun children(folder: String, selected: Boolean) = File(gameDir, folder).listFiles()
+            ?.sortedBy { it.name.lowercase() }
+            ?.map { Entry("$folder/${it.name}", selected) }
+            .orEmpty()
+        return FOLDERS.flatMap { children(it, true) } +
+                FILES.filter { File(gameDir, it).isFile }.map { Entry(it, true) } +
+                children("saves", false)
+    }
+
+    fun export(version: Version, format: Format, selected: List<String>, output: OutputStream): Result {
         val gameDir = version.getGameDir()
         val files = LinkedHashMap<String, File>()
-        (FOLDERS + FILES).forEach { name ->
+        selected.forEach { name ->
             File(gameDir, name).walkTopDown()
                 .filter { it.isFile }
                 .forEach { files[it.relativeTo(gameDir).invariantSeparatorsPath] = it }
