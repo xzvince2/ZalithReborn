@@ -145,10 +145,10 @@ class CustomMouseFragment : FragmentWithAnim(R.layout.fragment_custom_mouse) {
 
     private fun chooseCursorType() {
         val names: Array<CharSequence> = CursorShape.entries.map { getString(it.nameRes) }.toTypedArray()
-        SelectOptionDialog(requireActivity(), R.string.cursor_type, names) { position ->
+        SelectOptionDialog(requireActivity(), R.string.cursor_type, names, { position ->
             cursorShape = CursorShape.entries[position]
             loadData()
-        }.show()
+        }).show()
     }
 
     private fun initViews() {
