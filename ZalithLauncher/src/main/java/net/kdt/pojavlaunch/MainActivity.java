@@ -282,10 +282,10 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     private void bindFrameGeneration() {
         if (!new File(PathManager.DIR_FILE, "framegen/Lossless.dll").exists()
                 || !new File(PathManager.DIR_NATIVE_LIB, "libbloodframe.so").exists()) return;
-        binding.frameGenMenu.setVisibility(View.VISIBLE);
-        binding.frameGenMultiplier.setProgress(AllSettings.getFrameGeneration().getValue()
+        mGameMenuBinding.frameGenMenu.setVisibility(View.VISIBLE);
+        mGameMenuBinding.frameGenMultiplier.setProgress(AllSettings.getFrameGeneration().getValue()
                 ? AllSettings.getFrameGenMultiplier().getValue() - 1 : 0);
-        binding.frameGenFlow.setProgress((AllSettings.getFrameGenFlow().getValue() - 25) / 5);
+        mGameMenuBinding.frameGenFlow.setProgress((AllSettings.getFrameGenFlow().getValue() - 25) / 5);
         applyFrameGeneration(false);
         android.widget.SeekBar.OnSeekBarChangeListener listener = new android.widget.SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -300,21 +300,21 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 applyFrameGeneration(true);
             }
         };
-        binding.frameGenMultiplier.setOnSeekBarChangeListener(listener);
-        binding.frameGenFlow.setOnSeekBarChangeListener(listener);
+        mGameMenuBinding.frameGenMultiplier.setOnSeekBarChangeListener(listener);
+        mGameMenuBinding.frameGenFlow.setOnSeekBarChangeListener(listener);
     }
 
     private void updateFrameGenerationLabels() {
-        int step = binding.frameGenMultiplier.getProgress();
-        binding.frameGenLabel.setText(getString(R.string.frame_gen_menu_multiplier,
+        int step = mGameMenuBinding.frameGenMultiplier.getProgress();
+        mGameMenuBinding.frameGenLabel.setText(getString(R.string.frame_gen_menu_multiplier,
                 step == 0 ? getString(R.string.frame_gen_off) : (step + 1) + "x"));
-        binding.frameGenFlowLabel.setText(getString(R.string.frame_gen_menu_flow,
-                25 + binding.frameGenFlow.getProgress() * 5));
+        mGameMenuBinding.frameGenFlowLabel.setText(getString(R.string.frame_gen_menu_flow,
+                25 + mGameMenuBinding.frameGenFlow.getProgress() * 5));
     }
 
     private void applyFrameGeneration(boolean save) {
-        int step = binding.frameGenMultiplier.getProgress();
-        int flow = 25 + binding.frameGenFlow.getProgress() * 5;
+        int step = mGameMenuBinding.frameGenMultiplier.getProgress();
+        int flow = 25 + mGameMenuBinding.frameGenFlow.getProgress() * 5;
         updateFrameGenerationLabels();
         if (save) {
             AllSettings.getFrameGeneration().put(step > 0).save();
