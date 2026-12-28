@@ -60,7 +60,7 @@ if [[ ! -f $build/build.ninja ]]; then
         -DANDROID_PLATFORM=android-$api -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release \
         > "$build.log" 2>&1 || { tail -30 "$build.log" >&2; rm -rf "$build"; exit 1; }
 fi
-cmake --build "$build" -j "$jobs" --target bloodframe >> "$build.log" 2>&1 ||
+cmake --build "$build" -j "$jobs" --target bloodframe -- -k 0 >> "$build.log" 2>&1 ||
     { grep -E "error|FAILED" "$build.log" | tail -40 >&2; exit 1; }
 built=$(find "$build" -name libbloodframe.so -print -quit)
 [[ -n $built ]] || { echo "libbloodframe.so was not built, see $build.log" >&2; exit 1; }

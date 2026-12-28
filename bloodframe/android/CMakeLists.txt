@@ -30,6 +30,9 @@ add_compile_options(-Wno-deprecated-declarations -Wno-unused-template)
 # VK_ANDROID_external_memory_android_hardware_buffer types (framegen includes the plain headers).
 add_compile_definitions(VK_USE_PLATFORM_ANDROID_KHR)
 
+# NDK r25 libc++ does not bring <array> in transitively
+add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include array>")
+
 add_subdirectory(${LSFG_SRC}/thirdparty/dxbc dxbc EXCLUDE_FROM_ALL)
 add_subdirectory(${LSFG_SRC}/thirdparty/pe-parse/pe-parser-library pe-parse EXCLUDE_FROM_ALL)
 add_subdirectory(${LSFG_SRC}/thirdparty/volk volk EXCLUDE_FROM_ALL)
@@ -38,7 +41,7 @@ add_subdirectory(${LSFG_SRC}/mako mako EXCLUDE_FROM_ALL)
 
 # framegen/v3.1*_src/context.cpp call close() before their <unistd.h>; libc++ of the NDK does not
 # bring it in.
-target_compile_options(lsfg-vk-framegen PRIVATE -include unistd.h)
+target_compile_options(lsfg-vk-framegen PRIVATE "SHELL:-include unistd.h")
 
 add_library(bloodframe SHARED
   bb_lsfg.cpp
