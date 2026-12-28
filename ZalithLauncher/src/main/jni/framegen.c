@@ -8,6 +8,7 @@
 #include <GLES2/gl2ext.h>
 #include <android/hardware_buffer.h>
 #include <dlfcn.h>
+#include <jni.h>
 #include <poll.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -45,6 +46,12 @@ static PFNEGLGETNATIVECLIENTBUFFERANDROIDPROC p_clientBuffer;
 static PFNEGLPRESENTATIONTIMEANDROIDPROC p_presentationTime;
 static PFNGLEGLIMAGETARGETTEXTURE2DOESPROC p_imageTarget;
 
+static int64_t now_ns(void) {
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return t.tv_sec * 1000000000ll + t.tv_nsec;
+}
+
 static int state; // 0: not started, 1: running, -1: off for good
 static EGLContext context;
 static EGLDisplay display;
@@ -58,14 +65,17 @@ static GLuint textures[4], framebuffers[4];
 static uint64_t frame;
 static int batchFd = -1;
 static int64_t lastSwap, interval;
+static volatile int generatedFps;
+static int generatedCount;
+static int64_t countedSince;
+
+JNIEXPORT jint JNICALL
+Java_org_lwjgl_glfw_CallbackBridge_getGeneratedFps(JNIEnv *env, jclass clazz) {
+    // Stale after a second without frames
+    return now_ns() - countedSince > 2000000000ll ? 0 : generatedFps;
+}
 
 #define LOG(...) do { printf("framegen: " __VA_ARGS__); printf("\n"); fflush(stdout); } while (0)
-
-static int64_t now_ns(void) {
-    struct timespec t;
-    clock_gettime(CLOCK_MONOTONIC, &t);
-    return t.tv_sec * 1000000000ll + t.tv_nsec;
-}
 
 static bool query_gpu(PFN_vkGetInstanceProcAddr gipa, BbLsfgConfig *config) {
     PFN_vkCreateInstance createInstance = (PFN_vkCreateInstance) gipa(NULL, "vkCreateInstance");
@@ -322,7 +332,12 @@ void framegen_before_swap(EGLSurface surface, EGLBoolean (*swap)(EGLDisplay, EGL
         wait_fence(out.out_ready_fd[0]);
         copy(framebuffers[2], smallWidth, smallHeight, 0, width, height);
         p_presentationTime(display, surface, time);
-        swap(display, surface);
+        if (swap(display, surface)) generatedCount++;
+        if (time - countedSince >= 1000000000ll) {
+            generatedFps = (int) (generatedCount * 1000000000ll / (time - countedSince));
+            generatedCount = 0;
+            countedSince = time;
+        }
         // The real frame follows half a frame later, so both are spaced evenly
         copy(framebuffers[3], width, height, 0, width, height);
         p_presentationTime(display, surface, time + interval / 2);

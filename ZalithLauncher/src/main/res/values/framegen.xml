@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="frame_gen_test">Frame generation test (pick Lossless.dll)</string>
+    <string name="frame_gen_import">Import Lossless.dll</string>
+    <string name="frame_gen_reinstall">Reinstall Lossless.dll</string>
+    <string name="frame_gen_imported">Lossless.dll imported</string>
+    <string name="frame_gen_invalid">That file could not be imported. Pick Lossless.dll from Lossless Scaling.</string>
+    <string name="frame_gen_needs_dll">Import Lossless.dll first</string>
+    <string name="perf_hud_generated_fps">Generated frames</string>
     <string name="frame_gen_title">Frame generation (experimental)</string>
-    <string name="frame_gen_desc">For MobileGlues and other OpenGL ES renderers. Run the test below first to import Lossless.dll.</string>
+    <string name="frame_gen_desc">For MobileGlues and other OpenGL ES renderers. Needs your own Lossless.dll.</string>
 </resources>

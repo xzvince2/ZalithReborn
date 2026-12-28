@@ -130,6 +130,16 @@
                     android:layout_toStartOf="@+id/frame_generation"
                     android:text="@string/frame_gen_desc" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/frame_gen_import"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/frame_generation_summary"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:text="@string/frame_gen_import"
+                    android:textAllCaps="false" />
+
                 <Switch
                     android:id="@+id/frame_generation"
                     android:layout_width="wrap_content"
@@ -301,15 +311,6 @@
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
         </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/frame_gen_test"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_12sdp"
-            android:layout_marginVertical="@dimen/_8sdp"
-            android:text="@string/frame_gen_test"
-            android:textAllCaps="false" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
