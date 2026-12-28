@@ -78,6 +78,7 @@ public class Gamepad implements GrabListener, GamepadHandler {
 
     /* Choreographer with time to compute delta on ticking */
     private final Choreographer mScreenChoreographer;
+    private final Choreographer.FrameCallback mFrameCallback;
     private long mLastFrameTime;
 
     private final GamepadDataProvider mMapProvider;
@@ -90,14 +91,14 @@ public class Gamepad implements GrabListener, GamepadHandler {
         Settings.setDeadzoneScale((float) AllSettings.getDeadZoneScale().getValue() / 100f);
 
         mScreenChoreographer = Choreographer.getInstance();
-        Choreographer.FrameCallback frameCallback = new Choreographer.FrameCallback() {
+        mFrameCallback = new Choreographer.FrameCallback() {
             @Override
             public void doFrame(long frameTimeNanos) {
                 tick(frameTimeNanos);
                 mScreenChoreographer.postFrameCallback(this);
             }
         };
-        mScreenChoreographer.postFrameCallback(frameCallback);
+        mScreenChoreographer.postFrameCallback(mFrameCallback);
         mLastFrameTime = System.nanoTime();
 
         mLeftJoystick = new GamepadJoystick(AXIS_X, AXIS_Y, inputDevice);
@@ -125,6 +126,12 @@ public class Gamepad implements GrabListener, GamepadHandler {
 
         reloadGamepadMaps();
         mMapProvider.attachGrabListener(this);
+    }
+
+    /** Stop ticking and drop global references, so the owning screen can be collected */
+    public void destroy() {
+        mScreenChoreographer.removeFrameCallback(mFrameCallback);
+        EventBus.getDefault().unregister(this);
     }
 
     public void reloadGamepadMaps() {

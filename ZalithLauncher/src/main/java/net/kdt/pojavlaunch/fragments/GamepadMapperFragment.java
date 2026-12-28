@@ -102,6 +102,16 @@ public class GamepadMapperFragment extends FragmentWithAnim implements
         };
     }
 
+    @Override
+    public void onDestroyView() {
+        mExitHandler.removeCallbacks(mExitRunnable);
+        if(mGamepad != null) {
+            mGamepad.destroy();
+            mGamepad = null;
+        }
+        super.onDestroyView();
+    }
+
     private void handleExitButton(boolean isPressed) {
         if(isPressed) mExitHandler.postDelayed(mExitRunnable, 400);
         else mExitHandler.removeCallbacks(mExitRunnable);
