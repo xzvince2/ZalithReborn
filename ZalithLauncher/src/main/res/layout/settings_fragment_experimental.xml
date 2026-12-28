@@ -102,6 +102,53 @@
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/frame_generation_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/ripple_rounded"
+                android:padding="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/frame_generation_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_toStartOf="@+id/frame_generation"
+                    android:text="@string/frame_gen_title"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_14ssp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/frame_generation_summary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/frame_generation_title"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_toStartOf="@+id/frame_generation"
+                    android:text="@string/frame_gen_desc" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/frame_gen_import"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/frame_generation_summary"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:text="@string/frame_gen_import"
+                    android:textAllCaps="false" />
+
+                <Switch
+                    android:id="@+id/frame_generation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/jvm_profile_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

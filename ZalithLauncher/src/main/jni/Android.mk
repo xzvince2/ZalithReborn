@@ -17,7 +17,9 @@ LOCAL_LDLIBS := -ldl -llog -landroid
 LOCAL_MODULE := pojavexec
 LOCAL_SHARED_LIBRARIES := driver_helper
 LOCAL_CFLAGS += -rdynamic
+LOCAL_C_INCLUDES := $(HERE_PATH) $(HERE_PATH)/../../../../bloodframe/android
 LOCAL_SRC_FILES := \
+    framegen.c \
     bigcoreaffinity.c \
     egl_bridge.c \
     ctxbridges/br_loader.c \

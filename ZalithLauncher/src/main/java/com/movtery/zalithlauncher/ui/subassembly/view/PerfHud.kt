@@ -49,7 +49,8 @@ class PerfHud(private val activity: Activity) {
         RAM(R.string.perf_hud_ram, "#A5D6A7"),
         POWER(R.string.perf_hud_power, "#FFAB66"),
         BATTERY_TEMP(R.string.perf_hud_battery_temp, "#EF5350"),
-        FPS(R.string.perf_hud_fps, "#76FF03")
+        FPS(R.string.perf_hud_fps, "#76FF03"),
+        GENERATED_FPS(R.string.perf_hud_generated_fps, "#B2FF59")
     }
 
     private var view: TextView? = null
@@ -211,6 +212,9 @@ class PerfHud(private val activity: Activity) {
         val batteryTemp = battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0
         add(Item.BATTERY_TEMP, "BAT", if (batteryTemp > 0) "${batteryTemp / 10}°C" else null)
         add(Item.FPS, "FPS", CallbackBridge.getCurrentFps().toString())
+        //Only while frame generation is turned on, 0 means it isn't generating
+        if (AllSettings.frameGeneration.getValue())
+            add(Item.GENERATED_FPS, "GEN", "+${CallbackBridge.getGeneratedFps()}")
         return line
     }
 

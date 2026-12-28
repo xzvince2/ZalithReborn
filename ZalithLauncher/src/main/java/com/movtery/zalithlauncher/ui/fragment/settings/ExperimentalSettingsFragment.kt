@@ -1,10 +1,16 @@
 package com.movtery.zalithlauncher.ui.fragment.settings
 
 import com.movtery.zalithlauncher.ui.fragment.settings.wrapper.ListSettingsWrapper
+import android.content.Context
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import java.io.File
+import kotlin.concurrent.thread
 import com.movtery.anim.AnimPlayer
 import com.movtery.anim.animations.Animations
 import com.movtery.zalithlauncher.R
@@ -17,6 +23,10 @@ class ExperimentalSettingsFragment :
     AbstractSettingsFragment(R.layout.settings_fragment_experimental, SettingCategory.EXPERIMENTAL) {
     private lateinit var binding: SettingsFragmentExperimentalBinding
 
+    private val pickDll = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let { importDll(it) }
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -28,6 +38,21 @@ class ExperimentalSettingsFragment :
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val context = requireContext()
+
+        refreshImportButton()
+        binding.frameGenImport.setOnClickListener { pickDll.launch(arrayOf("*/*")) }
+
+        SwitchSettingsWrapper(
+            context,
+            AllSettings.frameGeneration,
+            binding.frameGenerationLayout,
+            binding.frameGeneration
+        ).setOnCheckedChangeListener { buttonView, isChecked, save ->
+            if (isChecked && !dllFile(requireContext()).exists()) {
+                buttonView.isChecked = false
+                Toast.makeText(requireContext(), R.string.frame_gen_needs_dll, Toast.LENGTH_LONG).show()
+            } else save.onSave()
+        }
 
         SwitchSettingsWrapper(
             context,
@@ -93,6 +118,45 @@ class ExperimentalSettingsFragment :
             binding.tcVibrateDuration,
             "ms"
         )
+    }
+
+    private fun dllFile(context: Context) = File(context.filesDir, "framegen/Lossless.dll")
+
+    private fun refreshImportButton() {
+        binding.frameGenImport.setText(
+            if (dllFile(requireContext()).exists()) R.string.frame_gen_reinstall else R.string.frame_gen_import
+        )
+    }
+
+    private fun importDll(uri: Uri) {
+        val context = requireContext().applicationContext
+        val target = dllFile(context).apply { parentFile?.mkdirs() }
+        binding.frameGenImport.isEnabled = false
+        thread(name = "ImportLosslessDll") {
+            //Copied aside first, so a wrong file doesn't replace a working one
+            val temp = File(target.path + ".tmp")
+            val result = runCatching {
+                context.contentResolver.openInputStream(uri)!!.use { input ->
+                    temp.outputStream().use { input.copyTo(it) }
+                }
+                //Every Windows DLL starts with "MZ"
+                val header = temp.inputStream().use { byteArrayOf(it.read().toByte(), it.read().toByte()) }
+                check(header.contentEquals("MZ".toByteArray()) && temp.renameTo(target))
+            }
+            temp.delete()
+
+            activity?.runOnUiThread {
+                if (isAdded) {
+                    binding.frameGenImport.isEnabled = true
+                    refreshImportButton()
+                    Toast.makeText(
+                        context,
+                        if (result.isSuccess) R.string.frame_gen_imported else R.string.frame_gen_invalid,
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {

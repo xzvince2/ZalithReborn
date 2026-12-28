@@ -28,12 +28,12 @@
             <com.movtery.zalithlauncher.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
-                android:id="@+id/multiplayer"
+                android:id="@+id/force_close"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
-                android:text="@string/terracotta_title"
+                android:text="@string/option_force_close"
                 android:paddingVertical="@dimen/_17sdp"
                 android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
@@ -47,12 +47,12 @@
             <com.movtery.zalithlauncher.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
-                android:id="@+id/force_close"
+                android:id="@+id/multiplayer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@android:color/transparent"
-                android:text="@string/option_force_close"
+                android:text="@string/terracotta_title"
                 android:paddingVertical="@dimen/_17sdp"
                 android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
@@ -245,6 +245,44 @@
                 android:id="@+id/perf_hud_opacity"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/frame_gen_menu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingVertical="@dimen/_8sdp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/frame_gen_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/_13ssp"
+                    android:textStyle="bold" />
+
+                <SeekBar
+                    android:id="@+id/frame_gen_multiplier"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="@dimen/_8sdp"
+                    android:max="3" />
+
+                <TextView
+                    android:id="@+id/frame_gen_flow_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/_13ssp"
+                    android:textStyle="bold" />
+
+                <SeekBar
+                    android:id="@+id/frame_gen_flow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:max="15" />
             </LinearLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout

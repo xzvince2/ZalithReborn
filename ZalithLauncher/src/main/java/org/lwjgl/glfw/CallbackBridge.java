@@ -255,6 +255,9 @@ public class CallbackBridge {
     @Keep @CriticalNative private static native void nativeSendScreenSize(int width, int height);
     @Keep public static native void nativeSetWindowAttrib(int attrib, int value);
     @Keep public static native int getCurrentFps();
+    public static native int getGeneratedFps();
+    /** @param generated frames to add per real one, 0 turns it off */
+    public static native void setFrameGeneration(int generated, int opticalFlowPercent);
 
     static {
         System.loadLibrary("pojavexec");
