@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.VpnService
 import android.text.InputType
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -23,6 +24,7 @@ import com.movtery.zalithlauncher.feature.accounts.AccountsManager
 import com.movtery.zalithlauncher.ui.layout.SegmentedCards
 import com.movtery.zalithlauncher.utils.ZHTools
 import net.burningtnt.terracotta.TerracottaAndroidAPI
+import kotlin.concurrent.thread
 
 /** The in-game multiplayer menu */
 class TerracottaDialog(private val activity: Activity) {
@@ -74,9 +76,23 @@ class TerracottaDialog(private val activity: Activity) {
         activity.startForegroundService(Intent(activity, TerracottaVpnService::class.java))
     }
 
+    private var leaving = false
+
+    /**
+     * Stopping the native backend can block, so it runs off the UI thread.
+     * The tunnel is closed only after it returns, while nothing is using it anymore.
+     */
     private fun leave() {
-        Terracotta.setWaiting()
-        activity.stopService(Intent(activity, TerracottaVpnService::class.java))
+        if (leaving) return
+        leaving = true
+        thread(name = "TerracottaLeave") {
+            val result = runCatching { Terracotta.setWaiting() }
+            activity.runOnUiThread {
+                leaving = false
+                result.onFailure { Log.w("TerracottaDialog", "Failed to leave the room", it) }
+                activity.stopService(Intent(activity, TerracottaVpnService::class.java))
+            }
+        }
     }
 
     private fun render(state: Terracotta.State) {
