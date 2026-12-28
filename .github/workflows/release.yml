@@ -37,6 +37,10 @@ jobs:
           mkdir out
           ./gradlew jre_lwjgl3glfw:build --no-daemon
 
+      - name: Build Vulkan frame generation library
+        if: matrix.arch == 'all' || matrix.arch == 'arm64'
+        run: bash winfg/build.sh
+
       - name: Build frame generation library
         if: matrix.arch == 'all' || matrix.arch == 'arm64'
         run: |

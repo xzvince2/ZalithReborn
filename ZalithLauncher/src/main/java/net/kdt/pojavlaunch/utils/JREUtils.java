@@ -230,6 +230,10 @@ public final class JREUtils {
         if (frameGenDll.exists()) {
             envMap.put("POJAV_FRAMEGEN_DLL", frameGenDll.getAbsolutePath());
         }
+        if (AllSettings.getFrameGenVulkan().getValue()) {
+            envMap.put("POJAV_WINFG", "1");
+            envMap.put("WIN_FG_CONF", new java.io.File(PathManager.DIR_FILE, "framegen/winfg.toml").getAbsolutePath());
+        }
         envMap.put("AWTSTUB_WIDTH", Integer.toString(CallbackBridge.windowWidth > 0 ? CallbackBridge.windowWidth : CallbackBridge.physicalWidth));
         envMap.put("AWTSTUB_HEIGHT", Integer.toString(CallbackBridge.windowHeight > 0 ? CallbackBridge.windowHeight : CallbackBridge.physicalHeight));
         envMap.put("MOD_ANDROID_RUNTIME", PathManager.DIR_RUNTIME_MOD != null ? PathManager.DIR_RUNTIME_MOD.getAbsolutePath() : "");

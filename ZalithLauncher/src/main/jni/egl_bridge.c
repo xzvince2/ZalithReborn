@@ -94,6 +94,19 @@ static void set_vulkan_ptr(void* ptr) {
     setenv("VULKAN_PTR", envval, 1);
 }
 
+// With Vulkan frame generation on, the renderer gets libwinfg, which forwards to the real loader
+static void* wrap_vulkan(void* loader) {
+    if (getenv("POJAV_WINFG") == NULL) return loader;
+    void* shim = dlopen("libwinfg.so", RTLD_NOW | RTLD_LOCAL);
+    void (*set_loader)(void*) = shim != NULL ? dlsym(shim, "winfg_shim_set_loader") : NULL;
+    if (set_loader == NULL) {
+        printf("winfg: not available: %s\n", dlerror());
+        return loader;
+    }
+    set_loader(loader);
+    return shim;
+}
+
 void load_vulkan() {
     const char* zinkPreferSystemDriver = getenv("POJAV_ZINK_PREFER_SYSTEM_DRIVER");
     int deviceApiLevel = android_get_device_api_level();
@@ -103,7 +116,7 @@ void load_vulkan() {
         if (result != NULL)
         {
             printf("AdrenoSupp: Loaded Turnip, loader address: %p\n", result);
-            set_vulkan_ptr(result);
+            set_vulkan_ptr(wrap_vulkan(result));
             return;
         }
 #endif
@@ -112,7 +125,7 @@ void load_vulkan() {
     printf("OSMDroid: Loading Vulkan regularly...\n");
     void* vulkanPtr = dlopen("libvulkan.so", RTLD_LAZY | RTLD_LOCAL);
     printf("OSMDroid: Loaded Vulkan, ptr=%p\n", vulkanPtr);
-    set_vulkan_ptr(vulkanPtr);
+    set_vulkan_ptr(wrap_vulkan(vulkanPtr));
 }
 
 int pojavInitOpenGL() {

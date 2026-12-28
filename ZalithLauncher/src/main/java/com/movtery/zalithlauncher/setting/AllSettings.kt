@@ -250,6 +250,9 @@ class AllSettings {
         val frameGeneration = BooleanSettingUnit("frameGeneration", false)
 
         @JvmStatic
+        val frameGenVulkan = BooleanSettingUnit("frameGenVulkan", false)
+
+        @JvmStatic
         val frameGenMultiplier = IntSettingUnit("frameGenMultiplier", 2)
 
         @JvmStatic

@@ -56,6 +56,13 @@ class ExperimentalSettingsFragment :
 
         SwitchSettingsWrapper(
             context,
+            AllSettings.frameGenVulkan,
+            binding.frameGenVulkanLayout,
+            binding.frameGenVulkan
+        )
+
+        SwitchSettingsWrapper(
+            context,
             AllSettings.dumpShaders,
             binding.dumpShadersLayout,
             binding.dumpShaders

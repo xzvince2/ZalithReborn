@@ -230,7 +230,7 @@ static int custom_sdl_dlclose(void *handle) {
 
 static void hook_sdl_vulkan(void) {
     static bool done = false;
-    if (done || getenv("DRIVER_LIB") == NULL) return;
+    if (done || (getenv("DRIVER_LIB") == NULL && getenv("POJAV_WINFG") == NULL)) return;
     done = true;
     void *bytehook = dlopen("libbytehook.so", RTLD_NOW);
     bytehook_stub_t (*hook)(const char *, const char *, const char *, void *, bytehook_hooked_t, void *) =

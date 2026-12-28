@@ -12,4 +12,6 @@
     <string name="frame_gen_off">Off</string>
     <string name="frame_gen_menu_flow">Optical flow: %d%%</string>
     <string name="frame_gen_menu_resolution">Generation resolution: %dp</string>
+    <string name="frame_gen_vulkan_title">Frame generation for Vulkan (Win-FG)</string>
+    <string name="frame_gen_vulkan_desc">Experimental, needs no DLL. For native Vulkan and Zink Kopper renderers. Choose the multiplier in the game menu, then restart the game after changing this switch.</string>
 </resources>
