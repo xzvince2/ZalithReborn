@@ -334,17 +334,16 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         CallbackBridge.setFrameGeneration(step, flow,
                 FRAME_GEN_HEIGHTS[mGameMenuBinding.frameGenResolution.getProgress()],
                 Math.round(getWindowManager().getDefaultDisplay().getRefreshRate()));
-        writeVulkanFrameGenConfig(step, flow);
+        writeVulkanFrameGenConfig(step);
     }
 
     /** Win-FG rereads this file while the game runs */
-    private void writeVulkanFrameGenConfig(int step, int flow) {
+    private void writeVulkanFrameGenConfig(int step) {
         File config = new File(PathManager.DIR_FILE, "framegen/winfg.toml");
         File folder = config.getParentFile();
         if (folder == null || (!folder.isDirectory() && !folder.mkdirs())) return;
         try (java.io.FileWriter writer = new java.io.FileWriter(config)) {
-            writer.write("enabled = " + (step > 0) + "\nmultiplier = " + Math.max(2, step + 1)
-                    + "\nflowScale = " + (flow / 100f) + "\n");
+            writer.write("enabled = " + (step > 0) + "\nmultiplier = " + Math.max(2, step + 1) + "\n");
         } catch (java.io.IOException e) {
             android.util.Log.w("FrameGen", "Could not write the Vulkan frame generation config", e);
         }
