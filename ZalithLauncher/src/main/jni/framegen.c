@@ -359,7 +359,7 @@ void framegen_before_swap(EGLSurface surface, EGLBoolean (*swap)(EGLDisplay, EGL
     // Pause when more frames would be wasted, resume when the game drops below the refresh rate.
     // Waits a few seconds between changes so it doesn't flap
     double fps = 1e9 / (double) (interval > 0 ? interval : 1);
-    bool pause = paused ? fps >= refreshRate * 0.85 : fps * (count + 1) > refreshRate * 1.15;
+    bool pause = fps * (count + 1) > refreshRate * (paused ? 1.05 : 1.15);
     if (pause != paused && time - pausedChangedAt > 3000000000ll) {
         paused = pause;
         pausedChangedAt = time;
