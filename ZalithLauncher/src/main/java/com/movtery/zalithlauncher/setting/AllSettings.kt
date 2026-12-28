@@ -247,6 +247,9 @@ class AllSettings {
         val mesaGlThread = BooleanSettingUnit("mesaGlThread", false)
 
         @JvmStatic
+        val frameGeneration = BooleanSettingUnit("frameGeneration", false)
+
+        @JvmStatic
         val jvmProfile = StringSettingUnit("jvmProfile", "default")
 
         @JvmStatic

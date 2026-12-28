@@ -10,6 +10,7 @@
 #include <environ/environ.h>
 #include "gl_bridge.h"
 #include "egl_loader.h"
+#include "framegen.h"
 
 //
 // Created by maks on 17.09.2022.
@@ -188,6 +189,9 @@ void gl_swap_buffers() {
         eglMakeCurrent_p(g_EglDisplay, currentBundle->surface, currentBundle->surface, currentBundle->context);
         currentBundle->state = STATE_RENDERER_ALIVE;
     }
+
+    if (currentBundle->surface != NULL && currentBundle->nativeSurface != NULL)
+        framegen_before_swap(currentBundle->surface, eglSwapBuffers_p);
 
     if (currentBundle->surface != NULL)
         if (!eglSwapBuffers_p(g_EglDisplay, currentBundle->surface) && eglGetError_p() == EGL_BAD_SURFACE)
