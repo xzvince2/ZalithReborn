@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cursor_type">Cursor type</string>
+    <string name="cursor_arrow">Arrow</string>
+    <string name="cursor_ibeam">Text</string>
+    <string name="cursor_crosshair">Crosshair</string>
+    <string name="cursor_hand">Pointing hand</string>
+    <string name="cursor_resize_ew">Resize horizontal</string>
+    <string name="cursor_resize_ns">Resize vertical</string>
+    <string name="cursor_resize_all">Move / resize</string>
+    <string name="cursor_not_allowed">Not allowed</string>
+</resources>

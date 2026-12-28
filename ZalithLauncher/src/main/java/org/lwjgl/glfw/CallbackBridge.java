@@ -193,6 +193,26 @@ public class CallbackBridge {
         onGrabStateChanged(grabbing);
     }
 
+    private static volatile int cursorShape = 0x36001;
+    private static final java.util.List<java.util.function.IntConsumer> cursorListeners = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    //Called from JRE side
+    @Keep
+    @SuppressWarnings("unused")
+    private static void onCursorShapeChanged(final int shape) {
+        cursorShape = shape;
+        for (java.util.function.IntConsumer listener : cursorListeners) listener.accept(shape);
+    }
+
+    public static void addCursorListener(java.util.function.IntConsumer listener) {
+        cursorListeners.add(listener);
+        listener.accept(cursorShape);
+    }
+
+    public static void removeCursorListener(java.util.function.IntConsumer listener) {
+        cursorListeners.remove(listener);
+    }
+
     //Called from JRE side
     @SuppressWarnings("unused")
     private static void onGrabStateChanged(final boolean grabbing) {

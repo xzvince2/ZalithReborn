@@ -11,15 +11,17 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.movtery.zalithlauncher.feature.CursorShape;
 import com.movtery.zalithlauncher.setting.AllSettings;
 import com.movtery.zalithlauncher.setting.AllStaticSettings;
-import com.movtery.zalithlauncher.utils.ZHTools;
 import com.movtery.zalithlauncher.utils.image.Dimension;
 import com.movtery.zalithlauncher.utils.image.ImageUtils;
 
 import net.kdt.pojavlaunch.GrabListener;
 
 import org.lwjgl.glfw.CallbackBridge;
+
+import java.util.function.IntConsumer;
 
 /**
  * Class dealing with the virtual mouse
@@ -30,6 +32,8 @@ public class Touchpad extends View implements GrabListener, AbstractTouchpad {
     /* Mouse pointer icon used by the touchpad */
     private Drawable mMousePointerDrawable;
     private float mMouseX, mMouseY;
+    private CursorShape mCursorShape = CursorShape.ARROW;
+    private final IntConsumer mCursorListener = shape -> post(() -> setCursorShape(CursorShape.fromGlfw(shape)));
 
     public Touchpad(@NonNull Context context) {
         this(context, null);
@@ -82,7 +86,8 @@ public class Touchpad extends View implements GrabListener, AbstractTouchpad {
 
     @Override
     protected void onDraw(Canvas canvas) {
-        canvas.translate(mMouseX, mMouseY);
+        canvas.translate(mMouseX - mMousePointerDrawable.getBounds().width() * mCursorShape.getHotX(),
+                mMouseY - mMousePointerDrawable.getBounds().height() * mCursorShape.getHotY());
         mMousePointerDrawable.draw(canvas);
     }
 
@@ -110,8 +115,27 @@ public class Touchpad extends View implements GrabListener, AbstractTouchpad {
     }
 
     public void updateMouseDrawable() {
-        mMousePointerDrawable = ZHTools.customMouse(getContext());
+        mMousePointerDrawable = mCursorShape.drawable(getContext());
         updateMouseScale();
+    }
+
+    private void setCursorShape(CursorShape shape) {
+        if (shape == mCursorShape) return;
+        mCursorShape = shape;
+        updateMouseDrawable();
+        invalidate();
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        CallbackBridge.addCursorListener(mCursorListener);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        CallbackBridge.removeCursorListener(mCursorListener);
+        super.onDetachedFromWindow();
     }
 
     @Override

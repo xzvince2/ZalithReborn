@@ -1264,10 +1264,14 @@ public class GLFW
         return 4L;
     }
     public static long glfwCreateStandardCursor(int shape) {
-        return 4L;
+        // The handle is the shape itself, so glfwSetCursor can tell the launcher which one is active
+        return shape;
     }
     public static void glfwDestroyCursor(@NativeType("GLFWcursor *") long cursor) {}
-    public static void glfwSetCursor(@NativeType("GLFWwindow *") long window, @NativeType("GLFWcursor *") long cursor) {}
+    public static void glfwSetCursor(@NativeType("GLFWwindow *") long window, @NativeType("GLFWcursor *") long cursor) {
+        boolean standard = cursor >= 0x36001 && cursor <= 0x3600A;
+        CallbackBridge.nativeSetCursorShape(standard ? (int) cursor : 0x36001);
+    }
 
     public static boolean glfwRawMouseMotionSupported() {
         // Should be not supported?

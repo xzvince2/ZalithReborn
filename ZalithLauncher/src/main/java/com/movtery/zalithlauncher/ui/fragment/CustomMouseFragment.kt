@@ -9,7 +9,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.DrawableImageViewTarget
 import com.getkeepsafe.taptargetview.TapTargetSequence
@@ -17,11 +16,12 @@ import com.movtery.anim.AnimPlayer
 import com.movtery.anim.animations.Animations
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.databinding.FragmentCustomMouseBinding
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.feature.CursorShape
 import com.movtery.zalithlauncher.task.Task
 import com.movtery.zalithlauncher.task.TaskExecutors
 import com.movtery.zalithlauncher.ui.dialog.FilesDialog
 import com.movtery.zalithlauncher.ui.dialog.FilesDialog.FilesButton
+import com.movtery.zalithlauncher.ui.dialog.SelectOptionDialog
 import com.movtery.zalithlauncher.ui.subassembly.filelist.FileIcon
 import com.movtery.zalithlauncher.ui.subassembly.filelist.FileItemBean
 import com.movtery.zalithlauncher.ui.subassembly.filelist.FileRecyclerViewCreator
@@ -43,6 +43,7 @@ class CustomMouseFragment : FragmentWithAnim(R.layout.fragment_custom_mouse) {
     private lateinit var binding: FragmentCustomMouseBinding
     private lateinit var openDocumentLauncher: ActivityResultLauncher<Array<String>>
     private var fileRecyclerViewCreator: FileRecyclerViewCreator? = null
+    private var cursorShape = CursorShape.ARROW
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -110,7 +111,7 @@ class CustomMouseFragment : FragmentWithAnim(R.layout.fragment_custom_mouse) {
         )
         fileItemBeans.add(0, FileItemBean(
             getString(R.string.custom_mouse_default),
-            ContextCompat.getDrawable(requireActivity(), R.drawable.ic_mouse_pointer)
+            cursorShape.defaultDrawable(requireActivity())
         ))
         TaskExecutors.runInUIThread {
             fileRecyclerViewCreator?.loadData(fileItemBeans)
@@ -126,20 +127,33 @@ class CustomMouseFragment : FragmentWithAnim(R.layout.fragment_custom_mouse) {
     }
 
     private fun refreshIcon() {
+        binding.cursorType.setText(cursorShape.nameRes)
         binding.mouseIcon.apply {
-            ZHTools.getCustomMouse()?.let { file ->
+            val file = cursorShape.customFile()
+            if (file != null) {
                 Glide.with(requireActivity())
                     .load(file)
                     .override(width, height)
                     .fitCenter()
                     .into(DrawableImageViewTarget(this))
-                return@apply
+            } else {
+                Glide.with(requireActivity()).clear(this)
+                setImageDrawable(cursorShape.defaultDrawable(context))
             }
-            setImageDrawable(ZHTools.customMouse(context))
         }
     }
 
+    private fun chooseCursorType() {
+        val names: Array<CharSequence> = CursorShape.entries.map { getString(it.nameRes) }.toTypedArray()
+        SelectOptionDialog(requireActivity(), R.string.cursor_type, names) { position ->
+            cursorShape = CursorShape.entries[position]
+            loadData()
+        }.show()
+    }
+
     private fun initViews() {
+        binding.cursorType.setOnClickListener { chooseCursorType() }
+
         binding.actionBar.apply {
             addFileButton.setContentDescription(getString(R.string.custom_mouse_add))
             searchButton.visibility = View.GONE
@@ -173,7 +187,7 @@ class CustomMouseFragment : FragmentWithAnim(R.layout.fragment_custom_mouse) {
 
                 val filesDialog = FilesDialog(requireActivity(), filesButton, Task.runTask { loadData() }, mousePath(), file)
                 filesDialog.setMoreButtonClick {
-                    AllSettings.customMouse.put(fileName ?: "").save()
+                    cursorShape.setting.put(fileName ?: "").save()
                     refreshIcon()
                     Toast.makeText(requireActivity(),
                         StringUtils.insertSpace(getString(R.string.custom_mouse_added), (fileName ?: getString(R.string.custom_mouse_default))),
