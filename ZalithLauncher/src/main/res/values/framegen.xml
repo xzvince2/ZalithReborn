@@ -8,4 +8,7 @@
     <string name="perf_hud_generated_fps">Generated frames</string>
     <string name="frame_gen_title">Frame generation (experimental)</string>
     <string name="frame_gen_desc">For MobileGlues and other OpenGL ES renderers. Needs your own Lossless.dll.</string>
+    <string name="frame_gen_menu_multiplier">Frame generation: %s</string>
+    <string name="frame_gen_off">Off</string>
+    <string name="frame_gen_menu_flow">Optical flow: %d%%</string>
 </resources>

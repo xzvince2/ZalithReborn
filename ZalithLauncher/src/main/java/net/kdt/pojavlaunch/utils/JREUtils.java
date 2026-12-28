@@ -227,7 +227,7 @@ public final class JREUtils {
         envMap.put("PATH", jreHome + "/bin:" + Os.getenv("PATH"));
         envMap.put("FORCE_VSYNC", String.valueOf(AllSettings.getForceVsync().getValue()));
         java.io.File frameGenDll = new java.io.File(PathManager.DIR_FILE, "framegen/Lossless.dll");
-        if (AllSettings.getFrameGeneration().getValue() && frameGenDll.exists()) {
+        if (frameGenDll.exists()) {
             envMap.put("POJAV_FRAMEGEN_DLL", frameGenDll.getAbsolutePath());
         }
         envMap.put("AWTSTUB_WIDTH", Integer.toString(CallbackBridge.windowWidth > 0 ? CallbackBridge.windowWidth : CallbackBridge.physicalWidth));
