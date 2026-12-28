@@ -88,6 +88,7 @@ object Renderers {
             false
         } else {
             this.renderers.add(renderer)
+            compatibleRenderers = null
             Logging.i("Renderers", "Renderer loaded: ${renderer.getRendererName()} (${renderer.getRendererId()} - ${renderer.getUniqueIdentifier()})")
             true
         }
