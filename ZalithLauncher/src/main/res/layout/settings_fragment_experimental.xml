@@ -265,6 +265,15 @@
 
         </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/frame_gen_test"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_12sdp"
+            android:layout_marginVertical="@dimen/_8sdp"
+            android:text="@string/frame_gen_test"
+            android:textAllCaps="false" />
+
     </androidx.appcompat.widget.LinearLayoutCompat>
 
 </ScrollView>

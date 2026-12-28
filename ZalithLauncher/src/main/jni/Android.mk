@@ -106,3 +106,12 @@ LOCAL_MODULE := audiotap
 LOCAL_LDLIBS := -llog -lOpenSLES
 LOCAL_SRC_FILES := audio_tap.c
 include $(BUILD_SHARED_LIBRARY)
+
+
+LOCAL_PATH := $(HERE_PATH)
+include $(CLEAR_VARS)
+LOCAL_MODULE := framegen_test
+LOCAL_C_INCLUDES := $(HERE_PATH)/../../../../bloodframe/android
+LOCAL_LDLIBS := -llog -landroid -ldl
+LOCAL_SRC_FILES := framegen_test.c
+include $(BUILD_SHARED_LIBRARY)
