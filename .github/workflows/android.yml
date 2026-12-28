@@ -47,6 +47,14 @@ jobs:
           mkdir out
           ./gradlew jre_lwjgl3glfw:build --no-daemon
 
+      - name: Build frame generation library
+        if: matrix.arch == 'all' || matrix.arch == 'arm64'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq glslang-tools ninja-build
+          bloodframe/build-android.sh --ndk "$ANDROID_HOME/ndk/25.2.9519653" --out "$RUNNER_TEMP/bloodframe"
+          mkdir -p ZalithLauncher/src/main/jniLibs/arm64-v8a
+          cp "$RUNNER_TEMP/bloodframe/lib/libbloodframe.so" ZalithLauncher/src/main/jniLibs/arm64-v8a/
+
       - name: Build Release ${{ matrix.arch }}
         env:
           MOVTERY_KEYSTORE_PASSWORD: ${{ secrets.MOVTERY_KEYSTORE_PASSWORD }}
@@ -84,6 +92,14 @@ jobs:
           chmod +x gradlew
           mkdir out
           ./gradlew jre_lwjgl3glfw:build --no-daemon
+
+      - name: Build frame generation library
+        if: matrix.arch == 'all' || matrix.arch == 'arm64'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq glslang-tools ninja-build
+          bloodframe/build-android.sh --ndk "$ANDROID_HOME/ndk/25.2.9519653" --out "$RUNNER_TEMP/bloodframe"
+          mkdir -p ZalithLauncher/src/main/jniLibs/arm64-v8a
+          cp "$RUNNER_TEMP/bloodframe/lib/libbloodframe.so" ZalithLauncher/src/main/jniLibs/arm64-v8a/
 
       - name: Build Debug ${{matrix.arch}}
         run: |
