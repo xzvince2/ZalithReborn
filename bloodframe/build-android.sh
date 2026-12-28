@@ -55,7 +55,7 @@ llvm=$ndk/toolchains/llvm/prebuilt/linux-x86_64
 mkdir -p "$out/lib" "$out/licenses"
 if [[ ! -f $build/build.ninja ]]; then
     rm -rf "$build"
-    cmake -S "$src" -B "$build" -G Ninja -DBLOODFRAME=ON \
+    cmake -S "$src/android" -B "$build" -G Ninja \
         -DCMAKE_TOOLCHAIN_FILE="$ndk/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a \
         -DANDROID_PLATFORM=android-$api -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release \
         > "$build.log" 2>&1 || { tail -30 "$build.log" >&2; rm -rf "$build"; exit 1; }
