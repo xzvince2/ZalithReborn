@@ -25,6 +25,8 @@ A Minecraft: Java Edition launcher for Android. ZalithReborn is a community fork
 - Per-instance memory, log upload to mclo.gs
 - In-app updates
 
+FrameGen in works
+
 ## Screenshots
 
 | Light | Dark |
