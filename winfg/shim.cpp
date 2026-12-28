@@ -4,6 +4,8 @@
 #include <dlfcn.h>
 #include <cstring>
 #include <cstdio>
+#include <atomic>
+#include <ctime>
 #include <vulkan/vulkan.h>
 #include <vulkan/vk_layer.h>
 
@@ -18,6 +20,49 @@ extern "C" PFN_vkVoidFunction VKAPI_CALL winfg_GetDeviceProcAddr(VkDevice, const
 static PFN_vkGetInstanceProcAddr realGipa;
 static PFN_vkGetDeviceProcAddr realGdpa;
 static VkInstance lastInstance;
+
+// Frames generated = presents that reach the driver minus presents the game asked for
+static std::atomic<int> gamePresents, driverPresents, generatedFps;
+static std::atomic<long long> countedSince;
+static PFN_vkQueuePresentKHR driverPresent;
+
+static long long nowNs() {
+    timespec t{};
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return t.tv_sec * 1000000000ll + t.tv_nsec;
+}
+
+EXPORT int winfg_shim_generated_fps() {
+    // Stale after two seconds without frames
+    return nowNs() - countedSince > 2000000000ll ? 0 : generatedFps.load();
+}
+
+static VKAPI_ATTR VkResult VKAPI_CALL countDriverPresent(VkQueue queue, const VkPresentInfoKHR *info) {
+    driverPresents++;
+    return driverPresent(queue, info);
+}
+
+static VKAPI_ATTR VkResult VKAPI_CALL countGamePresent(VkQueue queue, const VkPresentInfoKHR *info) {
+    gamePresents++;
+    auto present = (PFN_vkQueuePresentKHR) winfg_GetInstanceProcAddr(VK_NULL_HANDLE, "vkQueuePresentKHR");
+    VkResult result = present(queue, info);
+    long long now = nowNs(), elapsed = now - countedSince;
+    if (elapsed >= 1000000000ll) {
+        long long extra = driverPresents.exchange(0) - gamePresents.exchange(0);
+        generatedFps = extra > 0 ? (int) (extra * 1000000000ll / elapsed) : 0;
+        countedSince = now;
+    }
+    return result;
+}
+
+static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL nextGdpa(VkDevice device, const char *name) {
+    PFN_vkVoidFunction function = realGdpa(device, name);
+    if (function && !std::strcmp(name, "vkQueuePresentKHR")) {
+        driverPresent = (PFN_vkQueuePresentKHR) function;
+        return (PFN_vkVoidFunction) countDriverPresent;
+    }
+    return function;
+}
 
 EXPORT void winfg_shim_set_loader(void *loader) {
     realGipa = (PFN_vkGetInstanceProcAddr) dlsym(loader, "vkGetInstanceProcAddr");
@@ -47,6 +92,8 @@ static VKAPI_ATTR VkResult VKAPI_CALL nextCreateDevice(VkPhysicalDevice physical
     return create(physical, &copy, allocator, device);
 }
 
+EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetDeviceProcAddr(VkDevice device, const char *name);
+
 static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL nextGipa(VkInstance instance, const char *name) {
     if (!std::strcmp(name, "vkCreateInstance")) return (PFN_vkVoidFunction) nextCreateInstance;
     if (!std::strcmp(name, "vkCreateDevice")) return (PFN_vkVoidFunction) nextCreateDevice;
@@ -71,7 +118,7 @@ static VKAPI_ATTR VkResult VKAPI_CALL shimCreateDevice(VkPhysicalDevice physical
         const VkAllocationCallbacks *allocator, VkDevice *device) {
     VkLayerDeviceLink link = {};
     link.pfnNextGetInstanceProcAddr = nextGipa;
-    link.pfnNextGetDeviceProcAddr = realGdpa;
+    link.pfnNextGetDeviceProcAddr = nextGdpa;
     VkLayerDeviceCreateInfo chain = {};
     chain.sType = VK_STRUCTURE_TYPE_LOADER_DEVICE_CREATE_INFO;
     chain.function = VK_LAYER_LINK_INFO;
@@ -87,9 +134,13 @@ EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetInstanceProcAddr(VkInstance
     if (!std::strcmp(name, "vkCreateInstance")) return (PFN_vkVoidFunction) shimCreateInstance;
     if (instance == VK_NULL_HANDLE) return realGipa(instance, name);
     if (!std::strcmp(name, "vkCreateDevice")) return (PFN_vkVoidFunction) shimCreateDevice;
+    if (!std::strcmp(name, "vkGetDeviceProcAddr")) return (PFN_vkVoidFunction) vkGetDeviceProcAddr;
+    if (!std::strcmp(name, "vkQueuePresentKHR")) return (PFN_vkVoidFunction) countGamePresent;
     return winfg_GetInstanceProcAddr(instance, name);
 }
 
 EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetDeviceProcAddr(VkDevice device, const char *name) {
-    return winfg_GetDeviceProcAddr(device, name);
+    PFN_vkVoidFunction function = winfg_GetDeviceProcAddr(device, name);
+    if (function && !std::strcmp(name, "vkQueuePresentKHR")) return (PFN_vkVoidFunction) countGamePresent;
+    return function;
 }

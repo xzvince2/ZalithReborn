@@ -280,23 +280,35 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
 
     private static final int[] FRAME_GEN_HEIGHTS = {540, 720, 1080};
 
-    /** Sliders for the multiplier (Off to 4x) and the optical flow scale (25% to 100%) */
+    /** Type, multiplier and, for LSFG, optical flow and generation resolution */
     private void bindFrameGeneration() {
+        if (!AllSettings.getFrameGeneration().getValue()) return;
         boolean lsfg = new File(PathManager.DIR_FILE, "framegen/Lossless.dll").exists()
                 && new File(PathManager.DIR_NATIVE_LIB, "libbloodframe.so").exists();
-        boolean vulkan = AllSettings.getFrameGenVulkan().getValue()
-                && new File(PathManager.DIR_NATIVE_LIB, "libwinfg.so").exists();
-        if (!lsfg && !vulkan) return;
-        mGameMenuBinding.frameGenMenu.setVisibility(View.VISIBLE);
-        mGameMenuBinding.frameGenMultiplier.setProgress(AllSettings.getFrameGeneration().getValue()
-                ? AllSettings.getFrameGenMultiplier().getValue() - 1 : 0);
-        mGameMenuBinding.frameGenFlow.setProgress((AllSettings.getFrameGenFlow().getValue() - 25) / 5);
-        mGameMenuBinding.frameGenResolution.setProgress(AllSettings.getFrameGenResolution().getValue());
+        boolean winfg = new File(PathManager.DIR_NATIVE_LIB, "libwinfg.so").exists();
+        if (!lsfg && !winfg) return;
+
+        ViewGameMenuBinding menu = mGameMenuBinding;
+        menu.frameGenMenu.setVisibility(View.VISIBLE);
+        menu.frameGenEngineLsfg.setEnabled(lsfg);
+        menu.frameGenEngineWinfg.setEnabled(winfg);
+        boolean useLsfg = lsfg && (!winfg || "lsfg".equals(AllSettings.getFrameGenEngine().getValue()));
+        menu.frameGenEngine.check(useLsfg ? R.id.frame_gen_engine_lsfg : R.id.frame_gen_engine_winfg);
+        int[] multipliers = {R.id.frame_gen_x1, R.id.frame_gen_x2, R.id.frame_gen_x3, R.id.frame_gen_x4};
+        int multiplier = Math.max(1, Math.min(4, AllSettings.getFrameGenMultiplier().getValue()));
+        menu.frameGenMultiplier.check(multipliers[multiplier - 1]);
+        int[] resolutions = {R.id.frame_gen_540, R.id.frame_gen_720, R.id.frame_gen_1080};
+        menu.frameGenResolution.check(resolutions[Math.max(0, Math.min(2, AllSettings.getFrameGenResolution().getValue()))]);
+        menu.frameGenFlow.setProgress((AllSettings.getFrameGenFlow().getValue() - 25) / 5);
         applyFrameGeneration(false);
-        android.widget.SeekBar.OnSeekBarChangeListener listener = new android.widget.SeekBar.OnSeekBarChangeListener() {
+
+        menu.frameGenEngine.setOnCheckedChangeListener((group, id) -> applyFrameGeneration(true));
+        menu.frameGenMultiplier.setOnCheckedChangeListener((group, id) -> applyFrameGeneration(true));
+        menu.frameGenResolution.setOnCheckedChangeListener((group, id) -> applyFrameGeneration(true));
+        menu.frameGenFlow.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(android.widget.SeekBar bar, int progress, boolean fromUser) {
-                updateFrameGenerationLabels();
+                menu.frameGenFlowLabel.setText(getString(R.string.frame_gen_menu_flow, 25 + progress * 5));
             }
             @Override
             public void onStartTrackingTouch(android.widget.SeekBar bar) {}
@@ -305,36 +317,29 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             public void onStopTrackingTouch(android.widget.SeekBar bar) {
                 applyFrameGeneration(true);
             }
-        };
-        mGameMenuBinding.frameGenMultiplier.setOnSeekBarChangeListener(listener);
-        mGameMenuBinding.frameGenFlow.setOnSeekBarChangeListener(listener);
-        mGameMenuBinding.frameGenResolution.setOnSeekBarChangeListener(listener);
-    }
-
-    private void updateFrameGenerationLabels() {
-        int step = mGameMenuBinding.frameGenMultiplier.getProgress();
-        mGameMenuBinding.frameGenLabel.setText(getString(R.string.frame_gen_menu_multiplier,
-                step == 0 ? getString(R.string.frame_gen_off) : (step + 1) + "x"));
-        mGameMenuBinding.frameGenFlowLabel.setText(getString(R.string.frame_gen_menu_flow,
-                25 + mGameMenuBinding.frameGenFlow.getProgress() * 5));
-        mGameMenuBinding.frameGenResolutionLabel.setText(getString(R.string.frame_gen_menu_resolution,
-                FRAME_GEN_HEIGHTS[mGameMenuBinding.frameGenResolution.getProgress()]));
+        });
     }
 
     private void applyFrameGeneration(boolean save) {
-        int step = mGameMenuBinding.frameGenMultiplier.getProgress();
-        int flow = 25 + mGameMenuBinding.frameGenFlow.getProgress() * 5;
-        updateFrameGenerationLabels();
+        ViewGameMenuBinding menu = mGameMenuBinding;
+        boolean lsfg = menu.frameGenEngine.getCheckedRadioButtonId() == R.id.frame_gen_engine_lsfg;
+        int step = Math.max(0, menu.frameGenMultiplier.indexOfChild(
+                menu.frameGenMultiplier.findViewById(menu.frameGenMultiplier.getCheckedRadioButtonId())));
+        int resolution = Math.max(0, menu.frameGenResolution.indexOfChild(
+                menu.frameGenResolution.findViewById(menu.frameGenResolution.getCheckedRadioButtonId())));
+        int flow = 25 + menu.frameGenFlow.getProgress() * 5;
+        menu.frameGenFlowLabel.setText(getString(R.string.frame_gen_menu_flow, flow));
+        menu.frameGenLsfgOptions.setVisibility(lsfg ? View.VISIBLE : View.GONE);
+        menu.frameGenHint.setText(lsfg ? R.string.frame_gen_hint_lsfg : R.string.frame_gen_hint_winfg);
         if (save) {
-            AllSettings.getFrameGeneration().put(step > 0).save();
-            if (step > 0) AllSettings.getFrameGenMultiplier().put(step + 1).save();
+            AllSettings.getFrameGenEngine().put(lsfg ? "lsfg" : "winfg").save();
+            AllSettings.getFrameGenMultiplier().put(step + 1).save();
             AllSettings.getFrameGenFlow().put(flow).save();
-            AllSettings.getFrameGenResolution().put(mGameMenuBinding.frameGenResolution.getProgress()).save();
+            AllSettings.getFrameGenResolution().put(resolution).save();
         }
-        CallbackBridge.setFrameGeneration(step, flow,
-                FRAME_GEN_HEIGHTS[mGameMenuBinding.frameGenResolution.getProgress()],
+        CallbackBridge.setFrameGeneration(lsfg ? step : 0, flow, FRAME_GEN_HEIGHTS[resolution],
                 Math.round(getWindowManager().getDefaultDisplay().getRefreshRate()));
-        writeVulkanFrameGenConfig(step);
+        writeVulkanFrameGenConfig(lsfg ? 0 : step);
     }
 
     /** Win-FG rereads this file while the game runs */

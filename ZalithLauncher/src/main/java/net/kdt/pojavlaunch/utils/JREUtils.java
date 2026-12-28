@@ -230,7 +230,7 @@ public final class JREUtils {
         if (frameGenDll.exists()) {
             envMap.put("POJAV_FRAMEGEN_DLL", frameGenDll.getAbsolutePath());
         }
-        if (AllSettings.getFrameGenVulkan().getValue()) {
+        if (AllSettings.getFrameGeneration().getValue()) {
             envMap.put("POJAV_WINFG", "1");
             envMap.put("WIN_FG_CONF", new java.io.File(PathManager.DIR_FILE, "framegen/winfg.toml").getAbsolutePath());
         }

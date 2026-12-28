@@ -4,14 +4,19 @@
     <string name="frame_gen_reinstall">Reinstall Lossless.dll</string>
     <string name="frame_gen_imported">Lossless.dll imported</string>
     <string name="frame_gen_invalid">That file could not be imported. Pick Lossless.dll from Lossless Scaling.</string>
-    <string name="frame_gen_needs_dll">Import Lossless.dll first</string>
     <string name="perf_hud_generated_fps">Generated frames</string>
     <string name="frame_gen_title">Frame generation (experimental)</string>
-    <string name="frame_gen_desc">For MobileGlues and other OpenGL ES renderers. Needs your own Lossless.dll.</string>
-    <string name="frame_gen_menu_multiplier">Frame generation: %s</string>
     <string name="frame_gen_off">Off</string>
     <string name="frame_gen_menu_flow">Optical flow: %d%%</string>
-    <string name="frame_gen_menu_resolution">Generation resolution: %dp</string>
-    <string name="frame_gen_vulkan_title">Frame generation for Vulkan (Win-FG)</string>
-    <string name="frame_gen_vulkan_desc">Experimental, needs no DLL. For native Vulkan and Zink Kopper renderers. Choose the multiplier in the game menu (optical flow and resolution only affect LSFG), then restart the game after changing this switch.</string>
+    <string name="frame_gen_desc">Experimental. LSFG works with OpenGL ES renderers (MobileGlues, GL4ES) and needs your own Lossless.dll. Win-FG works with Vulkan and Zink Kopper and needs no file.</string>
+    <string name="frame_gen_type">Type: %s ▾</string>
+    <string name="frame_gen_lsfg_needs_dll">LSFG (import Lossless.dll first)</string>
+    <string name="frame_gen_menu_type">Type</string>
+    <string name="frame_gen_menu_frames">Multiplier</string>
+    <string name="frame_gen_menu_resolution">Generation resolution</string>
+    <string name="frame_gen_hint_lsfg">For OpenGL ES renderers</string>
+    <string name="frame_gen_hint_winfg">For Vulkan and Zink Kopper renderers</string>
+    <string name="game_menu_category_session">Session</string>
+    <string name="game_menu_category_display">Display</string>
+    <string name="game_menu_category_overlay">Overlays</string>
 </resources>

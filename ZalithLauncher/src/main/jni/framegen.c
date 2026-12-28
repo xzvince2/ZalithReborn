@@ -88,8 +88,16 @@ Java_org_lwjgl_glfw_CallbackBridge_setFrameGeneration(JNIEnv *env, jclass clazz,
 
 JNIEXPORT jint JNICALL
 Java_org_lwjgl_glfw_CallbackBridge_getGeneratedFps(JNIEnv *env, jclass clazz) {
+    if (!count) {
+        // LSFG isn't running, so report what Win-FG adds, if it's loaded
+        static int (*winfgFps)(void);
+        if (!winfgFps) {
+            void *winfg = dlopen("libwinfg.so", RTLD_NOW | RTLD_NOLOAD);
+            if (winfg) winfgFps = (int (*)(void)) dlsym(winfg, "winfg_shim_generated_fps");
+        }
+        return winfgFps ? winfgFps() : 0;
+    }
     // Stale after a second without frames
-    if (!count) return 0;
     return now_ns() - countedSince > 2000000000ll ? 0 : generatedFps;
 }
 

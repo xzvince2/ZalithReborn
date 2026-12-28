@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import java.io.File
@@ -39,26 +40,15 @@ class ExperimentalSettingsFragment :
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val context = requireContext()
 
-        refreshImportButton()
+        refreshFrameGen()
         binding.frameGenImport.setOnClickListener { pickDll.launch(arrayOf("*/*")) }
+        binding.frameGenType.setOnClickListener { showFrameGenTypes() }
 
         SwitchSettingsWrapper(
             context,
             AllSettings.frameGeneration,
             binding.frameGenerationLayout,
             binding.frameGeneration
-        ).setOnCheckedChangeListener { buttonView, isChecked, save ->
-            if (isChecked && !dllFile(requireContext()).exists()) {
-                buttonView.isChecked = false
-                Toast.makeText(requireContext(), R.string.frame_gen_needs_dll, Toast.LENGTH_LONG).show()
-            } else save.onSave()
-        }
-
-        SwitchSettingsWrapper(
-            context,
-            AllSettings.frameGenVulkan,
-            binding.frameGenVulkanLayout,
-            binding.frameGenVulkan
         )
 
         SwitchSettingsWrapper(
@@ -129,10 +119,30 @@ class ExperimentalSettingsFragment :
 
     private fun dllFile(context: Context) = File(context.filesDir, "framegen/Lossless.dll")
 
-    private fun refreshImportButton() {
-        binding.frameGenImport.setText(
-            if (dllFile(requireContext()).exists()) R.string.frame_gen_reinstall else R.string.frame_gen_import
-        )
+    /** LSFG can't be chosen without the DLL */
+    private fun frameGenEngine(): String =
+        if (dllFile(requireContext()).exists()) AllSettings.frameGenEngine.getValue() else "winfg"
+
+    private fun refreshFrameGen() {
+        val hasDll = dllFile(requireContext()).exists()
+        val lsfg = frameGenEngine() == "lsfg"
+        binding.frameGenType.text = getString(R.string.frame_gen_type, if (lsfg) "LSFG" else "Win-FG")
+        binding.frameGenImport.setText(if (hasDll) R.string.frame_gen_reinstall else R.string.frame_gen_import)
+        //Without a DLL the button stays usable, otherwise LSFG could never be unlocked
+        binding.frameGenImport.isEnabled = lsfg || !hasDll
+    }
+
+    private fun showFrameGenTypes() {
+        val hasDll = dllFile(requireContext()).exists()
+        PopupMenu(requireContext(), binding.frameGenType).apply {
+            menu.add(0, 0, 0, if (hasDll) "LSFG" else getString(R.string.frame_gen_lsfg_needs_dll)).isEnabled = hasDll
+            menu.add(0, 1, 1, "Win-FG")
+            setOnMenuItemClickListener {
+                AllSettings.frameGenEngine.put(if (it.itemId == 0) "lsfg" else "winfg").save()
+                refreshFrameGen()
+                true
+            }
+        }.show()
     }
 
     private fun importDll(uri: Uri) {
@@ -149,13 +159,13 @@ class ExperimentalSettingsFragment :
                 //Every Windows DLL starts with "MZ"
                 val header = temp.inputStream().use { byteArrayOf(it.read().toByte(), it.read().toByte()) }
                 check(header.contentEquals("MZ".toByteArray()) && temp.renameTo(target))
+                AllSettings.frameGenEngine.put("lsfg").save()
             }
             temp.delete()
 
             activity?.runOnUiThread {
                 if (isAdded) {
-                    binding.frameGenImport.isEnabled = true
-                    refreshImportButton()
+                    refreshFrameGen()
                     Toast.makeText(
                         context,
                         if (result.isSuccess) R.string.frame_gen_imported else R.string.frame_gen_invalid,
