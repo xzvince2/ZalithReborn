@@ -278,6 +278,8 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         }
     }
 
+    private static final int[] FRAME_GEN_HEIGHTS = {540, 720, 1080};
+
     /** Sliders for the multiplier (Off to 4x) and the optical flow scale (25% to 100%) */
     private void bindFrameGeneration() {
         if (!new File(PathManager.DIR_FILE, "framegen/Lossless.dll").exists()
@@ -286,6 +288,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         mGameMenuBinding.frameGenMultiplier.setProgress(AllSettings.getFrameGeneration().getValue()
                 ? AllSettings.getFrameGenMultiplier().getValue() - 1 : 0);
         mGameMenuBinding.frameGenFlow.setProgress((AllSettings.getFrameGenFlow().getValue() - 25) / 5);
+        mGameMenuBinding.frameGenResolution.setProgress(AllSettings.getFrameGenResolution().getValue());
         applyFrameGeneration(false);
         android.widget.SeekBar.OnSeekBarChangeListener listener = new android.widget.SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -302,6 +305,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         };
         mGameMenuBinding.frameGenMultiplier.setOnSeekBarChangeListener(listener);
         mGameMenuBinding.frameGenFlow.setOnSeekBarChangeListener(listener);
+        mGameMenuBinding.frameGenResolution.setOnSeekBarChangeListener(listener);
     }
 
     private void updateFrameGenerationLabels() {
@@ -310,6 +314,8 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 step == 0 ? getString(R.string.frame_gen_off) : (step + 1) + "x"));
         mGameMenuBinding.frameGenFlowLabel.setText(getString(R.string.frame_gen_menu_flow,
                 25 + mGameMenuBinding.frameGenFlow.getProgress() * 5));
+        mGameMenuBinding.frameGenResolutionLabel.setText(getString(R.string.frame_gen_menu_resolution,
+                FRAME_GEN_HEIGHTS[mGameMenuBinding.frameGenResolution.getProgress()]));
     }
 
     private void applyFrameGeneration(boolean save) {
@@ -320,8 +326,11 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             AllSettings.getFrameGeneration().put(step > 0).save();
             if (step > 0) AllSettings.getFrameGenMultiplier().put(step + 1).save();
             AllSettings.getFrameGenFlow().put(flow).save();
+            AllSettings.getFrameGenResolution().put(mGameMenuBinding.frameGenResolution.getProgress()).save();
         }
-        CallbackBridge.setFrameGeneration(step, flow);
+        CallbackBridge.setFrameGeneration(step, flow,
+                FRAME_GEN_HEIGHTS[mGameMenuBinding.frameGenResolution.getProgress()],
+                Math.round(getWindowManager().getDefaultDisplay().getRefreshRate()));
     }
 
     private void loadControls() {

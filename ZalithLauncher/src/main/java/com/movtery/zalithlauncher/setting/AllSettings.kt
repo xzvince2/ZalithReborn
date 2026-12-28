@@ -253,7 +253,10 @@ class AllSettings {
         val frameGenMultiplier = IntSettingUnit("frameGenMultiplier", 2)
 
         @JvmStatic
-        val frameGenFlow = IntSettingUnit("frameGenFlow", 100)
+        val frameGenFlow = IntSettingUnit("frameGenFlow", 50)
+
+        @JvmStatic
+        val frameGenResolution = IntSettingUnit("frameGenResolution", 0)
 
         @JvmStatic
         val jvmProfile = StringSettingUnit("jvmProfile", "default")

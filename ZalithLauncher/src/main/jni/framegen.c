@@ -22,8 +22,6 @@
 #include "bb_lsfg.h"
 #include "framegen.h"
 
-// Generation cost grows with the size, so the shared images are limited to about 720p
-#define MAX_PIXELS (1280 * 720)
 // Shared images: 2 inputs and up to 3 generated outputs. The last slot keeps the real frame at full size
 #define MAX_GENERATED 3
 #define SHARED (2 + MAX_GENERATED)
@@ -59,8 +57,11 @@ static int64_t now_ns(void) {
 
 static int state; // 0: not loaded, 1: loaded, -1: off for good
 // Chosen in the game menu, applied on the next frame
-static volatile int wantedCount, wantedFlow = 100;
-static int count, flow; // what is running now, count 0: nothing
+static volatile int wantedCount, wantedFlow = 50, wantedHeight = 540, refreshRate = 60;
+static int count, flow, genHeight; // what is running now, count 0: nothing
+// Set while the screen can't show any more frames than the game already renders
+static bool paused;
+static int64_t pausedChangedAt;
 static EGLContext context;
 static EGLDisplay display;
 static BbLsfgInfo info;
@@ -77,9 +78,12 @@ static int generatedCount;
 static int64_t countedSince;
 
 JNIEXPORT void JNICALL
-Java_org_lwjgl_glfw_CallbackBridge_setFrameGeneration(JNIEnv *env, jclass clazz, jint generated, jint flowPercent) {
+Java_org_lwjgl_glfw_CallbackBridge_setFrameGeneration(JNIEnv *env, jclass clazz, jint generated, jint flowPercent,
+        jint maxHeight, jint refresh) {
     wantedCount = generated < 0 ? 0 : generated > MAX_GENERATED ? MAX_GENERATED : generated;
     wantedFlow = flowPercent < 25 ? 25 : flowPercent > 100 ? 100 : flowPercent;
+    wantedHeight = maxHeight < 360 ? 360 : maxHeight > 1080 ? 1080 : maxHeight;
+    refreshRate = refresh < 30 ? 60 : refresh;
 }
 
 JNIEXPORT jint JNICALL
@@ -198,7 +202,8 @@ static void release_images(void) {
 
 static bool create_images(void) {
     double scale = 1.0;
-    while ((double) width * height * scale * scale > MAX_PIXELS) scale -= 0.01;
+    double maxPixels = genHeight * genHeight * 16.0 / 9.0;
+    while ((double) width * height * scale * scale > maxPixels) scale -= 0.01;
     smallWidth = (int) (width * scale) & ~1;
     smallHeight = (int) (height * scale) & ~1;
 
@@ -334,7 +339,8 @@ void framegen_before_swap(EGLSurface surface, EGLBoolean (*swap)(EGLDisplay, EGL
     p_eglQuerySurface(display, surface, EGL_WIDTH, &newWidth);
     p_eglQuerySurface(display, surface, EGL_HEIGHT, &newHeight);
     if (newWidth < 64 || newHeight < 64) return;
-    if (newWidth != width || newHeight != height || lsfg < 0) {
+    if (newWidth != width || newHeight != height || lsfg < 0 || genHeight != wantedHeight) {
+        genHeight = wantedHeight;
         release_images();
         width = newWidth;
         height = newHeight;
@@ -349,6 +355,23 @@ void framegen_before_swap(EGLSurface surface, EGLBoolean (*swap)(EGLDisplay, EGL
     lastSwap = time;
     if (delta > 100000000ll) delta = 100000000ll;
     interval = interval ? (interval * 7 + delta) / 8 : delta;
+
+    // Pause when more frames would be wasted, resume when the game drops below the refresh rate.
+    // Waits a few seconds between changes so it doesn't flap
+    double fps = 1e9 / (double) (interval > 0 ? interval : 1);
+    bool pause = paused ? fps >= refreshRate * 0.85 : fps * (count + 1) > refreshRate * 1.15;
+    if (pause != paused && time - pausedChangedAt > 3000000000ll) {
+        paused = pause;
+        pausedChangedAt = time;
+        generatedFps = 0;
+        generatedCount = 0;
+        LOG("%s at %.0f fps on a %d Hz screen", paused ? "paused" : "resumed", fps, refreshRate);
+    }
+    if (paused) {
+        // The saved inputs go stale, so start over when resuming
+        frame = 0;
+        return;
+    }
 
     GLint oldRead, oldDraw, oldReadBuffer;
     p_glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &oldRead);

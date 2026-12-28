@@ -11,4 +11,5 @@
     <string name="frame_gen_menu_multiplier">Frame generation: %s</string>
     <string name="frame_gen_off">Off</string>
     <string name="frame_gen_menu_flow">Optical flow: %d%%</string>
+    <string name="frame_gen_menu_resolution">Generation resolution: %dp</string>
 </resources>
