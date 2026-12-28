@@ -4,11 +4,11 @@ import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 
 import com.google.gson.JsonSyntaxException;
-import com.movtery.zalithlauncher.feature.accounts.AccountsManager;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.utils.path.PathManager;
-import com.movtery.zalithlauncher.utils.skin.SkinFileDownloader;
-import com.movtery.zalithlauncher.utils.stringutils.StringUtilsKt;
+import com.xvince.zenith.feature.accounts.AccountsManager;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.utils.path.PathManager;
+import com.xvince.zenith.utils.skin.SkinFileDownloader;
+import com.xvince.zenith.utils.stringutils.StringUtilsKt;
 
 import net.kdt.pojavlaunch.Tools;
 

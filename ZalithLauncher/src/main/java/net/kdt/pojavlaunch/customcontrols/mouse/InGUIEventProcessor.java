@@ -2,8 +2,8 @@ package net.kdt.pojavlaunch.customcontrols.mouse;
 
 import android.view.MotionEvent;
 
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.setting.AllStaticSettings;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.setting.AllStaticSettings;
 
 import net.kdt.pojavlaunch.LwjglGlfwKeycode;
 import net.kdt.pojavlaunch.Tools;

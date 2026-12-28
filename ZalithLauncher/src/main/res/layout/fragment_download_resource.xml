@@ -18,7 +18,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <com.movtery.zalithlauncher.ui.view.AnimEditText
+        <com.xvince.zenith.ui.view.AnimEditText
             android:id="@+id/name_edit"
             android:layout_width="0dp"
             android:layout_height="@dimen/_40sdp"
@@ -41,21 +41,21 @@
             android:src="@drawable/ic_mod_search"
             tools:ignore="ContentDescription" />
 
-        <com.movtery.zalithlauncher.ui.view.AnimButton
+        <com.xvince.zenith.ui.view.AnimButton
             android:id="@+id/filter_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_6sdp"
             android:text="@string/download_ui_filter" />
 
-        <com.movtery.zalithlauncher.ui.view.AnimButton
+        <com.xvince.zenith.ui.view.AnimButton
             android:id="@+id/install_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_6sdp"
             android:text="@string/download_ui_install_local" />
 
-        <com.movtery.zalithlauncher.ui.view.AnimButton
+        <com.xvince.zenith.ui.view.AnimButton
             android:id="@+id/return_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -209,7 +209,7 @@
                             android:textStyle="bold"
                             app:layout_constraintTop_toTopOf="parent" />
 
-                        <com.movtery.zalithlauncher.ui.view.AnimTextView
+                        <com.xvince.zenith.ui.view.AnimTextView
                             android:id="@+id/selected_mc_version_view"
                             android:layout_width="0dp"
                             android:layout_height="@dimen/_40sdp"
@@ -353,7 +353,7 @@
             </LinearLayout>
         </ScrollView>
 
-        <com.movtery.zalithlauncher.ui.view.AnimButton
+        <com.xvince.zenith.ui.view.AnimButton
             android:id="@+id/reset"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

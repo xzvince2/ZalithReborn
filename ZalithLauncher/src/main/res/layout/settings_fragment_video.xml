@@ -13,7 +13,7 @@
         android:orientation="vertical"
         android:paddingVertical="@dimen/_12sdp">
 
-        <com.movtery.zalithlauncher.ui.layout.SegmentedLayout
+        <com.xvince.zenith.ui.layout.SegmentedLayout
             android:id="@+id/video_category"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -28,7 +28,7 @@
                 android:textSize="@dimen/_17ssp"
                 android:textStyle="bold" />
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/renderer_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -66,9 +66,9 @@
                     android:contentDescription="@string/setting_category_download"
                     android:src="@drawable/ic_download"
                     android:background="?android:attr/selectableItemBackgroundBorderless"/>
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/renderer_options_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -89,9 +89,9 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/renderer_options_title"
                     android:text="@string/setting_renderer_options_summary" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/renderer_local_import_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -129,9 +129,9 @@
                     android:contentDescription="@string/setting_renderer_local_manage"
                     android:src="@drawable/ic_setting"
                     android:background="?android:attr/selectableItemBackgroundBorderless"/>
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/performance_preset_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -160,9 +160,9 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/performance_preset_desc"
                     android:textStyle="bold" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/driver_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -223,9 +223,9 @@
                     android:contentDescription="@string/setting_category_download"
                     android:src="@drawable/ic_download"
                     android:background="?android:attr/selectableItemBackgroundBorderless"/>
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/ignoreNotch_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -261,9 +261,9 @@
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:checked="true" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/ignoreNotchLauncher_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -299,9 +299,9 @@
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:checked="true" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/resolutionRatio_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -362,9 +362,9 @@
                     android:layout_marginEnd="@dimen/_12sdp"
                     android:background="@drawable/background_text"
                     tools:text="0" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/sustainedPerformance_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -399,9 +399,9 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/alternate_surface_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -436,9 +436,9 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/graphics_backend_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -459,9 +459,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/graphics_backend_title" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/force_vsync_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -496,9 +496,9 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/vsync_in_zink_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -533,9 +533,9 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/zinkPreferSystemDriver_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -570,9 +570,9 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-        </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>
+        </com.xvince.zenith.ui.layout.SegmentedLayout>
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 

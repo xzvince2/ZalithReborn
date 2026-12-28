@@ -7,8 +7,8 @@ import android.view.Choreographer;
 import androidx.annotation.Keep;
 import androidx.annotation.Nullable;
 
-import com.movtery.zalithlauncher.game.sdl.SdlBridge;
-import com.movtery.zalithlauncher.game.sdl.SdlInput;
+import com.xvince.zenith.game.sdl.SdlBridge;
+import com.xvince.zenith.game.sdl.SdlInput;
 
 import net.kdt.pojavlaunch.GrabListener;
 import net.kdt.pojavlaunch.LwjglGlfwKeycode;
@@ -36,7 +36,7 @@ public class CallbackBridge {
     /** Called from native code when the game initializes SDL */
     @Keep
     public static boolean notifyLauncher(int type, int[] action) {
-        return com.movtery.zalithlauncher.game.sdl.SdlBridge.enable(windowWidth, windowHeight);
+        return com.xvince.zenith.game.sdl.SdlBridge.enable(windowWidth, windowHeight);
     }
 
     public static void putMouseEventWithCoords(int button, float x, float y) {

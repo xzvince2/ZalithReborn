@@ -1,6 +1,6 @@
 package net.kdt.pojavlaunch.customcontrols
 
-import com.movtery.zalithlauncher.ui.subassembly.customcontrols.ControlInfoData
+import com.xvince.zenith.ui.subassembly.customcontrols.ControlInfoData
 import net.kdt.pojavlaunch.Tools
 import org.json.JSONArray
 import org.json.JSONObject

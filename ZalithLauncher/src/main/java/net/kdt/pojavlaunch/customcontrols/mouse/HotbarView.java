@@ -12,16 +12,16 @@ import android.view.ViewParent;
 
 import androidx.annotation.Nullable;
 
-import com.movtery.anim.AnimPlayer;
-import com.movtery.anim.animations.Animations;
-import com.movtery.zalithlauncher.event.single.MCOptionChangeEvent;
-import com.movtery.zalithlauncher.event.single.RefreshHotbarEvent;
-import com.movtery.zalithlauncher.event.value.HotbarChangeEvent;
-import com.movtery.zalithlauncher.feature.MCOptions;
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.setting.AllStaticSettings;
-import com.movtery.zalithlauncher.ui.subassembly.hotbar.HotbarType;
-import com.movtery.zalithlauncher.ui.subassembly.hotbar.HotbarUtils;
+import com.xvince.anim.AnimPlayer;
+import com.xvince.anim.animations.Animations;
+import com.xvince.zenith.event.single.MCOptionChangeEvent;
+import com.xvince.zenith.event.single.RefreshHotbarEvent;
+import com.xvince.zenith.event.value.HotbarChangeEvent;
+import com.xvince.zenith.feature.MCOptions;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.setting.AllStaticSettings;
+import com.xvince.zenith.ui.subassembly.hotbar.HotbarType;
+import com.xvince.zenith.ui.subassembly.hotbar.HotbarUtils;
 
 import net.kdt.pojavlaunch.GrabListener;
 import net.kdt.pojavlaunch.LwjglGlfwKeycode;

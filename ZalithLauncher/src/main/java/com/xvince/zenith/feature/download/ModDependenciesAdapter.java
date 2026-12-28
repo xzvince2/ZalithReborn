@@ -1,0 +1,246 @@
+package com.xvince.zenith.feature.download;
+
+import android.view.View;
+import android.graphics.Color;
+import com.xvince.zenith.feature.download.enums.Classify;
+import com.xvince.zenith.feature.download.install.InstalledFiles;
+import com.xvince.zenith.task.TaskExecutors;
+import com.xvince.zenith.feature.download.enums.DependencyType;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+import static com.xvince.zenith.feature.download.InfoAdapter.createCategoryView;
+import static com.xvince.zenith.feature.download.InfoAdapter.getTagTextView;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.RequestBuilder;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.google.android.flexbox.FlexboxLayout;
+import com.xvince.zenith.R;
+import com.xvince.zenith.databinding.ItemModDependenciesBinding;
+import com.xvince.zenith.event.value.AddFragmentEvent;
+import com.xvince.zenith.feature.download.enums.Category;
+import com.xvince.zenith.feature.download.enums.ModLoader;
+import com.xvince.zenith.feature.download.enums.Platform;
+import com.xvince.zenith.feature.download.item.DependenciesInfoItem;
+import com.xvince.zenith.feature.download.item.InfoItem;
+import com.xvince.zenith.feature.download.utils.DependencyUtils;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.ui.fragment.DownloadModFragment;
+import com.xvince.zenith.utils.NumberWithUnits;
+import com.xvince.zenith.utils.ZHTools;
+
+import net.kdt.pojavlaunch.Tools;
+
+import org.greenrobot.eventbus.EventBus;
+import org.jackhuang.hmcl.ui.versions.ModTranslations;
+
+import java.util.List;
+import java.util.StringJoiner;
+import java.util.concurrent.Future;
+
+public class ModDependenciesAdapter extends RecyclerView.Adapter<ModDependenciesAdapter.InnerHolder> {
+    private final InfoItem mInfoItem;
+    private final List<DependenciesInfoItem> mData;
+    private SetOnClickListener onClickListener;
+    private final Set<String> mChecked = new HashSet<>();
+    private final Set<String> mInstalled = new HashSet<>();
+
+    public ModDependenciesAdapter(InfoItem item, List<DependenciesInfoItem> mData) {
+        this.mInfoItem = item;
+        this.mData = mData;
+        for (DependenciesInfoItem data : mData) {
+            if (data.getDependencyType() == DependencyType.REQUIRED) mChecked.add(data.getProjectId());
+        }
+        untickInstalled();
+    }
+
+    /** Dependencies already in the instance start unticked */
+    @SuppressLint("NotifyDataSetChanged")
+    private void untickInstalled() {
+        TaskExecutors.getDefault().execute(() -> {
+            Set<String> keys = InstalledFiles.INSTANCE.installedKeys(Classify.MOD);
+            List<String> installed = new ArrayList<>();
+            for (DependenciesInfoItem data : mData) {
+                if (InstalledFiles.INSTANCE.isProjectInstalled(data, keys)) installed.add(data.getProjectId());
+            }
+            TaskExecutors.runInUIThread(() -> {
+                mInstalled.addAll(installed);
+                mChecked.removeAll(installed);
+                notifyDataSetChanged();
+            });
+        });
+    }
+
+    public List<DependenciesInfoItem> getCheckedItems() {
+        List<DependenciesInfoItem> checked = new ArrayList<>();
+        for (DependenciesInfoItem data : mData) {
+            if (mChecked.contains(data.getProjectId())) checked.add(data);
+        }
+        return checked;
+    }
+
+    @NonNull
+    @Override
+    public InnerHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        return new InnerHolder(ItemModDependenciesBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull InnerHolder holder, int position) {
+        holder.setData(mData.get(position));
+    }
+
+    @Override
+    public int getItemCount() {
+        return mData != null ? mData.size() : 0;
+    }
+
+    public void setOnItemCLickListener(SetOnClickListener listener) {
+        this.onClickListener = listener;
+    }
+
+    public interface SetOnClickListener {
+        void onItemClick();
+    }
+
+    public class InnerHolder extends RecyclerView.ViewHolder {
+        private final Context context;
+        private final ItemModDependenciesBinding binding;
+        private Future<?> mExtensionFuture;
+
+        public InnerHolder(@NonNull ItemModDependenciesBinding binding) {
+            super(binding.getRoot());
+            context = binding.getRoot().getContext();
+            this.binding = binding;
+        }
+
+        @SuppressLint("CheckResult")
+        public void setData(DependenciesInfoItem infoItem) {
+            ModTranslations.Mod mod = ModTranslations.getTranslationsByRepositoryType(infoItem.getClassify())
+                    .getModByCurseForgeId(infoItem.getSlug());
+
+            if (mExtensionFuture != null) {
+                mExtensionFuture.cancel(true);
+                mExtensionFuture = null;
+            }
+
+            binding.getRoot().getBackground().setTint(infoItem.getDependencyType().getColor());
+
+            DependencyType type = infoItem.getDependencyType();
+            int position = getBindingAdapterPosition();
+            boolean firstOfType = position <= 0 || mData.get(position - 1).getDependencyType() != type;
+            binding.sectionTextview.setVisibility(firstOfType ? View.VISIBLE : View.GONE);
+            binding.sectionTextview.setText(DependencyUtils.Companion.getTextFromType(context, type));
+
+            boolean selectable = type == DependencyType.REQUIRED || type == DependencyType.OPTIONAL;
+            binding.dependencyCheckbox.setVisibility(selectable ? View.VISIBLE : View.GONE);
+            binding.dependencyCheckbox.setOnCheckedChangeListener(null);
+            binding.dependencyCheckbox.setChecked(mChecked.contains(infoItem.getProjectId()));
+            binding.dependencyCheckbox.setOnCheckedChangeListener((button, isChecked) -> {
+                if (isChecked) mChecked.add(infoItem.getProjectId());
+                else mChecked.remove(infoItem.getProjectId());
+            });
+
+            binding.sourceImageview.setImageDrawable(getPlatformIcon(infoItem.getPlatform()));
+            binding.sourceTextview.setText(infoItem.getPlatform().getPName());
+
+            String title;
+            if (ZHTools.areaChecks("zh")) {
+                if (mod != null) title = mod.getDisplayName();
+                else title = infoItem.getTitle();
+            } else title = infoItem.getTitle();
+            binding.titleTextview.setText(title);
+
+            binding.categoriesLayout.removeAllViews();
+            binding.tagsLayout.removeAllViews();
+            for (Category category : infoItem.getCategory()) {
+                addCategoryView(binding.categoriesLayout, context.getString(category.getResNameID()));
+            }
+
+            binding.bodyTextview.setText(infoItem.getDescription());
+
+            binding.tagsLayout.addView(
+                    getTagTextView(
+                            context,
+                            R.string.download_info_dependencies,
+                            DependencyUtils.Companion.getTextFromType(context, infoItem.getDependencyType())
+                    )
+            );
+
+            binding.tagsLayout.addView(
+                    getTagTextView(
+                            context,
+                            R.string.download_info_downloads,
+                            NumberWithUnits.formatNumberWithUnit(
+                                    infoItem.getDownloadCount(),
+                                    //判断当前系统语言是否为英文
+                                    ZHTools.isEnglish(context)
+                            )
+                    )
+            );
+
+            if (mInstalled.contains(infoItem.getProjectId())) {
+                TextView installedTag = getTagTextView(context, R.string.download_info_dependencies, "");
+                installedTag.setText(R.string.download_installed);
+                installedTag.setTextColor(Color.rgb(76, 175, 80));
+                binding.tagsLayout.addView(installedTag);
+            }
+
+            StringJoiner modloaderSJ = new StringJoiner(", ");
+            for (ModLoader modloader : infoItem.getModloaders()) {
+                modloaderSJ.add(modloader.getLoaderName());
+            }
+            String modloaderText;
+            if (modloaderSJ.length() > 0) modloaderText = modloaderSJ.toString();
+            else modloaderText = context.getString(R.string.generic_unknown);
+            binding.tagsLayout.addView(
+                    getTagTextView(context, R.string.download_info_modloader, modloaderText)
+            );
+
+            binding.thumbnailImageview.setImageDrawable(null);
+            RequestBuilder<Drawable> builder = Glide.with(context).load(infoItem.getIconUrl());
+            if (!AllSettings.getResourceImageCache().getValue()) builder.diskCacheStrategy(DiskCacheStrategy.NONE);
+            builder.into(binding.thumbnailImageview);
+
+            itemView.setOnClickListener(v -> {
+                EventBus.getDefault().post(new AddFragmentEvent(
+                        DownloadModFragment.class, DownloadModFragment.TAG, null,
+                        fragmentActivity -> {
+                            InfoViewModel viewModel = new ViewModelProvider(fragmentActivity).get(InfoViewModel.class);
+                            viewModel.setInfoItem(infoItem);
+                            viewModel.setPlatformHelper(mInfoItem.getPlatform().getHelper());
+                        }
+                ));
+
+                if (onClickListener != null) onClickListener.onItemClick();
+            });
+        }
+
+        private Drawable getPlatformIcon(Platform platform) {
+            if (platform == Platform.MODRINTH) return ContextCompat.getDrawable(context, R.drawable.ic_modrinth);
+            if (platform == Platform.CURSEFORGE) return ContextCompat.getDrawable(context, R.drawable.ic_curseforge);
+            return null;
+        }
+
+        private void addCategoryView(FlexboxLayout layout, String text) {
+            TextView textView = createCategoryView(context);
+            textView.setText(text);
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, Tools.dpToPx(9F));
+            layout.addView(textView);
+        }
+    }
+}

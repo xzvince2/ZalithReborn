@@ -26,10 +26,10 @@ import android.widget.TextView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.kdt.DefocusableScrollView;
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.listener.SimpleTextWatcher;
-import com.movtery.zalithlauncher.ui.dialog.KeyboardDialog;
+import com.xvince.zenith.R;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.listener.SimpleTextWatcher;
+import com.xvince.zenith.ui.dialog.KeyboardDialog;
 
 import net.kdt.pojavlaunch.EfficientAndroidLWJGLKeycode;
 import net.kdt.pojavlaunch.colorselector.ColorSelector;

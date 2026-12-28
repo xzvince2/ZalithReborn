@@ -1,12 +1,12 @@
 package net.kdt.pojavlaunch;
 
-import com.movtery.zalithlauncher.ui.dialog.EditTextDialog;
-import com.movtery.zalithlauncher.ui.dialog.SelectOptionDialog;
+import com.xvince.zenith.ui.dialog.EditTextDialog;
+import com.xvince.zenith.ui.dialog.SelectOptionDialog;
 import android.widget.EditText;
-import com.movtery.zalithlauncher.ui.dialog.SelectRecordingAudioDialog;
-import com.movtery.zalithlauncher.feature.record.AudioTap;
-import com.movtery.zalithlauncher.ui.dialog.SelectRecordingDialog;
-import com.movtery.zalithlauncher.feature.record.ScreenRecorder;
+import com.xvince.zenith.ui.dialog.SelectRecordingAudioDialog;
+import com.xvince.zenith.feature.record.AudioTap;
+import com.xvince.zenith.ui.dialog.SelectRecordingDialog;
+import com.xvince.zenith.feature.record.ScreenRecorder;
 import static net.kdt.pojavlaunch.Tools.currentDisplayMetrics;
 import static org.lwjgl.glfw.CallbackBridge.sendKeyPress;
 import static org.lwjgl.glfw.CallbackBridge.windowHeight;
@@ -42,47 +42,47 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
-import com.movtery.anim.AnimPlayer;
-import com.movtery.anim.animations.Animations;
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.context.ContextExecutor;
-import com.movtery.zalithlauncher.databinding.ActivityGameBinding;
-import com.movtery.zalithlauncher.databinding.ViewControlMenuBinding;
-import com.movtery.zalithlauncher.databinding.ViewGameMenuBinding;
-import com.movtery.zalithlauncher.event.single.RefreshHotbarEvent;
-import com.movtery.zalithlauncher.event.value.HotbarChangeEvent;
-import com.movtery.zalithlauncher.feature.MCOptions;
-import com.movtery.zalithlauncher.feature.ProfileLanguageSelector;
-import com.movtery.zalithlauncher.feature.background.BackgroundManager;
-import com.movtery.zalithlauncher.feature.background.BackgroundType;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.feature.version.Version;
-import com.movtery.zalithlauncher.feature.version.VersionInfo;
-import com.movtery.zalithlauncher.launch.LaunchGame;
-import com.movtery.zalithlauncher.listener.SimpleTextWatcher;
-import com.movtery.zalithlauncher.plugins.driver.DriverPluginManager;
-import com.movtery.zalithlauncher.renderer.Renderers;
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.setting.AllStaticSettings;
-import com.movtery.zalithlauncher.task.Task;
-import com.movtery.zalithlauncher.task.TaskExecutors;
-import com.movtery.zalithlauncher.ui.activity.BaseActivity;
-import com.movtery.zalithlauncher.ui.dialog.KeyboardDialog;
-import com.movtery.zalithlauncher.ui.dialog.SelectControlsDialog;
-import com.movtery.zalithlauncher.ui.dialog.SelectMouseDialog;
-import com.movtery.zalithlauncher.ui.fragment.settings.VideoSettingsFragment;
-import com.movtery.zalithlauncher.ui.subassembly.adapter.ObjectSpinnerAdapter;
-import com.movtery.zalithlauncher.ui.subassembly.hotbar.HotbarType;
-import com.movtery.zalithlauncher.ui.subassembly.hotbar.HotbarUtils;
-import com.movtery.zalithlauncher.ui.subassembly.menu.ControlMenu;
-import com.movtery.zalithlauncher.ui.subassembly.menu.MenuUtils;
-import com.movtery.zalithlauncher.ui.subassembly.view.GameMenuViewWrapper;
-import com.movtery.zalithlauncher.ui.subassembly.view.PerfHud;
-import com.movtery.zalithlauncher.utils.path.PathManager;
-import com.movtery.zalithlauncher.utils.ZHTools;
-import com.movtery.zalithlauncher.utils.anim.AnimUtils;
-import com.movtery.zalithlauncher.utils.file.FileTools;
-import com.movtery.zalithlauncher.utils.stringutils.StringUtils;
+import com.xvince.anim.AnimPlayer;
+import com.xvince.anim.animations.Animations;
+import com.xvince.zenith.R;
+import com.xvince.zenith.context.ContextExecutor;
+import com.xvince.zenith.databinding.ActivityGameBinding;
+import com.xvince.zenith.databinding.ViewControlMenuBinding;
+import com.xvince.zenith.databinding.ViewGameMenuBinding;
+import com.xvince.zenith.event.single.RefreshHotbarEvent;
+import com.xvince.zenith.event.value.HotbarChangeEvent;
+import com.xvince.zenith.feature.MCOptions;
+import com.xvince.zenith.feature.ProfileLanguageSelector;
+import com.xvince.zenith.feature.background.BackgroundManager;
+import com.xvince.zenith.feature.background.BackgroundType;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.feature.version.Version;
+import com.xvince.zenith.feature.version.VersionInfo;
+import com.xvince.zenith.launch.LaunchGame;
+import com.xvince.zenith.listener.SimpleTextWatcher;
+import com.xvince.zenith.plugins.driver.DriverPluginManager;
+import com.xvince.zenith.renderer.Renderers;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.setting.AllStaticSettings;
+import com.xvince.zenith.task.Task;
+import com.xvince.zenith.task.TaskExecutors;
+import com.xvince.zenith.ui.activity.BaseActivity;
+import com.xvince.zenith.ui.dialog.KeyboardDialog;
+import com.xvince.zenith.ui.dialog.SelectControlsDialog;
+import com.xvince.zenith.ui.dialog.SelectMouseDialog;
+import com.xvince.zenith.ui.fragment.settings.VideoSettingsFragment;
+import com.xvince.zenith.ui.subassembly.adapter.ObjectSpinnerAdapter;
+import com.xvince.zenith.ui.subassembly.hotbar.HotbarType;
+import com.xvince.zenith.ui.subassembly.hotbar.HotbarUtils;
+import com.xvince.zenith.ui.subassembly.menu.ControlMenu;
+import com.xvince.zenith.ui.subassembly.menu.MenuUtils;
+import com.xvince.zenith.ui.subassembly.view.GameMenuViewWrapper;
+import com.xvince.zenith.ui.subassembly.view.PerfHud;
+import com.xvince.zenith.utils.path.PathManager;
+import com.xvince.zenith.utils.ZHTools;
+import com.xvince.zenith.utils.anim.AnimUtils;
+import com.xvince.zenith.utils.file.FileTools;
+import com.xvince.zenith.utils.stringutils.StringUtils;
 import com.skydoves.powerspinner.OnSpinnerItemSelectedListener;
 
 import net.kdt.pojavlaunch.customcontrols.ControlButtonMenuListener;
@@ -103,7 +103,7 @@ import java.io.IOException;
 
 public class MainActivity extends BaseActivity implements ControlButtonMenuListener, EditorExitable, ServiceConnection, ViewTreeObserver.OnGlobalLayoutListener {
     public static volatile ClipboardManager GLOBAL_CLIPBOARD;
-    private com.movtery.zalithlauncher.terracotta.TerracottaDialog terracottaDialog;
+    private com.xvince.zenith.terracotta.TerracottaDialog terracottaDialog;
     public static final String INTENT_VERSION = "intent_version";
 
     volatile public static boolean isInputStackCall;
@@ -139,7 +139,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         if (AllSettings.getAutoSetGameLanguage().getValue()) {
             ProfileLanguageSelector.setGameLanguage(minecraftVersion, AllSettings.getGameLanguageOverridden().getValue());
         }
-        com.movtery.zalithlauncher.feature.PerformancePreset.apply();
+        com.xvince.zenith.feature.PerformancePreset.apply();
 
         Intent gameServiceIntent = new Intent(this, GameService.class);
         // Start the service a bit early
@@ -441,7 +441,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == com.movtery.zalithlauncher.terracotta.TerracottaDialog.VPN_REQUEST && terracottaDialog != null) {
+        if (requestCode == com.xvince.zenith.terracotta.TerracottaDialog.VPN_REQUEST && terracottaDialog != null) {
             terracottaDialog.onVpnResult(resultCode == Activity.RESULT_OK);
         }
         if (requestCode == 1 && resultCode == Activity.RESULT_OK) {
@@ -517,13 +517,13 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         return handleEvent;
     }
 
-    private static com.movtery.zalithlauncher.ui.view.BuiltinKeyboard builtinKeyboard;
+    private static com.xvince.zenith.ui.view.BuiltinKeyboard builtinKeyboard;
 
     public static void switchKeyboardState() {
         if (binding == null) return;
         if (AllSettings.getBuiltinKeyboard().getValue()) {
             if (builtinKeyboard == null || builtinKeyboard.getParent() != binding.contentFrame) {
-                builtinKeyboard = com.movtery.zalithlauncher.ui.view.BuiltinKeyboard.attach(binding.contentFrame);
+                builtinKeyboard = com.xvince.zenith.ui.view.BuiltinKeyboard.attach(binding.contentFrame);
             }
             builtinKeyboard.toggle();
         } else {
@@ -902,7 +902,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             else if (v == binding.builtinKeyboardLayout) MenuUtils.toggleSwitchState(binding.builtinKeyboard);
             else if (v == binding.perfHudItems) mPerfHud.chooseItems();
             else if (v == binding.multiplayer) {
-                if (terracottaDialog == null) terracottaDialog = new com.movtery.zalithlauncher.terracotta.TerracottaDialog(MainActivity.this);
+                if (terracottaDialog == null) terracottaDialog = new com.xvince.zenith.terracotta.TerracottaDialog(MainActivity.this);
                 MainActivity.binding.mainDrawerOptions.closeDrawers();
                 terracottaDialog.show();
             }

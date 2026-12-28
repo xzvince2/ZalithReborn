@@ -3,10 +3,10 @@ package net.kdt.pojavlaunch.utils;
 import net.kdt.pojavlaunch.progresskeeper.TaskCancel;
 import androidx.annotation.Nullable;
 
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.utils.path.PathManager;
-import com.movtery.zalithlauncher.utils.ZHTools;
-import com.movtery.zalithlauncher.utils.path.UrlManager;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.utils.path.PathManager;
+import com.xvince.zenith.utils.ZHTools;
+import com.xvince.zenith.utils.path.UrlManager;
 
 import net.kdt.pojavlaunch.Tools;
 

@@ -4,12 +4,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.kdt.mcgui.ProgressLayout;
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.feature.customprofilepath.ProfilePathHome;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.task.Task;
-import com.movtery.zalithlauncher.utils.path.PathManager;
+import com.xvince.zenith.R;
+import com.xvince.zenith.feature.customprofilepath.ProfilePathHome;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.task.Task;
+import com.xvince.zenith.utils.path.PathManager;
 
 import net.kdt.pojavlaunch.JAssetInfo;
 import net.kdt.pojavlaunch.JAssets;

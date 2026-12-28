@@ -9,14 +9,14 @@ import android.content.Intent;
 import androidx.annotation.NonNull;
 
 import com.kdt.mcgui.ProgressLayout;
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.context.ContextExecutor;
-import com.movtery.zalithlauncher.feature.mod.parser.ModChecker;
-import com.movtery.zalithlauncher.feature.mod.parser.ModInfo;
-import com.movtery.zalithlauncher.feature.mod.parser.ModParser;
-import com.movtery.zalithlauncher.feature.mod.parser.ModParserListener;
-import com.movtery.zalithlauncher.feature.version.Version;
-import com.movtery.zalithlauncher.setting.AllSettings;
+import com.xvince.zenith.R;
+import com.xvince.zenith.context.ContextExecutor;
+import com.xvince.zenith.feature.mod.parser.ModChecker;
+import com.xvince.zenith.feature.mod.parser.ModInfo;
+import com.xvince.zenith.feature.mod.parser.ModParser;
+import com.xvince.zenith.feature.mod.parser.ModParserListener;
+import com.xvince.zenith.feature.version.Version;
+import com.xvince.zenith.setting.AllSettings;
 
 import net.kdt.pojavlaunch.MainActivity;
 import net.kdt.pojavlaunch.Tools;

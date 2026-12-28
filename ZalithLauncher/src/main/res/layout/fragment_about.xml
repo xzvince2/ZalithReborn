@@ -50,7 +50,7 @@
             android:layout_marginVertical="@dimen/_8sdp"
             android:layout_marginEnd="@dimen/_8sdp">
 
-            <com.movtery.zalithlauncher.ui.view.AnimButton
+            <com.xvince.zenith.ui.view.AnimButton
                 android:id="@+id/return_button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -61,7 +61,7 @@
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent" />
 
-            <com.movtery.zalithlauncher.ui.view.AnimButton
+            <com.xvince.zenith.ui.view.AnimButton
                 android:id="@+id/support_development"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -72,7 +72,7 @@
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView
+            <com.xvince.zenith.ui.view.AnimTextView
                 android:id="@+id/app_info"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

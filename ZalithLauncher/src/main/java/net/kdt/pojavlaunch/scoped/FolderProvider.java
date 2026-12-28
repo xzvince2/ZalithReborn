@@ -16,11 +16,11 @@ import android.webkit.MimeTypeMap;
 
 import androidx.annotation.Nullable;
 
-import com.movtery.zalithlauncher.BuildConfig;
-import com.movtery.zalithlauncher.InfoDistributor;
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.utils.path.PathManager;
+import com.xvince.zenith.BuildConfig;
+import com.xvince.zenith.InfoDistributor;
+import com.xvince.zenith.R;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.utils.path.PathManager;
 
 import net.kdt.pojavlaunch.Tools;
 

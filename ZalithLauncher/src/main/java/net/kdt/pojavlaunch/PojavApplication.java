@@ -1,8 +1,8 @@
 package net.kdt.pojavlaunch;
 
 import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
-import static com.movtery.zalithlauncher.utils.ZHTools.getVersionCode;
-import static com.movtery.zalithlauncher.utils.ZHTools.getVersionName;
+import static com.xvince.zenith.utils.ZHTools.getVersionCode;
+import static com.xvince.zenith.utils.ZHTools.getVersionName;
 
 import android.app.Application;
 import android.content.Context;
@@ -16,14 +16,14 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 
-import com.movtery.zalithlauncher.InfoDistributor;
-import com.movtery.zalithlauncher.context.ContextExecutor;
-import com.movtery.zalithlauncher.context.LocaleHelper;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.ui.activity.ErrorActivity;
-import com.movtery.zalithlauncher.utils.path.PathManager;
-import com.movtery.zalithlauncher.utils.ZHTools;
+import com.xvince.zenith.InfoDistributor;
+import com.xvince.zenith.context.ContextExecutor;
+import com.xvince.zenith.context.LocaleHelper;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.ui.activity.ErrorActivity;
+import com.xvince.zenith.utils.path.PathManager;
+import com.xvince.zenith.utils.ZHTools;
 
 import net.kdt.pojavlaunch.utils.FileUtils;
 
@@ -34,7 +34,7 @@ import java.util.Date;
 import java.util.Objects;
 
 public class PojavApplication extends Application {
-	public static final String CRASH_REPORT_TAG = "ZalithCrashReport";
+	public static final String CRASH_REPORT_TAG = "ZenithCrashReport";
 
 	@Override
 	public void onCreate() {

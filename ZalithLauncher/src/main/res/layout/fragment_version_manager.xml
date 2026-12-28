@@ -22,7 +22,7 @@
         android:fillViewport="true"
         tools:ignore="MissingConstraints">
 
-        <com.movtery.zalithlauncher.ui.layout.SegmentedLayout
+        <com.xvince.zenith.ui.layout.SegmentedLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
@@ -37,7 +37,7 @@
                 android:text="@string/version_manager_shortcuts"
                 android:textColor="@color/primary_text" />
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/shortcuts_mods"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -61,9 +61,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/game_path"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -87,9 +87,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/resource_path"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -113,9 +113,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/world_path"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -139,9 +139,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/shader_path"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -165,9 +165,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/screenshot_path"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -191,9 +191,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/logs_path"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -217,9 +217,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/crash_report_path"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -243,9 +243,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-        </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>
+        </com.xvince.zenith.ui.layout.SegmentedLayout>
     </ScrollView>
 
     <ScrollView
@@ -261,7 +261,7 @@
         android:fillViewport="true"
         tools:ignore="MissingConstraints">
 
-        <com.movtery.zalithlauncher.ui.layout.SegmentedLayout
+        <com.xvince.zenith.ui.layout.SegmentedLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
@@ -276,7 +276,7 @@
                 android:text="@string/version_manager_title"
                 android:textColor="@color/primary_text" />
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/version_settings"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -300,9 +300,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/version_rename"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -326,9 +326,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/version_copy"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -352,9 +352,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/version_delete"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -378,9 +378,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/version_export"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -404,9 +404,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/version_modify"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_48sdp"
@@ -430,9 +430,9 @@
                     android:textColor="@color/primary_text"
                     android:textSize="@dimen/_13ssp" />
 
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-        </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>
+        </com.xvince.zenith.ui.layout.SegmentedLayout>
     </ScrollView>
 
 </LinearLayout>

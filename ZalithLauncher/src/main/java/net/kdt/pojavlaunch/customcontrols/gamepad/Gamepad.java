@@ -34,11 +34,11 @@ import android.widget.ImageView;
 
 import androidx.core.math.MathUtils;
 
-import com.movtery.zalithlauncher.event.single.MCOptionChangeEvent;
-import com.movtery.zalithlauncher.feature.MCOptions;
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.setting.AllStaticSettings;
-import com.movtery.zalithlauncher.utils.ZHTools;
+import com.xvince.zenith.event.single.MCOptionChangeEvent;
+import com.xvince.zenith.feature.MCOptions;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.setting.AllStaticSettings;
+import com.xvince.zenith.utils.ZHTools;
 
 import net.kdt.pojavlaunch.GrabListener;
 import net.kdt.pojavlaunch.LwjglGlfwKeycode;

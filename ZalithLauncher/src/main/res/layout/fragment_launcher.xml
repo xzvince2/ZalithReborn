@@ -33,7 +33,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout
                     android:id="@+id/about_button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -69,9 +69,9 @@
                         android:textStyle="bold"
                         android:textColor="@color/primary_text"/>
 
-                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout
                     android:id="@+id/custom_control_button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -107,9 +107,9 @@
                         android:textStyle="bold"
                         android:textColor="@color/primary_text"/>
 
-                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout
                     android:id="@+id/open_main_dir_button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -145,9 +145,9 @@
                         android:textStyle="bold"
                         android:textColor="@color/primary_text"/>
 
-                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout
                     android:id="@+id/install_jar_button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -183,9 +183,9 @@
                         android:textStyle="bold"
                         android:textColor="@color/primary_text"/>
 
-                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout
                     android:id="@+id/share_logs_button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -222,7 +222,7 @@
                         android:textStyle="bold"
                         android:textColor="@color/primary_text"/>
 
-                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
             </LinearLayout>
         </ScrollView>
 
@@ -265,7 +265,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout
                     android:id="@+id/version"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_38sdp"
@@ -322,7 +322,7 @@
 
                     </LinearLayout>
 
-                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
                 <ImageButton
                     android:id="@+id/manager_profile_button"
@@ -337,7 +337,7 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/version" />
 
-                <com.movtery.zalithlauncher.ui.view.AnimButton
+                <com.xvince.zenith.ui.view.AnimButton
                     android:id="@+id/play_button"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_54sdp"

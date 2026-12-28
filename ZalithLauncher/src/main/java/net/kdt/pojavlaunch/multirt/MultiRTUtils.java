@@ -5,11 +5,11 @@ import static org.apache.commons.io.FileUtils.listFiles;
 import android.system.Os;
 
 import com.kdt.mcgui.ProgressLayout;
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.feature.unpack.Jre;
-import com.movtery.zalithlauncher.utils.path.PathManager;
-import com.movtery.zalithlauncher.utils.stringutils.SortStrings;
+import com.xvince.zenith.R;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.feature.unpack.Jre;
+import com.xvince.zenith.utils.path.PathManager;
+import com.xvince.zenith.utils.stringutils.SortStrings;
 
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.utils.MathUtils;

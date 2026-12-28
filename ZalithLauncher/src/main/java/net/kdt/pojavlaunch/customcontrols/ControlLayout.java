@@ -14,17 +14,17 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import com.google.gson.JsonSyntaxException;
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.task.Task;
-import com.movtery.zalithlauncher.task.TaskExecutors;
-import com.movtery.zalithlauncher.ui.dialog.EditControlInfoDialog;
-import com.movtery.zalithlauncher.ui.dialog.SelectControlsDialog;
-import com.movtery.zalithlauncher.ui.dialog.TipDialog;
-import com.movtery.zalithlauncher.ui.subassembly.customcontrols.ControlInfoData;
-import com.movtery.zalithlauncher.utils.path.PathManager;
-import com.movtery.zalithlauncher.utils.stringutils.StringUtilsKt;
+import com.xvince.zenith.R;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.task.Task;
+import com.xvince.zenith.task.TaskExecutors;
+import com.xvince.zenith.ui.dialog.EditControlInfoDialog;
+import com.xvince.zenith.ui.dialog.SelectControlsDialog;
+import com.xvince.zenith.ui.dialog.TipDialog;
+import com.xvince.zenith.ui.subassembly.customcontrols.ControlInfoData;
+import com.xvince.zenith.utils.path.PathManager;
+import com.xvince.zenith.utils.stringutils.StringUtilsKt;
 
 import net.kdt.pojavlaunch.MinecraftGLSurface;
 import net.kdt.pojavlaunch.Tools;

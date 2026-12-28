@@ -43,7 +43,7 @@
                 app:tab_deselect_color="@color/black_or_white"
                 app:tab_select_color="@color/black_or_white">
 
-                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout
                     android:id="@+id/add_microsoft_account"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -65,9 +65,9 @@
                         android:paddingHorizontal="@dimen/_8sdp"
                         android:text="@string/account_microsoft_account"/>
 
-                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout
                     android:id="@+id/add_local_account"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -89,7 +89,7 @@
                         android:paddingHorizontal="@dimen/_8sdp"
                         android:text="@string/account_local_account"/>
 
-                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             </com.angcyo.tablayout.DslTabLayout>
 
@@ -157,7 +157,7 @@
             android:layout_marginVertical="@dimen/_8sdp"
             android:layout_marginEnd="@dimen/_8sdp">
 
-            <com.movtery.zalithlauncher.ui.view.AnimButton
+            <com.xvince.zenith.ui.view.AnimButton
                 android:id="@+id/return_button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -170,7 +170,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 tools:ignore="MissingConstraints" />
 
-            <com.movtery.zalithlauncher.ui.view.SkinViewer
+            <com.xvince.zenith.ui.view.SkinViewer
                 android:id="@+id/skin_viewer"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -200,7 +200,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent">
 
-                <com.movtery.zalithlauncher.ui.view.AnimButton
+                <com.xvince.zenith.ui.view.AnimButton
                     android:id="@+id/import_skin"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -208,7 +208,7 @@
                     android:layout_marginHorizontal="@dimen/_2sdp"
                     android:paddingHorizontal="0dp"
                     android:text="@string/account_skin" />
-                <com.movtery.zalithlauncher.ui.view.AnimButton
+                <com.xvince.zenith.ui.view.AnimButton
                     android:id="@+id/import_cape"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -216,7 +216,7 @@
                     android:layout_marginHorizontal="@dimen/_2sdp"
                     android:paddingHorizontal="0dp"
                     android:text="@string/account_cape" />
-                <com.movtery.zalithlauncher.ui.view.AnimButton
+                <com.xvince.zenith.ui.view.AnimButton
                     android:id="@+id/reset_skin"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

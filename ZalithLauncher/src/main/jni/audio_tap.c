@@ -154,7 +154,7 @@ static SLresult hook_create_player(SLEngineItf self, SLObjectItf *object, SLData
 }
 
 JNIEXPORT void JNICALL
-Java_com_movtery_zalithlauncher_feature_record_AudioTap_nativeInstall(JNIEnv *env, jclass clazz) {
+Java_com_xvince_zenith_feature_record_AudioTap_nativeInstall(JNIEnv *env, jclass clazz) {
     static int installed;
     if (installed) return;
     installed = 1;
@@ -174,7 +174,7 @@ Java_com_movtery_zalithlauncher_feature_record_AudioTap_nativeInstall(JNIEnv *en
 
 /* Starts or stops keeping samples, returns the sample rate or 0 if no player was seen */
 JNIEXPORT jint JNICALL
-Java_com_movtery_zalithlauncher_feature_record_AudioTap_nativeSetCapturing(JNIEnv *env, jclass clazz, jboolean enable) {
+Java_com_xvince_zenith_feature_record_AudioTap_nativeSetCapturing(JNIEnv *env, jclass clazz, jboolean enable) {
     pthread_mutex_lock(&lock);
     capturing = enable;
     ring_head = ring_size = 0;
@@ -186,7 +186,7 @@ Java_com_movtery_zalithlauncher_feature_record_AudioTap_nativeSetCapturing(JNIEn
 
 /* Reads interleaved stereo samples, returns how many shorts were written */
 JNIEXPORT jint JNICALL
-Java_com_movtery_zalithlauncher_feature_record_AudioTap_nativeRead(JNIEnv *env, jclass clazz, jshortArray out, jint max) {
+Java_com_xvince_zenith_feature_record_AudioTap_nativeRead(JNIEnv *env, jclass clazz, jshortArray out, jint max) {
     pthread_mutex_lock(&lock);
     size_t count = ring_size < (size_t) max ? ring_size : (size_t) max;
     count &= ~(size_t) 1;

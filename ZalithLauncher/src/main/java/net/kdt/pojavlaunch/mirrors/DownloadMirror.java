@@ -2,8 +2,8 @@ package net.kdt.pojavlaunch.mirrors;
 
 import androidx.annotation.Nullable;
 
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.setting.AllSettings;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.setting.AllSettings;
 
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.utils.DownloadUtils;

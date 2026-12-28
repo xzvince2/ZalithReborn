@@ -28,7 +28,7 @@
             android:textColor="?attr/colorOnSurface"
             android:paddingVertical="@dimen/_4sdp" />
 
-    <com.movtery.zalithlauncher.ui.view.AnimEditText
+    <com.xvince.zenith.ui.view.AnimEditText
         android:id="@+id/email_edit"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_38sdp"
@@ -52,7 +52,7 @@
             android:textColor="?attr/colorOnSurface"
             android:paddingVertical="@dimen/_4sdp" />
 
-    <com.movtery.zalithlauncher.ui.view.AnimEditText
+    <com.xvince.zenith.ui.view.AnimEditText
         android:id="@+id/password_edit"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_38sdp"

@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_8sdp">
 
-        <com.movtery.zalithlauncher.ui.layout.SegmentedLayout
+        <com.xvince.zenith.ui.layout.SegmentedLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
@@ -31,7 +31,7 @@
                 android:textStyle="bold"
                 android:textColor="@color/background_menu_element"
                 android:text="@string/option_edit_controls"/>
-            <com.movtery.zalithlauncher.ui.view.AnimTextView
+            <com.xvince.zenith.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
                 android:id="@+id/add_button"
@@ -44,7 +44,7 @@
                 android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView
+            <com.xvince.zenith.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
                 android:id="@+id/add_drawer"
@@ -57,7 +57,7 @@
                 android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView
+            <com.xvince.zenith.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
                 android:id="@+id/add_joystick"
@@ -77,7 +77,7 @@
                 android:textStyle="bold"
                 android:textColor="@color/background_menu_element"
                 android:text="@string/generic_save"/>
-            <com.movtery.zalithlauncher.ui.view.AnimTextView
+            <com.xvince.zenith.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
                 android:id="@+id/load"
@@ -90,7 +90,7 @@
                 android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView
+            <com.xvince.zenith.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
                 android:id="@+id/save"
@@ -103,7 +103,7 @@
                 android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView
+            <com.xvince.zenith.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
                 android:id="@+id/save_and_exit"
@@ -116,7 +116,7 @@
                 android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView
+            <com.xvince.zenith.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
                 android:id="@+id/save_and_export"
@@ -136,7 +136,7 @@
                 android:textStyle="bold"
                 android:textColor="@color/background_menu_element"
                 android:text="@string/pedit_control"/>
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:minHeight="@dimen/_50sdp"
                 android:id="@+id/snapping_layout"
                 android:layout_width="match_parent"
@@ -164,7 +164,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             <LinearLayout
                 android:id="@+id/snapping_distance_layout"
@@ -236,7 +236,7 @@
 
             </LinearLayout>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView
+            <com.xvince.zenith.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
                 android:id="@+id/select_default"
@@ -249,7 +249,7 @@
                 android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView
+            <com.xvince.zenith.ui.view.AnimTextView
                 android:textStyle="bold"
                 android:textSize="@dimen/_13ssp"
                 android:id="@+id/exit"
@@ -262,7 +262,7 @@
                 android:paddingHorizontal="@dimen/_16sdp"
                 app:ripple_for_text="true"/>
 
-        </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>
+        </com.xvince.zenith.ui.layout.SegmentedLayout>
 
     </ScrollView>
 

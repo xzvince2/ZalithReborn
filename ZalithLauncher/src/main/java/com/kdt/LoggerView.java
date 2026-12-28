@@ -13,10 +13,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
-import com.movtery.anim.animations.Animations;
-import com.movtery.zalithlauncher.databinding.ViewLoggerBinding;
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.utils.anim.ViewAnimUtils;
+import com.xvince.anim.animations.Animations;
+import com.xvince.zenith.databinding.ViewLoggerBinding;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.utils.anim.ViewAnimUtils;
 
 import net.kdt.pojavlaunch.Logger;
 

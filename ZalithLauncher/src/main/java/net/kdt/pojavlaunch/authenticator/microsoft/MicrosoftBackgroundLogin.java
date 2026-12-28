@@ -7,12 +7,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.kdt.mcgui.ProgressLayout;
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.feature.accounts.AccountType;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.task.Task;
-import com.movtery.zalithlauncher.task.TaskExecutors;
-import com.movtery.zalithlauncher.utils.path.UrlManager;
+import com.xvince.zenith.R;
+import com.xvince.zenith.feature.accounts.AccountType;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.task.Task;
+import com.xvince.zenith.task.TaskExecutors;
+import com.xvince.zenith.utils.path.UrlManager;
 
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.authenticator.listener.DoneListener;

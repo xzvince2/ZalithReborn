@@ -17,12 +17,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.movtery.anim.AnimPlayer;
-import com.movtery.anim.animations.Animations;
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.databinding.FragmentControllerRemapperBinding;
-import com.movtery.zalithlauncher.ui.fragment.FragmentWithAnim;
-import com.movtery.zalithlauncher.utils.ZHTools;
+import com.xvince.anim.AnimPlayer;
+import com.xvince.anim.animations.Animations;
+import com.xvince.zenith.R;
+import com.xvince.zenith.databinding.FragmentControllerRemapperBinding;
+import com.xvince.zenith.ui.fragment.FragmentWithAnim;
+import com.xvince.zenith.utils.ZHTools;
 
 import net.kdt.pojavlaunch.customcontrols.gamepad.Gamepad;
 import net.kdt.pojavlaunch.customcontrols.gamepad.GamepadMapperAdapter;

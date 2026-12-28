@@ -48,7 +48,7 @@
             app:tab_indicator_x_offset="@dimen/_4sdp"
             app:tab_orientation="VERTICAL">
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/_8sdp">
@@ -74,9 +74,9 @@
                     android:textColor="@color/black_or_white"
                     android:textSize="@dimen/_13ssp"
                     android:textStyle="bold" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/_8sdp">
@@ -102,9 +102,9 @@
                     android:textColor="@color/black_or_white"
                     android:textSize="@dimen/_13ssp"
                     android:textStyle="bold" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/_8sdp">
@@ -130,9 +130,9 @@
                     android:textColor="@color/black_or_white"
                     android:textSize="@dimen/_13ssp"
                     android:textStyle="bold" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/_8sdp">
@@ -158,9 +158,9 @@
                     android:textColor="@color/black_or_white"
                     android:textSize="@dimen/_13ssp"
                     android:textStyle="bold" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/_8sdp">
@@ -186,7 +186,7 @@
                     android:textColor="@color/black_or_white"
                     android:textSize="@dimen/_13ssp"
                     android:textStyle="bold" />
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
         </com.angcyo.tablayout.DslTabLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

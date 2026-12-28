@@ -5,19 +5,19 @@
 
     <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp">
 
-        <com.movtery.zalithlauncher.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
 
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/game_menu_category_session"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/force_close" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_force_close" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
+            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/force_close" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_force_close" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/multiplayer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/terracotta_title" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
+            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/multiplayer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/terracotta_title" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/screen_record" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/record_start" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
+            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/screen_record" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/record_start" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/log_output" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_log_out" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
+            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/log_output" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_log_out" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/send_custom_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_send_custom_key" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
+            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/send_custom_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_send_custom_key" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
             <LinearLayout android:id="@+id/frame_gen_menu" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/frame_gen_title"/>
@@ -70,18 +70,18 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/custom_resolution" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/custom_resolution" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
+            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/custom_resolution" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/custom_resolution" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/game_menu_category_overlay"/>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/perf_hud_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/perf_hud_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/perf_hud" android:text="@string/perf_hud_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/perf_hud" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/perf_hud_items" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/perf_hud_items" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
+            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/perf_hud_items" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/perf_hud_items" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/_14sdp">
 
@@ -90,25 +90,25 @@
             <SeekBar android:id="@+id/perf_hud_opacity" android:layout_width="match_parent" android:layout_height="wrap_content"/>
             </LinearLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/open_fps_info_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/open_fps_info_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:id="@+id/open_fps_info_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/open_fps_info" android:text="@string/setting_game_menu_show_fps_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/open_fps_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/open_memory_info_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/open_memory_info_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:id="@+id/open_memory_info_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/open_memory_info" android:text="@string/setting_game_menu_show_memory_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/open_memory_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/option_category_control"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/edit_control" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_edit_controls" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
+            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/edit_control" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_edit_controls" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/replacement_customcontrol" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/replacement_customcontrol" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
+            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/replacement_customcontrol" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/replacement_customcontrol" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
             <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/control_opacity_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
 
@@ -130,26 +130,26 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/builtin_keyboard_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/builtin_keyboard_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/builtin_keyboard" android:text="@string/setting_builtin_keyboard_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/builtin_keyboard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/disableGestures_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/disableGestures_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:id="@+id/disableGestures_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/disableGestures" android:text="@string/setting_disable_gestures_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/disableGestures" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/disableDoubleTap_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/disableDoubleTap_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:id="@+id/disableDoubleTap_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/disableDoubleTap" android:text="@string/setting_disable_swap_hand_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/disableDoubleTap" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             <LinearLayout android:id="@+id/timeLongPressTrigger_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
 
@@ -205,16 +205,16 @@
 
             </LinearLayout>
 
-            <com.movtery.zalithlauncher.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/custom_mouse" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/custom_mouse_title" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
+            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/custom_mouse" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/custom_mouse_title" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/setting_category_gyro_controls"/>
 
-            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/enableGyro_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/enableGyro_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:id="@+id/enableGyro_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/enableGyro" android:text="@string/setting_enable_gyro_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/enableGyro" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             <LinearLayout android:id="@+id/gyro_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
 
@@ -236,19 +236,19 @@
 
                 </LinearLayout>
 
-                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/gyroInvertX_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/gyroInvertX_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                     <TextView android:textSize="@dimen/_13ssp" android:id="@+id/gyroInvertX_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/gyroInvertX" android:text="@string/setting_gyro_invert_x_axis" android:textColor="@color/black_or_white"/>
 
                     <Switch android:id="@+id/gyroInvertX" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/gyroInvertY_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/gyroInvertY_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                     <TextView android:textSize="@dimen/_13ssp" android:id="@+id/gyroInvertY_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/gyroInvertY" android:text="@string/setting_gyro_invert_y_axis" android:textColor="@color/black_or_white"/>
 
                     <Switch android:id="@+id/gyroInvertY" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             </LinearLayout>
 
@@ -297,7 +297,7 @@
 
             </LinearLayout>
 
-        </com.movtery.zalithlauncher.ui.layout.SegmentedLayout>
+        </com.xvince.zenith.ui.layout.SegmentedLayout>
 
     </ScrollView>
 

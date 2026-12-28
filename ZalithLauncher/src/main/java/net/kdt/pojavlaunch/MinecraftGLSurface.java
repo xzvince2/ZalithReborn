@@ -22,12 +22,12 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 
-import com.movtery.zalithlauncher.event.single.RefreshHotbarEvent;
-import com.movtery.zalithlauncher.feature.MCOptions;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.setting.AllStaticSettings;
-import com.movtery.zalithlauncher.ui.activity.BaseActivity;
+import com.xvince.zenith.event.single.RefreshHotbarEvent;
+import com.xvince.zenith.feature.MCOptions;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.setting.AllStaticSettings;
+import com.xvince.zenith.ui.activity.BaseActivity;
 
 import net.kdt.pojavlaunch.customcontrols.ControlLayout;
 import net.kdt.pojavlaunch.customcontrols.gamepad.DefaultDataProvider;
@@ -396,7 +396,7 @@ public class MinecraftGLSurface extends View implements GrabListener {
         }
 
         CallbackBridge.sendUpdateWindowSize(windowWidth, windowHeight);
-        com.movtery.zalithlauncher.game.sdl.SdlBridge.resize(windowWidth, windowHeight);
+        com.xvince.zenith.game.sdl.SdlBridge.resize(windowWidth, windowHeight);
         EventBus.getDefault().post(new RefreshHotbarEvent());
     }
 
@@ -444,7 +444,7 @@ public class MinecraftGLSurface extends View implements GrabListener {
 
         JREUtils.setupBridgeWindow(surface);
         // Used by 26.3+, which renders through SDL
-        com.movtery.zalithlauncher.game.sdl.SdlBridge.prepareSurface(
+        com.xvince.zenith.game.sdl.SdlBridge.prepareSurface(
                 (android.app.Activity) getContext(), surface, (ViewGroup) getParent());
 
         new Thread(() -> {

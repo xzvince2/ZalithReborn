@@ -73,7 +73,7 @@
             android:layout_marginVertical="@dimen/_8sdp"
             android:layout_marginEnd="@dimen/_8sdp">
 
-            <com.movtery.zalithlauncher.ui.view.AnimButton
+            <com.xvince.zenith.ui.view.AnimButton
                 android:id="@+id/back_button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

@@ -1,12 +1,12 @@
 package net.kdt.pojavlaunch.customcontrols.mouse;
 
-import com.movtery.zalithlauncher.setting.AllSettings;
+import com.xvince.zenith.setting.AllSettings;
 import android.view.InputDevice;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewTreeObserver;
 
-import com.movtery.zalithlauncher.setting.AllStaticSettings;
+import com.xvince.zenith.setting.AllStaticSettings;
 
 import net.kdt.pojavlaunch.MinecraftGLSurface;
 import net.kdt.pojavlaunch.Tools;

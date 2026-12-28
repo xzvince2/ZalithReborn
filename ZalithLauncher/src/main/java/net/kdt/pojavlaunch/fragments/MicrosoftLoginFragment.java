@@ -15,11 +15,11 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.databinding.FragmentMicrosoftLoginBinding;
-import com.movtery.zalithlauncher.event.value.MicrosoftLoginEvent;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.ui.fragment.BaseFragment;
+import com.xvince.zenith.R;
+import com.xvince.zenith.databinding.FragmentMicrosoftLoginBinding;
+import com.xvince.zenith.event.value.MicrosoftLoginEvent;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.ui.fragment.BaseFragment;
 
 import org.greenrobot.eventbus.EventBus;
 

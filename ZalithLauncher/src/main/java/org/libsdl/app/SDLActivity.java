@@ -56,7 +56,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.movtery.zalithlauncher.game.sdl.SdlBridge;
+import com.xvince.zenith.game.sdl.SdlBridge;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;

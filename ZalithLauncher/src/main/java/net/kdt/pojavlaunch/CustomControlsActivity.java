@@ -7,14 +7,14 @@ import android.widget.FrameLayout;
 import androidx.activity.OnBackPressedCallback;
 import androidx.drawerlayout.widget.DrawerLayout;
 
-import com.movtery.zalithlauncher.databinding.ActivityCustomControlsBinding;
-import com.movtery.zalithlauncher.databinding.ViewControlMenuBinding;
-import com.movtery.zalithlauncher.feature.background.BackgroundManager;
-import com.movtery.zalithlauncher.feature.background.BackgroundType;
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.ui.activity.BaseActivity;
-import com.movtery.zalithlauncher.ui.subassembly.menu.ControlMenu;
-import com.movtery.zalithlauncher.ui.subassembly.view.GameMenuViewWrapper;
+import com.xvince.zenith.databinding.ActivityCustomControlsBinding;
+import com.xvince.zenith.databinding.ViewControlMenuBinding;
+import com.xvince.zenith.feature.background.BackgroundManager;
+import com.xvince.zenith.feature.background.BackgroundType;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.ui.activity.BaseActivity;
+import com.xvince.zenith.ui.subassembly.menu.ControlMenu;
+import com.xvince.zenith.ui.subassembly.view.GameMenuViewWrapper;
 
 import net.kdt.pojavlaunch.customcontrols.ControlLayout;
 import net.kdt.pojavlaunch.customcontrols.EditorExitable;

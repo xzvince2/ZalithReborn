@@ -1,7 +1,7 @@
 package net.kdt.pojavlaunch.utils;
 
-import com.movtery.zalithlauncher.feature.version.VersionConfig;
-import static com.movtery.zalithlauncher.utils.path.PathManager.DIR_NATIVE_LIB;
+import com.xvince.zenith.feature.version.VersionConfig;
+import static com.xvince.zenith.utils.path.PathManager.DIR_NATIVE_LIB;
 import static net.kdt.pojavlaunch.Architecture.ARCH_X86;
 import static net.kdt.pojavlaunch.Architecture.is64BitsDevice;
 import static net.kdt.pojavlaunch.Tools.currentDisplayMetrics;
@@ -16,26 +16,26 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.movtery.zalithlauncher.InfoDistributor;
-import com.movtery.zalithlauncher.R;
-import com.movtery.zalithlauncher.event.value.JvmExitEvent;
-import com.movtery.zalithlauncher.feature.customprofilepath.ProfilePathHome;
-import com.movtery.zalithlauncher.feature.customprofilepath.ProfilePathManager;
-import com.movtery.zalithlauncher.feature.log.Logging;
-import com.movtery.zalithlauncher.feature.version.Version;
-import com.movtery.zalithlauncher.feature.version.VersionInfo;
-import com.movtery.zalithlauncher.plugins.driver.DriverPluginManager;
-import com.movtery.zalithlauncher.plugins.renderer.RendererPluginManager;
-import com.movtery.zalithlauncher.plugins.renderer.RendererPlugin;
-import com.movtery.zalithlauncher.plugins.renderer.ApkRendererPlugin;
-import com.movtery.zalithlauncher.plugins.renderer.RendererOptionStore;
-import com.movtery.zalithlauncher.renderer.RendererInterface;
-import com.movtery.zalithlauncher.renderer.Renderers;
-import com.movtery.zalithlauncher.setting.AllSettings;
-import com.movtery.zalithlauncher.ui.activity.ErrorActivity;
-import com.movtery.zalithlauncher.utils.ZHTools;
-import com.movtery.zalithlauncher.utils.path.LibPath;
-import com.movtery.zalithlauncher.utils.path.PathManager;
+import com.xvince.zenith.InfoDistributor;
+import com.xvince.zenith.R;
+import com.xvince.zenith.event.value.JvmExitEvent;
+import com.xvince.zenith.feature.customprofilepath.ProfilePathHome;
+import com.xvince.zenith.feature.customprofilepath.ProfilePathManager;
+import com.xvince.zenith.feature.log.Logging;
+import com.xvince.zenith.feature.version.Version;
+import com.xvince.zenith.feature.version.VersionInfo;
+import com.xvince.zenith.plugins.driver.DriverPluginManager;
+import com.xvince.zenith.plugins.renderer.RendererPluginManager;
+import com.xvince.zenith.plugins.renderer.RendererPlugin;
+import com.xvince.zenith.plugins.renderer.ApkRendererPlugin;
+import com.xvince.zenith.plugins.renderer.RendererOptionStore;
+import com.xvince.zenith.renderer.RendererInterface;
+import com.xvince.zenith.renderer.Renderers;
+import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.ui.activity.ErrorActivity;
+import com.xvince.zenith.utils.ZHTools;
+import com.xvince.zenith.utils.path.LibPath;
+import com.xvince.zenith.utils.path.PathManager;
 import com.oracle.dalvik.VMLauncher;
 
 import net.kdt.pojavlaunch.Architecture;
@@ -268,7 +268,7 @@ public final class JREUtils {
 
         // Cleanroom draws its loading screen with vertex shader storage blocks once it sees OpenGL 4.6,
         // which Mali GPUs don't have: report one step lower so it skips that
-        if (envMap.containsKey("MESA_GL_VERSION_OVERRIDE") && com.movtery.zalithlauncher.launch.Lwjgl341.INSTANCE.isCleanroom()) {
+        if (envMap.containsKey("MESA_GL_VERSION_OVERRIDE") && com.xvince.zenith.launch.Lwjgl341.INSTANCE.isCleanroom()) {
             envMap.put("MESA_GL_VERSION_OVERRIDE", "4.5COMPAT");
         }
 
