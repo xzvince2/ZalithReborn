@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zenith Launcher</title>
+<meta name="description" content="A Minecraft: Java Edition launcher for Android, continued from ZalithLauncher.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true">Z</span><b>Zenith Launcher</b>
+  <nav><a href="#download">Download</a><a href="#framegen">Frame gen</a><a href="#changes">Changes</a></nav>
+</header>
+<main>
+<section class="hero">
+  <h1>Minecraft Java,<br><em>on your phone.</em></h1>
+  <p>Zenith continues where the archived ZalithLauncher stopped, with new features and fixes. Formerly ZalithReborn; current downloads still use the old name.</p>
+  <div class="row">
+    <a class="btn" id="main-download" href="https://github.com/xzvince2/ZalithReborn/releases/latest">Download</a>
+    <a class="btn tonal" href="https://github.com/xzvince2/ZalithReborn">Source code</a>
+  </div>
+  <p class="small">Android 8 or newer. You need to own Minecraft: Java Edition.</p>
+</section>
+
+<section class="grid">
+  <article class="card wide"><h3>Frame generation <span class="tag">Experimental</span></h3><p>More frames on screen when your real FPS is low, using your own Lossless.dll.</p></article>
+  <article class="card"><h3>Performance bar</h3><p>FPS and more, shown while you play.</p></article>
+  <article class="card"><h3>Mouse cursors</h3><p>Cursor shapes on 1.21.11+, with your own images.</p></article>
+  <article class="card"><h3>Screen recorder</h3><p>Record gameplay from the game menu.</p></article>
+  <article class="card"><h3>Multiplayer rooms</h3><p>Play with friends through Terracotta.</p></article>
+  <article class="card wide"><h3>Mods and modpacks</h3><p>Download them in the launcher, with per-instance memory settings.</p></article>
+</section>
+
+<section id="download" class="panel">
+  <h2>Download <span class="tag" id="version">latest</span></h2>
+  <p>Most phones need <b>arm64-v8a</b>. Not sure? Take the universal one.</p>
+  <div id="assets" class="list"><a class="item" href="https://github.com/xzvince2/ZalithReborn/releases/latest">See all downloads on GitHub</a></div>
+</section>
+
+<section id="framegen" class="panel">
+  <h2>Frame generation setup</h2>
+  <ol>
+    <li>Buy <b>Lossless Scaling</b> and copy <code>Lossless.dll</code> to your phone. We don't provide it.</li>
+    <li>In the launcher, open <b>Settings → Experimental</b>, import the file and turn frame generation on.</li>
+    <li>In the game menu, start with <b>2x</b>.</li>
+    <li>Cap your FPS to about half your screen's refresh rate or less.</li>
+  </ol>
+  <p class="small">Needs the arm64 or universal APK and an OpenGL ES renderer such as MobileGlues or GL4ES. It adds some input lag and may flicker. A second option that needs no DLL is in development.</p>
+</section>
+
+<section id="changes" class="panel">
+  <h2>Latest changes</h2>
+  <div id="notes" class="notes"><a href="https://github.com/xzvince2/ZalithReborn/releases">Read the release notes on GitHub</a></div>
+</section>
+</main>
+<footer>
+  Based on <a href="https://github.com/ZalithLauncher/ZalithLauncher">ZalithLauncher</a> by MovTery and PojavLauncher. Licensed under GPL-3.0.<br>
+  Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
