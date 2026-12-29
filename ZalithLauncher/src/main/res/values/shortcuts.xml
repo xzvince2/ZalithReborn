@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_game_menu">Game menu</string>
+    <string name="shortcut_send_key">Send key</string>
+    <string name="shortcut_add">+ Add shortcut</string>
+    <string name="shortcut_remove">Remove the shortcut %s?</string>
+</resources>

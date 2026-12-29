@@ -22,7 +22,9 @@ import java.util.TimerTask
 class GameMenuViewWrapper(
     private val activity: Activity,
     private val listener: View.OnClickListener,
-    private val showInfo: Boolean
+    private val showInfo: Boolean,
+    /** When set, a tap opens the shortcut panel instead of the game menu */
+    private val sendKeys: ((List<Int>) -> Unit)? = null
 ) {
     companion object {
         private const val TAG = "GameMenuViewWrapper"
@@ -36,6 +38,11 @@ class GameMenuViewWrapper(
 
     private var scopeFx: IFxScopeControl? = null
 
+    private val shortcuts = sendKeys?.let { send ->
+        ShortcutPanel(activity, { listener.onClick(View(activity)) }, send)
+    }
+    private val infoLabel = if (showInfo) InfoLabel(activity) else null
+
     init {
         refreshState()
     }
@@ -43,17 +50,13 @@ class GameMenuViewWrapper(
     private fun getWindow(): IFxScopeControl {
         return FxScopeHelper.Builder().apply {
             setLayout(R.layout.view_game_menu_window)
-            setOnClickListener(0L, listener)
+            setOnClickListener(0L) { view ->
+                shortcuts?.toggle(view) ?: listener.onClick(view)
+            }
             setEnableEdgeAdsorption(false)
             addViewLifecycle(object : IFxViewLifecycle {
                 override fun initView(holder: FxViewHolder) {
                     holder.view.alpha = AllSettings.gameMenuAlpha.getValue().toFloat() / 100f
-
-                    updateInfoText(holder.view)
-                }
-
-                override fun detached(view: View) {
-                    cancelInfoTimer()
                 }
             })
             setGravity(getCurrentGravity())
@@ -85,22 +88,19 @@ class GameMenuViewWrapper(
      * 根据三个条件判断是否显示悬浮窗（是否想要显示、是否展示内存信息、是否展示FPS）
      */
     private fun thinkForVisibility() {
-        val v1 = visible || showMemory || showFPS
-        if (v1) {
-            if (scopeFx != null) {
-                updateInfoText()
-            } else {
+        if (visible) {
+            if (scopeFx == null) {
                 scopeFx = getWindow().apply {
-                    updateInfoText()
                     show()
                     getView()?.let { startNewbieGuide(it) }
                 }
             }
         } else {
+            shortcuts?.dismiss()
             scopeFx?.cancel()
             scopeFx = null
-            cancelInfoTimer()
         }
+        updateInfoText()
     }
 
     private fun refreshState() {
@@ -109,46 +109,21 @@ class GameMenuViewWrapper(
     }
 
     private fun updateInfoText() {
-        scopeFx?.getView()?.apply {
-            updateInfoText(this)
-        }
-    }
-
-    private fun updateInfoText(view: View) {
         cancelInfoTimer()
+        val label = infoLabel ?: return
+        if (!showMemory && !showFPS) return label.show("")
 
-        val memoryText: TextView = view.findViewById(R.id.memory_text)
-        val fpsText: TextView = view.findViewById(R.id.fps_text)
-
-        fun updateInfoText() {
-            if (showMemory) {
-                val memoryString = "${this@GameMenuViewWrapper.memoryText} ${getUsedDeviceMemory()}/${getTotalDeviceMemory()}".let { string ->
-                    if (string.length > 40) return@let string.take(40)
-                    string
+        timer = Timer().apply {
+            schedule(object : TimerTask() {
+                override fun run() {
+                    val parts = mutableListOf<String>()
+                    if (showFPS) parts.add("FPS: ${CallbackBridge.getCurrentFps()}")
+                    if (showMemory) {
+                        parts.add("$memoryText ${getUsedDeviceMemory()}/${getTotalDeviceMemory()}".take(40))
+                    }
+                    TaskExecutors.runInUIThread { label.show(parts.joinToString("  ")) }
                 }
-                TaskExecutors.runInUIThread { memoryText.text = memoryString }
-            }
-            if (showFPS) {
-                val fpsString = "FPS: ${CallbackBridge.getCurrentFps()}"
-                TaskExecutors.runInUIThread { fpsText.text = fpsString }
-            }
-        }
-
-        updateInfoText()
-
-        if (showInfo) {
-            memoryText.visibility = if (showMemory) View.VISIBLE else View.GONE
-            fpsText.visibility = if (showFPS) View.VISIBLE else View.GONE
-
-            if (showMemory || showFPS) {
-                timer = Timer().apply {
-                    schedule(object : TimerTask() {
-                        override fun run() {
-                            updateInfoText()
-                        }
-                    }, 0, AllSettings.gameMenuInfoRefreshRate.getValue().toLong())
-                }
-            }
+            }, 0, AllSettings.gameMenuInfoRefreshRate.getValue().toLong())
         }
     }
 

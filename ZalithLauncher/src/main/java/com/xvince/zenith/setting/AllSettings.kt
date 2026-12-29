@@ -165,6 +165,17 @@ class AllSettings {
         @JvmStatic
         val gameMenuAlpha = IntSettingUnit("gameMenuAlpha", 100)
 
+        /** Floating button shortcuts: key indices joined by ",", shortcuts by ";" */
+        @JvmStatic
+        val gameMenuShortcuts = StringSettingUnit("gameMenuShortcuts", "")
+
+        /** Where the FPS and memory label was dragged to */
+        @JvmStatic
+        val gameInfoX = IntSettingUnit("gameInfoX", 0)
+
+        @JvmStatic
+        val gameInfoY = IntSettingUnit("gameInfoY", 0)
+
         @JvmStatic
         val perfHud = BooleanSettingUnit("perfHud", false)
 

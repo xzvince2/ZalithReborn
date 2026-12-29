@@ -179,7 +179,10 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         binding = ActivityGameBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        mGameMenuWrapper = new GameMenuViewWrapper(this, v -> onClickedMenu(), true);
+        mGameMenuWrapper = new GameMenuViewWrapper(this, v -> onClickedMenu(), true, keys -> {
+            pressKeys(keys);
+            return kotlin.Unit.INSTANCE;
+        });
         mPerfHud = new PerfHud(this);
         touchCharInput = binding.mainTouchCharInput;
 
@@ -634,6 +637,28 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         });
     }
 
+    /** Presses the keys together, then releases them. Takes KeyboardDialog key indices */
+    private void pressKeys(java.util.List<Integer> keycodes) {
+        Task.runTask(() -> {
+            keycodes.forEach(keycode -> sendKeyIndex(keycode, true));
+            return null;
+        }).ended(a -> {
+            try {
+                Thread.sleep(50);
+            } catch (InterruptedException ignore) {
+            }
+            keycodes.forEach(keycode -> sendKeyIndex(keycode, false));
+        }).execute();
+    }
+
+    private void sendKeyIndex(int index, boolean isDown) {
+        int lwjglKeycode = EfficientAndroidLWJGLKeycode.getValueByIndex(index);
+        if (index >= LwjglGlfwKeycode.GLFW_KEY_UNKNOWN) {
+            CallbackBridge.sendKeyPress(lwjglKeycode, CallbackBridge.getCurrentMods(), isDown);
+            CallbackBridge.setModifiers(lwjglKeycode, isDown);
+        }
+    }
+
     @Override
     public void onClickedMenu() {
         DrawerLayout drawerLayout = binding.mainDrawerOptions;
@@ -835,28 +860,8 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
 
         private void dialogSendCustomKey() {
             keyboardDialog.setOnMultiKeycodeSelectListener(selectedKeycodes -> {
-                //模拟同时按下，同时松开按键
-                Task.runTask(() -> {
-                    selectedKeycodes.forEach(keycode -> sendKeyPress(keycode, true));
-                    return null;
-                }).ended(a -> {
-                    try {
-                        Thread.sleep(50);
-                    } catch (InterruptedException ignore) {
-                    }
-                    selectedKeycodes.forEach(keycode -> sendKeyPress(keycode, false));
-                }).execute();
+                pressKeys(selectedKeycodes);
             }).show();
-        }
-
-        private void sendKeyPress(int keycode, boolean isDown) {
-            System.out.println("Test keycode: " + keycode);
-            int lwjglKeycode = EfficientAndroidLWJGLKeycode.getValueByIndex(keycode);
-            System.out.println("Test lwjglKeycode: " + lwjglKeycode);
-            if (keycode >= LwjglGlfwKeycode.GLFW_KEY_UNKNOWN) {
-                CallbackBridge.sendKeyPress(lwjglKeycode, CallbackBridge.getCurrentMods(), isDown);
-                CallbackBridge.setModifiers(lwjglKeycode, isDown);
-            }
         }
 
         private void showCustomResolution() {

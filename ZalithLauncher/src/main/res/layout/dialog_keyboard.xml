@@ -13,11 +13,12 @@
         app:layout_constraintBottom_toTopOf="@id/operate_layout">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
             <HorizontalScrollView
+                android:fillViewport="true"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_250sdp"
                 android:paddingHorizontal="@dimen/_12sdp"
@@ -25,9 +26,8 @@
                 android:scrollbars="none">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:minWidth="1050dp">
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
 
                     <LinearLayout
                         android:id="@+id/layout_1"
@@ -720,7 +720,7 @@
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
-                                    android:text="↑" />
+                                    android:text="Up" />
 
                                 <Space
                                     android:layout_width="0dp"
@@ -739,21 +739,21 @@
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
-                                    android:text="←" />
+                                    android:text="Left" />
 
                                 <com.xvince.zenith.ui.view.AnimButton
                                     android:id="@+id/keyboard_down"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
-                                    android:text="↓" />
+                                    android:text="Down" />
 
                                 <com.xvince.zenith.ui.view.AnimButton
                                     android:id="@+id/keyboard_right"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
-                                    android:text="→" />
+                                    android:text="Right" />
                             </LinearLayout>
                         </LinearLayout>
 

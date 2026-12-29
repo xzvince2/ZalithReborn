@@ -1,14 +1,22 @@
 package com.xvince.zenith.ui.dialog;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 
 import com.xvince.zenith.R;
 import com.xvince.zenith.databinding.DialogKeyboardBinding;
@@ -168,6 +176,35 @@ public class KeyboardDialog extends FullScreenDialog implements View.OnClickList
         if (!showSpecialButtons) {
             binding.specialKey.setVisibility(View.GONE);
         }
+        buttons.forEach(this::styleKey);
+        specialButtons.forEach(this::styleKey);
+    }
+
+    /** Flat rounded keys with a small gap, filled with the accent color while selected */
+    private void styleKey(View view) {
+        TextView key = (TextView) view;
+        StateListDrawable states = new StateListDrawable();
+        states.addState(new int[]{android.R.attr.state_selected}, keyShape(R.color.background_menu_element));
+        states.addState(new int[]{}, keyShape(R.color.button_background));
+        key.setBackground(states);
+        key.setTextColor(new ColorStateList(
+                new int[][]{{android.R.attr.state_selected}, {}},
+                new int[]{Color.WHITE, ContextCompat.getColor(getContext(), R.color.black_or_white)}));
+        key.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        key.setPadding(0, 0, 0, 0);
+        key.setMinWidth(0);
+        key.setMinimumWidth(0);
+        key.setMinHeight(0);
+        key.setMinimumHeight(0);
+        key.setIncludeFontPadding(false);
+        key.setTranslationZ(0);
+    }
+
+    private Drawable keyShape(int color) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(ContextCompat.getColor(getContext(), color));
+        shape.setCornerRadius(Tools.dpToPx(8));
+        return new InsetDrawable(shape, (int) Tools.dpToPx(2));
     }
 
     @Override
