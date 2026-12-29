@@ -48,7 +48,7 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
 
             githubButton.setOnClickListener { ZHTools.openLink(requireActivity(), UrlManager.URL_HOME) }
             websiteButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://xzvince2.github.io/Zenith-Launcher/") }
-            discordButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://discord.gg/KRRr5aVpn") }
+            discordButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://discord.gg/hXsPqgtBkz") }
             tiktokButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://www.tiktok.com/@z.hanzz45") }
             licenseButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://www.gnu.org/licenses/gpl-3.0.html") }
 
@@ -77,11 +77,7 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
                 resources.getDrawable(R.drawable.image_about_movtery, requireContext().theme),
                 "墨北MovTery",
                 getString(R.string.about_MovTery_desc),
-                AboutItemButtonBean(
-                    requireActivity(),
-                    getString(R.string.about_access_space),
-                    "https://space.bilibili.com/2008204513"
-                )
+                null
             )
         )
         mAboutData.add(
@@ -89,10 +85,7 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
                 resources.getDrawable(R.drawable.image_about_mcmod, requireContext().theme),
                 "MC 百科",
                 getString(R.string.about_mcmod_desc),
-                AboutItemButtonBean(
-                    requireActivity(),
-                    getString(R.string.about_access_link),
-                    UrlManager.URL_MCMOD)
+                null
             )
         )
         mAboutData.add(
@@ -100,11 +93,7 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
                 resources.getDrawable(R.drawable.image_about_verafirefly, requireContext().theme),
                 "Vera-Firefly",
                 getString(R.string.about_VeraFirefly_desc),
-                AboutItemButtonBean(
-                    requireActivity(),
-                    getString(R.string.about_access_space),
-                    "https://space.bilibili.com/1412062866"
-                )
+                null
             )
         )
         mAboutData.add(
@@ -112,11 +101,7 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
                 resources.getDrawable(R.drawable.image_about_lingmuqiuzhu, requireContext().theme),
                 "柃木湫竹",
                 getString(R.string.about_LingMuQiuZhu_desc),
-                AboutItemButtonBean(
-                    requireActivity(),
-                    getString(R.string.about_access_space),
-                    "https://space.bilibili.com/515165764"
-                )
+                null
             )
         )
         mAboutData.add(
@@ -124,11 +109,7 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
                 resources.getDrawable(R.drawable.image_about_shirosakimio, requireContext().theme),
                 "ShirosakiMio",
                 getString(R.string.about_ShirosakiMio_desc),
-                AboutItemButtonBean(
-                    requireActivity(),
-                    getString(R.string.about_access_space),
-                    "https://space.bilibili.com/35801833"
-                )
+                null
             )
         )
         mAboutData.add(
@@ -136,11 +117,7 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
                 resources.getDrawable(R.drawable.image_about_bangbang93, requireContext().theme),
                 "bangbang93",
                 getString(R.string.about_bangbang93_desc),
-                AboutItemButtonBean(
-                    requireActivity(),
-                    getString(R.string.about_button_support_development),
-                    "https://afdian.com/a/bangbang93"
-                )
+                null
             )
         )
     }
