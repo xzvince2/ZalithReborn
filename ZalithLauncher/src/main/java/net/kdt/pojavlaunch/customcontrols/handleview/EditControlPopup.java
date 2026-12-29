@@ -269,11 +269,32 @@ public class EditControlPopup {
 
     /* LOADING VALUES */
 
+    /** Rounds the ends of the switch card group, whichever switches are visible */
+    private void roundSwitchCards() {
+        View[] switches = {mToggleSwitch, mPassthroughSwitch, mSwipeableSwitch, mForwardLockSwitch, mAbsoluteTrackingSwitch};
+        View first = null, last = null;
+        for (View view : switches) {
+            if (view.getVisibility() != VISIBLE) continue;
+            if (first == null) first = view;
+            last = view;
+        }
+        for (View view : switches) {
+            int background = view == first ? R.drawable.background_segment_top
+                    : view == last ? R.drawable.background_segment_bottom
+                    : R.drawable.background_segment_middle;
+            int padding = view.getPaddingLeft();
+            view.setBackgroundResource(background);
+            view.setPadding(padding, 0, padding, 0);
+        }
+    }
+
     /**
      * Load values for basic control data
      */
     public void loadValues(ControlData data) {
         setDefaultVisibilitySetting();
+        // Posted so it runs after the per-button-type loaders have hidden their switches
+        mScrollView.post(this::roundSwitchCards);
         mOrientationTextView.setVisibility(GONE);
         mOrientationSpinner.setVisibility(GONE);
         mForwardLockSwitch.setVisibility(GONE);

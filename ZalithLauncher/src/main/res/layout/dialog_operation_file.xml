@@ -85,7 +85,9 @@
             android:id="@+id/copy_view"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
-            android:background="?android:attr/selectableItemBackground">
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginHorizontal="@dimen/_4sdp"
+            android:background="@drawable/background_segment_top">
 
             <ImageView
                 android:id="@+id/copy_image"
@@ -112,7 +114,9 @@
             android:id="@+id/rename_view"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
-            android:background="?android:attr/selectableItemBackground">
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginHorizontal="@dimen/_4sdp"
+            android:background="@drawable/background_segment_middle">
 
             <ImageView
                 android:id="@+id/rename_image"
@@ -141,7 +145,9 @@
             android:id="@+id/share_view"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
-            android:background="?android:attr/selectableItemBackground">
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginHorizontal="@dimen/_4sdp"
+            android:background="@drawable/background_segment_bottom">
 
             <ImageView
                 android:id="@+id/share_image"
@@ -180,7 +186,9 @@
             android:id="@+id/move_view"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
-            android:background="?android:attr/selectableItemBackground">
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginHorizontal="@dimen/_4sdp"
+            android:background="@drawable/background_segment_top">
 
             <ImageView
                 android:id="@+id/move_image"
@@ -207,7 +215,9 @@
             android:id="@+id/delete_view"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
-            android:background="?android:attr/selectableItemBackground">
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginHorizontal="@dimen/_4sdp"
+            android:background="@drawable/background_segment_middle">
 
             <ImageView
                 android:id="@+id/delete_image"
@@ -234,7 +244,9 @@
             android:id="@+id/more_view"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_48sdp"
-            android:background="?android:attr/selectableItemBackground">
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginHorizontal="@dimen/_4sdp"
+            android:background="@drawable/background_segment_bottom">
 
             <ImageView
                 android:id="@+id/more_image"

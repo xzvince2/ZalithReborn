@@ -119,19 +119,20 @@ class TerracottaDialog(private val activity: Activity) {
 
     private fun renderWaiting() {
         val player = AccountsManager.currentAccount?.username
-        card(0, 3, R.string.terracotta_host, R.string.terracotta_host_desc) { Terracotta.host(player) }
+        card(0, 2, R.string.terracotta_host, R.string.terracotta_host_desc) { Terracotta.host(player) }
 
         val input = EditText(activity).apply {
             setBackgroundResource(R.drawable.background_field)
             hint = "U/XXXX-XXXX-XXXX-XXXX"
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
         }
-        card(1, 3, R.string.terracotta_join, R.string.terracotta_join_desc) {
+        card(1, 2, R.string.terracotta_join, R.string.terracotta_join_desc) {
             if (!Terracotta.join(input.text.toString().trim(), player)) {
                 toast(R.string.terracotta_invalid_code)
             }
         }
-        content.addView(input)
+        content.addView(input, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dimen(R.dimen._8sdp) })
         button(R.string.terracotta_paste) {
             val clipboard = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             input.setText(clipboard.primaryClip?.getItemAt(0)?.coerceToText(activity)?.toString()?.trim())

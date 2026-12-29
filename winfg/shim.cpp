@@ -5,6 +5,8 @@
 #include <cstring>
 #include <cstdio>
 #include <atomic>
+#include <cstdlib>
+#include <cerrno>
 #include <ctime>
 #include <vulkan/vulkan.h>
 #include <vulkan/vk_layer.h>
@@ -32,6 +34,32 @@ static long long nowNs() {
     return t.tv_sec * 1000000000ll + t.tv_nsec;
 }
 
+// "fpscap" in the launcher's config file limits the game's frames; 0 is unlimited
+static void limitFps() {
+    static long long checkedAt, next;
+    static int cap;
+    long long now = nowNs();
+    if (now - checkedAt > 500000000ll) {
+        checkedAt = now;
+        cap = 0;
+        const char *path = std::getenv("WIN_FG_CONF");
+        if (FILE *file = path ? std::fopen(path, "r") : nullptr) {
+            char line[128];
+            while (std::fgets(line, sizeof(line), file)) std::sscanf(line, "fpscap = %d", &cap);
+            std::fclose(file);
+        }
+    }
+    if (cap <= 0) return;
+    long long period = 1000000000ll / cap;
+    if (next > now && next - now <= period) {
+        timespec until{(time_t) (next / 1000000000ll), (long) (next % 1000000000ll)};
+        while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &until, nullptr) == EINTR) {}
+        next += period;
+    } else {
+        next = now + period;
+    }
+}
+
 EXPORT int winfg_shim_generated_fps() {
     // Stale after two seconds without frames
     return nowNs() - countedSince > 2000000000ll ? 0 : generatedFps.load();
@@ -43,6 +71,7 @@ static VKAPI_ATTR VkResult VKAPI_CALL countDriverPresent(VkQueue queue, const Vk
 }
 
 static VKAPI_ATTR VkResult VKAPI_CALL countGamePresent(VkQueue queue, const VkPresentInfoKHR *info) {
+    limitFps();
     gamePresents++;
     auto present = (PFN_vkQueuePresentKHR) winfg_GetInstanceProcAddr(VK_NULL_HANDLE, "vkQueuePresentKHR");
     VkResult result = present(queue, info);

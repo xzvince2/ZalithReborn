@@ -301,10 +301,22 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         int[] resolutions = {R.id.frame_gen_540, R.id.frame_gen_720, R.id.frame_gen_1080};
         menu.frameGenResolution.check(resolutions[Math.max(0, Math.min(2, AllSettings.getFrameGenResolution().getValue()))]);
         menu.frameGenFlow.setProgress((AllSettings.getFrameGenFlow().getValue() - 25) / 5);
-        menu.frameGenUnlimited.setChecked(AllSettings.getFrameGenUnlimited().getValue());
+        int savedCap = AllSettings.getFrameGenFpsCap().getValue();
+        menu.frameGenCap.setProgress(savedCap <= 0 ? 19 : (Math.max(30, Math.min(120, savedCap)) - 30) / 5);
         applyFrameGeneration(false);
 
-        menu.frameGenUnlimited.setOnCheckedChangeListener((button, checked) -> applyFrameGeneration(true));
+        menu.frameGenCap.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(android.widget.SeekBar bar, int progress, boolean fromUser) {
+                showFrameGenCap(progress);
+            }
+            @Override
+            public void onStartTrackingTouch(android.widget.SeekBar bar) {}
+            @Override
+            public void onStopTrackingTouch(android.widget.SeekBar bar) {
+                applyFrameGeneration(true);
+            }
+        });
         menu.frameGenEngine.setOnCheckedChangeListener((group, id) -> applyFrameGeneration(true));
         menu.frameGenMultiplier.setOnCheckedChangeListener((group, id) -> applyFrameGeneration(true));
         menu.frameGenResolution.setOnCheckedChangeListener((group, id) -> applyFrameGeneration(true));
@@ -333,19 +345,27 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         int flow = 25 + menu.frameGenFlow.getProgress() * 5;
         menu.frameGenFlowLabel.setText(getString(R.string.frame_gen_menu_flow, flow));
         menu.frameGenLsfgOptions.setVisibility(lsfg ? View.VISIBLE : View.GONE);
-        boolean unlimited = menu.frameGenUnlimited.isChecked();
-        menu.frameGenUnlimitedWarning.setVisibility(unlimited ? View.VISIBLE : View.GONE);
+        int progress = menu.frameGenCap.getProgress();
+        int cap = progress >= 19 ? 0 : 30 + progress * 5;
+        showFrameGenCap(progress);
         menu.frameGenHint.setText(lsfg ? R.string.frame_gen_hint_lsfg : R.string.frame_gen_hint_winfg);
         if (save) {
             AllSettings.getFrameGenEngine().put(lsfg ? "lsfg" : "winfg").save();
             AllSettings.getFrameGenMultiplier().put(step + 1).save();
             AllSettings.getFrameGenFlow().put(flow).save();
             AllSettings.getFrameGenResolution().put(resolution).save();
-            AllSettings.getFrameGenUnlimited().put(unlimited).save();
+            AllSettings.getFrameGenFpsCap().put(cap).save();
         }
         CallbackBridge.setFrameGeneration(lsfg ? step : 0, flow, FRAME_GEN_HEIGHTS[resolution],
-                requestRefreshRate(step > 0), unlimited);
-        writeVulkanFrameGenConfig(lsfg ? 0 : step, unlimited);
+                requestRefreshRate(step > 0), cap);
+        writeVulkanFrameGenConfig(lsfg ? 0 : step, cap);
+    }
+
+    private void showFrameGenCap(int progress) {
+        boolean unlimited = progress >= 19;
+        mGameMenuBinding.frameGenCapLabel.setText(unlimited ? getString(R.string.frame_gen_menu_cap_unlimited)
+                : getString(R.string.frame_gen_menu_cap, 30 + progress * 5));
+        mGameMenuBinding.frameGenUnlimitedWarning.setVisibility(unlimited ? View.VISIBLE : View.GONE);
     }
 
     /** Generated frames need room on screen, so ask for the fastest mode. Returns the rate expected */
@@ -364,14 +384,15 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     }
 
     /** Win-FG rereads this file while the game runs */
-    private void writeVulkanFrameGenConfig(int step, boolean unlimited) {
+    private void writeVulkanFrameGenConfig(int step, int cap) {
         File config = new File(PathManager.DIR_FILE, "framegen/winfg.toml");
         File folder = config.getParentFile();
         if (folder == null || (!folder.isDirectory() && !folder.mkdirs())) return;
         try (java.io.FileWriter writer = new java.io.FileWriter(config)) {
             writer.write("enabled = " + (step > 0) + "\nmultiplier = " + Math.max(2, step + 1)
                     // Without pacing the real frame replaces the generated one before it's shown
-                    + "\npacing = true\nuncapped = " + unlimited + "\n");
+                    + "\npacing = true\nuncapped = " + (cap == 0)
+                    + "\nfpscap = " + (step > 0 ? cap : 0) + "\n");
         } catch (java.io.IOException e) {
             android.util.Log.w("FrameGen", "Could not write the Vulkan frame generation config", e);
         }

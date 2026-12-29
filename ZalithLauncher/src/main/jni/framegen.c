@@ -58,7 +58,7 @@ static int64_t now_ns(void) {
 static int state; // 0: not loaded, 1: loaded, -1: off for good
 // Chosen in the game menu, applied on the next frame
 static volatile int wantedCount, wantedFlow = 50, wantedHeight = 540, refreshRate = 60;
-static volatile bool uncapped;
+static volatile int fpsCap = 60; // real frames per second, 0: unlimited
 static int count, flow, genHeight; // what is running now, count 0: nothing
 // Set while the screen can't show any more frames than the game already renders
 static bool paused;
@@ -80,8 +80,8 @@ static int64_t countedSince;
 
 JNIEXPORT void JNICALL
 Java_org_lwjgl_glfw_CallbackBridge_setFrameGeneration(JNIEnv *env, jclass clazz, jint generated, jint flowPercent,
-        jint maxHeight, jint refresh, jboolean unlimited) {
-    uncapped = unlimited;
+        jint maxHeight, jint refresh, jint cap) {
+    fpsCap = cap;
     wantedCount = generated < 0 ? 0 : generated > MAX_GENERATED ? MAX_GENERATED : generated;
     wantedFlow = flowPercent < 25 ? 25 : flowPercent > 100 ? 100 : flowPercent;
     wantedHeight = maxHeight < 360 ? 360 : maxHeight > 1080 ? 1080 : maxHeight;
@@ -360,6 +360,19 @@ void framegen_before_swap(EGLSurface surface, EGLBoolean (*swap)(EGLDisplay, EGL
         }
     }
 
+    int cap = fpsCap;
+    if (cap) {
+        static int64_t next;
+        int64_t period = 1000000000ll / cap, now = now_ns();
+        if (next > now && next - now <= period) {
+            struct timespec until = {.tv_sec = next / 1000000000ll, .tv_nsec = next % 1000000000ll};
+            clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &until, NULL);
+            next += period;
+        } else {
+            next = now + period; // behind, don't try to catch up
+        }
+    }
+
     int64_t time = now_ns();
     int64_t delta = time - lastSwap;
     lastSwap = time;
@@ -407,7 +420,7 @@ void framegen_before_swap(EGLSurface surface, EGLBoolean (*swap)(EGLDisplay, EGL
         // Spread evenly over the time of one real frame, which follows last
         // With VSync off a newer frame replaces the queued one, so generated frames get dropped.
         // Unlimited FPS accepts that in exchange for not waiting for the screen
-        p_eglSwapInterval(display, uncapped ? 0 : 1);
+        p_eglSwapInterval(display, fpsCap ? 1 : 0);
         for (int i = 0; i < count; i++) {
             wait_fence(out.out_ready_fd[i]);
             copy(framebuffers[2 + i], smallWidth, smallHeight, 0, width, height);

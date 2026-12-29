@@ -52,7 +52,8 @@
 </LinearLayout>
 
             <LinearLayout android:id="@+id/frame_gen_unlimited_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
-<Switch android:id="@+id/frame_gen_unlimited" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white" android:text="@string/frame_gen_menu_unlimited" />
+<TextView android:id="@+id/frame_gen_cap_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white" />
+<SeekBar android:id="@+id/frame_gen_cap" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:max="19" />
 <TextView android:id="@+id/frame_gen_unlimited_warning" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:textSize="@dimen/_12ssp" android:textColor="@color/black_or_white" android:text="@string/frame_gen_menu_unlimited_warning" android:visibility="gone" />
 </LinearLayout>
 

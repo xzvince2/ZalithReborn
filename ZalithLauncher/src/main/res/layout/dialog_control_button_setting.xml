@@ -61,7 +61,8 @@
 
         <com.xvince.zenith.ui.view.AnimEditText
             android:id="@+id/editSize_editTextX"
-            android:layout_width="@dimen/_128sdp"
+            android:layout_width="0dp"
+            app:layout_constraintEnd_toStartOf="@+id/editSize_x_textView"
             android:layout_height="wrap_content"
             android:background="@drawable/background_field"
             android:gravity="center"
@@ -72,7 +73,8 @@
 
         <com.xvince.zenith.ui.view.AnimEditText
             android:id="@+id/editSize_editTextY"
-            android:layout_width="@dimen/_128sdp"
+            android:layout_width="0dp"
+            app:layout_constraintStart_toEndOf="@+id/editSize_x_textView"
             android:layout_height="0dp"
             android:background="@drawable/background_field"
             android:gravity="center"
@@ -88,6 +90,7 @@
             android:layout_height="0dp"
             android:gravity="center"
             android:text="x"
+            android:paddingHorizontal="@dimen/_6sdp"
             app:layout_constraintBottom_toBottomOf="@+id/editSize_editTextX"
             app:layout_constraintEnd_toStartOf="@id/editSize_editTextY"
             app:layout_constraintStart_toEndOf="@id/editSize_editTextX"
@@ -181,7 +184,7 @@
             android:gravity="center"
             android:singleLine="true"
             android:textAlignment="inherit"
-            app:layout_constraintEnd_toStartOf="@id/mapping_2_textview"
+            app:layout_constraintEnd_toStartOf="@id/editMapping_plus_1"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/editMapping_textView"
             tools:text="HELLO" />
@@ -192,8 +195,9 @@
             android:layout_height="0dp"
             android:gravity="center"
             android:text="+"
+            android:paddingHorizontal="@dimen/_4sdp"
             app:layout_constraintBottom_toBottomOf="@+id/mapping_1_textview"
-            app:layout_constraintEnd_toEndOf="@+id/mapping_1_textview"
+            app:layout_constraintEnd_toStartOf="@+id/mapping_2_textview"
             app:layout_constraintStart_toEndOf="@id/mapping_1_textview"
             app:layout_constraintTop_toTopOf="@+id/mapping_1_textview" />
 
@@ -210,7 +214,7 @@
             android:singleLine="true"
             android:textAlignment="inherit"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/mapping_1_textview"
+            app:layout_constraintStart_toEndOf="@id/editMapping_plus_1"
             app:layout_constraintTop_toTopOf="@+id/mapping_1_textview"
             tools:text="HELLO" />
 
@@ -226,7 +230,7 @@
             android:gravity="center"
             android:singleLine="true"
             android:textAlignment="inherit"
-            app:layout_constraintEnd_toStartOf="@id/mapping_4_textview"
+            app:layout_constraintEnd_toStartOf="@id/editMapping_plus_3"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/mapping_1_textview"
             tools:text="HELLO" />
@@ -237,8 +241,9 @@
             android:layout_height="0dp"
             android:gravity="center"
             android:text="+"
+            android:paddingHorizontal="@dimen/_4sdp"
             app:layout_constraintBottom_toBottomOf="@+id/mapping_3_textview"
-            app:layout_constraintEnd_toEndOf="@+id/mapping_3_textview"
+            app:layout_constraintEnd_toStartOf="@+id/mapping_4_textview"
             app:layout_constraintStart_toEndOf="@id/mapping_3_textview"
             app:layout_constraintTop_toBottomOf="@+id/mapping_1_textview" />
 
@@ -255,7 +260,7 @@
             android:singleLine="true"
             android:textAlignment="inherit"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/mapping_3_textview"
+            app:layout_constraintStart_toEndOf="@id/editMapping_plus_3"
             app:layout_constraintTop_toTopOf="@id/mapping_3_textview"
             tools:text="HELLO" />
 
@@ -287,7 +292,10 @@
         <Switch
             android:id="@+id/checkboxToggle"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_36sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/background_segment_top"
             android:text="@string/customctrl_toggle"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/editOrientation_spinner"
@@ -297,7 +305,10 @@
         <Switch
             android:id="@+id/checkboxPassThrough"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_36sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/background_segment_middle"
             android:text="@string/customctrl_passthru"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/checkboxToggle"
@@ -307,7 +318,10 @@
         <Switch
             android:id="@+id/checkboxSwipeable"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_36sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/background_segment_middle"
             android:text="@string/customctrl_swipeable"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/checkboxPassThrough"
@@ -317,7 +331,10 @@
         <Switch
             android:id="@+id/checkboxForwardLock"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_36sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/background_segment_middle"
             android:text="@string/customctrl_forward_lock"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/checkboxSwipeable"
@@ -326,7 +343,10 @@
         <Switch
             android:id="@+id/checkboxAbsoluteFingerTracking"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_36sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/background_segment_bottom"
             android:text="@string/customctrl_absolute_tracking"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/checkboxForwardLock"
