@@ -257,7 +257,7 @@ public class CallbackBridge {
     @Keep public static native int getCurrentFps();
     public static native int getGeneratedFps();
     /** @param generated frames to add per real one, 0 turns it off */
-    public static native void setFrameGeneration(int generated, int opticalFlowPercent, int maxHeight, int refreshRate);
+    public static native void setFrameGeneration(int generated, int opticalFlowPercent, int maxHeight, int refreshRate, boolean unlimited);
 
     static {
         System.loadLibrary("pojavexec");

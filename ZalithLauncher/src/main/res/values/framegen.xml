@@ -19,4 +19,6 @@
     <string name="game_menu_category_session">Session</string>
     <string name="game_menu_category_display">Display</string>
     <string name="game_menu_category_overlay">Overlays</string>
+    <string name="frame_gen_menu_unlimited">Unlimited FPS</string>
+    <string name="frame_gen_menu_unlimited_warning">Generated frames may not show, and your phone may get hotter and drain faster. Win-FG applies this after restarting the game.</string>
 </resources>

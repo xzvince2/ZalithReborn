@@ -259,6 +259,9 @@ class AllSettings {
         val frameGenFlow = IntSettingUnit("frameGenFlow", 50)
 
         @JvmStatic
+        val frameGenUnlimited = BooleanSettingUnit("frameGenUnlimited", false)
+
+        @JvmStatic
         val frameGenResolution = IntSettingUnit("frameGenResolution", 0)
 
         @JvmStatic

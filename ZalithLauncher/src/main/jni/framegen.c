@@ -31,7 +31,7 @@
 #define GL_FUNCS(X) X(glGenTextures) X(glDeleteTextures) X(glBindTexture) X(glTexStorage2D) \
     X(glGenFramebuffers) X(glDeleteFramebuffers) X(glBindFramebuffer) X(glFramebufferTexture2D) \
     X(glCheckFramebufferStatus) X(glBlitFramebuffer) X(glGetIntegerv) X(glIsEnabled) X(glEnable) \
-    X(glDisable) X(glReadPixels) X(glBindBuffer) X(glPixelStorei) X(glScissor) X(glClearColor) X(glClear) X(glGetFloatv) X(glReadBuffer) X(glFlush) X(glFinish) X(glGetError)
+    X(glDisable) X(glReadBuffer) X(glFlush) X(glFinish) X(glGetError)
 #define EGL_FUNCS(X) X(eglGetCurrentContext) X(eglGetCurrentDisplay) X(eglGetProcAddress) X(eglQuerySurface) X(eglSwapInterval)
 #define BB_FUNCS(X) X(bb_lsfg_init) X(bb_lsfg_create_context) X(bb_lsfg_present) X(bb_lsfg_destroy_context) X(bb_lsfg_shutdown)
 
@@ -58,6 +58,7 @@ static int64_t now_ns(void) {
 static int state; // 0: not loaded, 1: loaded, -1: off for good
 // Chosen in the game menu, applied on the next frame
 static volatile int wantedCount, wantedFlow = 50, wantedHeight = 540, refreshRate = 60;
+static volatile bool uncapped;
 static int count, flow, genHeight; // what is running now, count 0: nothing
 // Set while the screen can't show any more frames than the game already renders
 static bool paused;
@@ -79,7 +80,8 @@ static int64_t countedSince;
 
 JNIEXPORT void JNICALL
 Java_org_lwjgl_glfw_CallbackBridge_setFrameGeneration(JNIEnv *env, jclass clazz, jint generated, jint flowPercent,
-        jint maxHeight, jint refresh) {
+        jint maxHeight, jint refresh, jboolean unlimited) {
+    uncapped = unlimited;
     wantedCount = generated < 0 ? 0 : generated > MAX_GENERATED ? MAX_GENERATED : generated;
     wantedFlow = flowPercent < 25 ? 25 : flowPercent > 100 ? 100 : flowPercent;
     wantedHeight = maxHeight < 360 ? 360 : maxHeight > 1080 ? 1080 : maxHeight;
@@ -295,40 +297,6 @@ static int make_fence(void) {
     return fd;
 }
 
-// Test build: how different the generated frame is from the two it sits between
-static void compare_frames(GLuint generated, GLuint previous, GLuint current, int imageWidth, int imageHeight) {
-    static uint8_t pixels[3][128 * 128 * 4];
-    static int calls, logged;
-    if (logged >= 60 || calls++ % 15 || imageWidth < 128 || imageHeight < 128) return;
-
-    GLint pack, rowLength;
-    p_glGetIntegerv(GL_PIXEL_PACK_BUFFER_BINDING, &pack);
-    p_glGetIntegerv(GL_PACK_ROW_LENGTH, &rowLength);
-    p_glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
-    p_glPixelStorei(GL_PACK_ROW_LENGTH, 0);
-    const GLuint from[3] = {generated, previous, current};
-    for (int i = 0; i < 3; i++) {
-        p_glBindFramebuffer(GL_READ_FRAMEBUFFER, from[i]);
-        // Below and left of the middle, away from the crosshair
-        p_glReadPixels(imageWidth / 2 - 192, imageHeight / 2 - 128, 128, 128, GL_RGBA, GL_UNSIGNED_BYTE, pixels[i]);
-    }
-    p_glPixelStorei(GL_PACK_ROW_LENGTH, rowLength);
-    p_glBindBuffer(GL_PIXEL_PACK_BUFFER, (GLuint) pack);
-
-    double moved = 0, fromPrevious = 0, fromCurrent = 0;
-    for (int i = 0; i < 128 * 128 * 4; i++) {
-        if (i % 4 == 3) continue;
-        moved += abs(pixels[1][i] - pixels[2][i]);
-        fromPrevious += abs(pixels[0][i] - pixels[1][i]);
-        fromCurrent += abs(pixels[0][i] - pixels[2][i]);
-    }
-    const double values = 128 * 128 * 3;
-    if (moved / values < 3) return; // the picture is still, nothing to tell
-    logged++;
-    LOG("check: moved=%.1f generated-previous=%.1f generated-current=%.1f",
-        moved / values, fromPrevious / values, fromCurrent / values);
-}
-
 // Copies between the screen (0) and the framebuffers, scaling if the sizes differ
 static void copy(GLuint from, int fromWidth, int fromHeight, GLuint to, int toWidth, int toHeight) {
     p_glBindFramebuffer(GL_READ_FRAMEBUFFER, from);
@@ -437,29 +405,12 @@ void framegen_before_swap(EGLSurface surface, EGLBoolean (*swap)(EGLDisplay, EGL
     batchFd = out.batch_complete_fd;
     if (ok && generate) {
         // Spread evenly over the time of one real frame, which follows last
-        // With VSync off a newer frame replaces the queued one, so generated frames never show
-        p_eglSwapInterval(display, 1);
+        // With VSync off a newer frame replaces the queued one, so generated frames get dropped.
+        // Unlimited FPS accepts that in exchange for not waiting for the screen
+        p_eglSwapInterval(display, uncapped ? 0 : 1);
         for (int i = 0; i < count; i++) {
             wait_fence(out.out_ready_fd[i]);
-            if (i == 0) {
-                compare_frames(framebuffers[2], framebuffers[(frame + 1) % 2], framebuffers[frame % 2],
-                               smallWidth, smallHeight);
-            }
             copy(framebuffers[2 + i], smallWidth, smallHeight, 0, width, height);
-            // Test build: red square in the top left corner of every generated frame
-            {
-                GLint box[4];
-                GLfloat color[4];
-                p_glGetIntegerv(GL_SCISSOR_BOX, box);
-                p_glGetFloatv(GL_COLOR_CLEAR_VALUE, color);
-                p_glEnable(GL_SCISSOR_TEST);
-                p_glScissor(0, height - 100, 100, 100);
-                p_glClearColor(1, 0, 0, 1);
-                p_glClear(GL_COLOR_BUFFER_BIT);
-                p_glDisable(GL_SCISSOR_TEST);
-                p_glScissor(box[0], box[1], box[2], box[3]);
-                p_glClearColor(color[0], color[1], color[2], color[3]);
-            }
             p_presentationTime(display, surface, time + interval * i / (count + 1));
             if (swap(display, surface)) generatedCount++;
         }

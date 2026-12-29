@@ -37,6 +37,7 @@ struct Config {
     // ISOLATION BUILD: default flipped to OFF to A/B the AYANEO-750 post-setting-change
     // flicker regression against the pacing feature (everything else byte-identical).
     bool     pacing      = false;
+    bool     uncapped    = false;  // keep the app's present mode (generated frames may be dropped)
     int      model       = 4;      // 3 = symmetric flow, 4 = bidir + occlusion gate
     int      multiplier  = 2;      // generated presents per real present + 1
     // EXTRA SWAPCHAIN IMAGE HEADROOM (device-freeze fix). On top of the +1 spare the
@@ -212,6 +213,7 @@ static inline void apply_toml(Config& c, const std::string& path) {
         if (k.empty() || v.empty()) continue;
         if      (k == "enabled")    c.enabled = (v == "1" || v == "true");
         else if (k == "debug")      c.debug = parse_bool(v, c.debug);
+        else if (k == "uncapped")   c.uncapped = parse_bool(v, c.uncapped);
         else if (k == "pacing")     c.pacing = parse_bool(v, c.pacing);
         else if (k == "model")      c.model = std::atoi(v.c_str());
         else if (k == "multiplier") c.multiplier = std::atoi(v.c_str());

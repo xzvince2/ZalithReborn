@@ -19,14 +19,18 @@
 
             <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/send_custom_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_send_custom_key" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
 
-            <LinearLayout android:id="@+id/frame_gen_menu" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/frame_gen_title"/>
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/_14sdp" android:paddingTop="@dimen/_8sdp">
+            <TextView android:id="@+id/frame_gen_header" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/frame_gen_title"/>
+
+            <LinearLayout android:id="@+id/frame_gen_type_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:text="@string/frame_gen_menu_type" android:textColor="@color/black_or_white"/>
 <RadioGroup android:id="@+id/frame_gen_engine" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="@dimen/_8sdp">
 <RadioButton android:id="@+id/frame_gen_engine_lsfg" style="@style/FrameGenChip" android:text="LSFG"/>
 <RadioButton android:id="@+id/frame_gen_engine_winfg" style="@style/FrameGenChip" android:text="Win-FG"/>
 </RadioGroup>
+<TextView android:id="@+id/frame_gen_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white"/>
+</LinearLayout>
+
+            <LinearLayout android:id="@+id/frame_gen_multiplier_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:text="@string/frame_gen_menu_frames" android:textColor="@color/black_or_white"/>
 <RadioGroup android:id="@+id/frame_gen_multiplier" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="@dimen/_8sdp">
 <RadioButton android:id="@+id/frame_gen_x1" style="@style/FrameGenChip" android:text="@string/frame_gen_off"/>
@@ -34,7 +38,9 @@
 <RadioButton android:id="@+id/frame_gen_x3" style="@style/FrameGenChip" android:text="3x"/>
 <RadioButton android:id="@+id/frame_gen_x4" style="@style/FrameGenChip" android:text="4x"/>
 </RadioGroup>
-<LinearLayout android:id="@+id/frame_gen_lsfg_options" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+</LinearLayout>
+
+            <LinearLayout android:id="@+id/frame_gen_lsfg_options" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
 <TextView android:id="@+id/frame_gen_flow_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white"/>
 <SeekBar android:id="@+id/frame_gen_flow" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_8sdp" android:max="15"/>
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:text="@string/frame_gen_menu_resolution" android:textColor="@color/black_or_white"/>
@@ -44,8 +50,10 @@
 <RadioButton android:id="@+id/frame_gen_1080" style="@style/FrameGenChip" android:text="1080p"/>
 </RadioGroup>
 </LinearLayout>
-<TextView android:id="@+id/frame_gen_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white"/>
-</LinearLayout>
+
+            <LinearLayout android:id="@+id/frame_gen_unlimited_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
+<Switch android:id="@+id/frame_gen_unlimited" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white" android:text="@string/frame_gen_menu_unlimited" />
+<TextView android:id="@+id/frame_gen_unlimited_warning" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:textSize="@dimen/_12ssp" android:textColor="@color/black_or_white" android:text="@string/frame_gen_menu_unlimited_warning" android:visibility="gone" />
 </LinearLayout>
 
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/game_menu_category_display"/>
