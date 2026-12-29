@@ -21,6 +21,7 @@ import com.xvince.zenith.feature.customprofilepath.ProfilePathManager;
 import com.xvince.zenith.plugins.PluginLoader;
 import com.xvince.zenith.renderer.Renderers;
 import com.xvince.zenith.setting.AllSettings;
+import com.xvince.zenith.theme.CustomTheme;
 import com.xvince.zenith.utils.StoragePermissionsUtils;
 
 import net.kdt.pojavlaunch.MissingStorageActivity;
@@ -38,6 +39,7 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        CustomTheme.apply(this);
         super.onCreate(savedInstanceState);
         getSupportFragmentManager().registerFragmentLifecycleCallbacks(new FragmentManager.FragmentLifecycleCallbacks() {
             @Override

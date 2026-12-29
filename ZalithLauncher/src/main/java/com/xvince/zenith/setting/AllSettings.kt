@@ -210,6 +210,18 @@ class AllSettings {
         val uiScale = IntSettingUnit("uiScale", 100)
 
         @JvmStatic
+        val themePrimary = IntSettingUnit("themePrimary", 0xFF14B8A6.toInt())
+
+        @JvmStatic
+        val themeSecondary = IntSettingUnit("themeSecondary", 0xFF4F7C8A.toInt())
+
+        @JvmStatic
+        val themeTertiary = IntSettingUnit("themeTertiary", 0xFFE0A93B.toInt())
+
+        @JvmStatic
+        val themeStyle = StringSettingUnit("themeStyle", "tonal")
+
+        @JvmStatic
         val animation = BooleanSettingUnit("animation", true)
 
         @JvmStatic

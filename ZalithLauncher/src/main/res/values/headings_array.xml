@@ -29,6 +29,7 @@
         <item>@string/setting_launcher_accent_ocean</item>
         <item>@string/setting_launcher_accent_forest</item>
         <item>@string/setting_launcher_accent_sunset</item>
+        <item>@string/theme_custom</item>
     </string-array>
     <string-array name="launcher_accent_values">
         <item>default</item>
@@ -38,6 +39,7 @@
         <item>ocean</item>
         <item>forest</item>
         <item>sunset</item>
+        <item>custom</item>
     </string-array>
 
     <string-array name="launcher_theme_names">

@@ -341,6 +341,29 @@
             </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             <com.xvince.zenith.ui.layout.AnimRelativeLayout
+                android:id="@+id/customTheme_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/ripple_rounded"
+                android:padding="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/customTheme_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/theme_custom_title"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_14ssp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/customTheme_title"
+                    android:text="@string/theme_custom_desc" />
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
+
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/custom_background_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

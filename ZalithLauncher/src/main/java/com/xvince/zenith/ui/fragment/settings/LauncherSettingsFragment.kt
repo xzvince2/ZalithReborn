@@ -7,6 +7,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.xvince.zenith.feature.backup.BackupManager
 import com.xvince.zenith.task.Task
+import com.xvince.zenith.theme.CustomTheme
+import com.xvince.zenith.theme.CustomThemeDialog
 import com.xvince.zenith.task.TaskExecutors
 import com.xvince.zenith.ui.dialog.TipDialog
 import net.kdt.pojavlaunch.Tools
@@ -221,6 +223,16 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
         ).setOnSeekBarProgressChangeListener {
             EventBus.getDefault().post(PageOpacityChangeEvent(it))
         }
+
+        BaseSettingsWrapper(context, binding.customThemeLayout) {
+            CustomThemeDialog(requireActivity()) {
+                TipDialog.Builder(requireActivity())
+                    .setTitle(R.string.generic_tip)
+                    .setMessage(R.string.setting_reboot_tip)
+                    .setConfirmClickListener { ZHTools.killProcess() }
+                    .showDialog()
+            }.show()
+        }.apply { if (!CustomTheme.isSupported) setGone() }
 
         BaseSettingsWrapper(context, binding.backupLayout) { chooseBackupContents() }
         BaseSettingsWrapper(context, binding.restoreLayout) { openBackup.launch(arrayOf("application/zip")) }

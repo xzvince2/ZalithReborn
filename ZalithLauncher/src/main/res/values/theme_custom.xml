@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_custom">Custom</string>
+    <string name="theme_custom_title">Custom theme colors</string>
+    <string name="theme_custom_desc">Choose your own primary, secondary and tertiary colors</string>
+    <string name="theme_primary">Primary</string>
+    <string name="theme_secondary">Secondary</string>
+    <string name="theme_tertiary">Tertiary</string>
+    <string name="theme_tonal">Tonal</string>
+    <string name="theme_vibrant">Vibrant</string>
+    <string name="theme_neutral">Neutral</string>
+    <string name="theme_exact">Exact</string>
+</resources>
