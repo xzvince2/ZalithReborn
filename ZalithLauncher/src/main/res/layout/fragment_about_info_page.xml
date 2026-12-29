@@ -103,12 +103,11 @@
                     tools:ignore="HardcodedText" />
 
                 <com.xvince.zenith.ui.view.AnimButton
-                    android:id="@+id/qq_group_button"
+                    android:id="@+id/tiktok_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_8sdp"
-                    android:text="QQ"
-                    android:visibility="gone"
+                    android:text="TikTok"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/github_button"
                     app:layout_constraintTop_toBottomOf="@id/dec3"
@@ -116,13 +115,23 @@
 
                 <com.xvince.zenith.ui.view.AnimButton
                     android:id="@+id/discord_button"
-                    android:visibility="gone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_8sdp"
                     android:text="Discord"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/qq_group_button"
+                    app:layout_constraintEnd_toStartOf="@id/tiktok_button"
+                    app:layout_constraintTop_toBottomOf="@id/dec3"
+                    tools:ignore="HardcodedText" />
+
+                <com.xvince.zenith.ui.view.AnimButton
+                    android:id="@+id/website_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_8sdp"
+                    android:text="Website"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/discord_button"
                     app:layout_constraintTop_toBottomOf="@id/dec3"
                     tools:ignore="HardcodedText" />
 

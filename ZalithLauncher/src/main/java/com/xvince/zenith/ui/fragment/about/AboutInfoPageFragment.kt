@@ -47,6 +47,9 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
             dec3.text = InfoCenter.replaceName(context, R.string.about_dec3)
 
             githubButton.setOnClickListener { ZHTools.openLink(requireActivity(), UrlManager.URL_HOME) }
+            websiteButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://xzvince2.github.io/Zenith-Launcher/") }
+            discordButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://discord.gg/KRRr5aVpn") }
+            tiktokButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://www.tiktok.com/@z.hanzz45") }
             licenseButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://www.gnu.org/licenses/gpl-3.0.html") }
 
             val aboutAdapter = AboutRecyclerAdapter(this@AboutInfoPageFragment.mAboutData)
