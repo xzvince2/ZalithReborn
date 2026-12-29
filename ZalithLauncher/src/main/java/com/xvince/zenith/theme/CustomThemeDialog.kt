@@ -80,20 +80,29 @@ class CustomThemeDialog(private val activity: Activity, private val onApplied: (
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
 
-        val content = LinearLayout(activity).apply {
+        //Side by side, so it fits a landscape screen without scrolling
+        val picker = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(8), dp(20), dp(8))
-            addView(tabs)
-            addView(wheel, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(200)))
+            addView(wheel, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(160)))
             addView(brightness)
-            addView(hex, LinearLayout.LayoutParams(dp(160), LinearLayout.LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.CENTER_HORIZONTAL })
+        }
+        val options = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(tabs)
+            addView(hex, LinearLayout.LayoutParams(dp(160), LinearLayout.LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(8) })
             addView(styles, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+        }
+        val content = LinearLayout(activity).apply {
+            setPadding(dp(16), dp(4), dp(16), 0)
+            addView(picker, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f))
+            addView(options, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 3f).apply { marginStart = dp(12) })
         }
         refresh()
 
         MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.theme_custom_title)
-            .setView(ScrollView(activity).apply { addView(content) })
+            //Only scrolls on very small screens, without showing a bar
+            .setView(ScrollView(activity).apply { isVerticalScrollBarEnabled = false; addView(content) })
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.generic_confirm) { _, _ ->
                 units.forEachIndexed { index, unit -> unit.put(colors[index]).save() }

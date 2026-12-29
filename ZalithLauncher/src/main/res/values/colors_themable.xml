@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The custom theme replaces these at runtime. They must never get a -night or other variant:
+     a more specific variant in the APK wins over the runtime replacement -->
+<resources>
+    <color name="light_background_app">#BDD9DD</color>
+    <color name="dark_background_app">#181818</color>
+    <color name="light_background_status_bar">#EDEDED</color>
+    <color name="dark_background_status_bar">#242424</color>
+    <color name="light_dialog_background">#F4F4F4</color>
+    <color name="dark_dialog_background">#232323</color>
+    <color name="light_menu_overlay">#BEFFFFFF</color>
+    <color name="dark_menu_overlay">#BE232323</color>
+    <color name="light_menu_bar">#EBF4F3</color>
+    <color name="dark_menu_bar">#555555</color>
+    <color name="light_background_item">#CCFFFFFF</color>
+    <color name="dark_background_item">#BF2E2E2E</color>
+    <color name="light_background_menu_top">#2D8B9C</color>
+    <color name="dark_background_menu_top">#232323</color>
+    <color name="light_background_menu_element">#3299AB</color>
+    <color name="dark_background_menu_element">#1F7281</color>
+    <color name="light_menu_progress">#3FA3B5</color>
+    <color name="dark_menu_progress">#888888</color>
+    <color name="light_settings_category">#17958B</color>
+    <color name="dark_settings_category">#31E2D4</color>
+    <color name="light_button_background">#DDE0E1</color>
+    <color name="dark_button_background">#3C3C3C</color>
+    <color name="light_button_background_selected">#BFC7CA</color>
+    <color name="dark_button_background_selected">#5B5B5B</color>
+    <color name="light_background_item_selected">#D8DEEEF1</color>
+    <color name="dark_background_item_selected">#D8373737</color>
+    <color name="light_edit_box_fill">#E1EDEC</color>
+    <color name="dark_edit_box_fill">#4C4C4C</color>
+    <color name="light_edit_box_fill_selected">#D2E8E5</color>
+    <color name="dark_edit_box_fill_selected">#636363</color>
+    <color name="light_icon_container">#C4E7EC</color>
+    <color name="dark_icon_container">#1E4A53</color>
+</resources>

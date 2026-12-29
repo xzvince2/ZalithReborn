@@ -2,45 +2,45 @@
 <resources>
     <color name="black_or_white">#000000</color>
 
-    <color name="background_app">#BDD9DD</color>
+    <color name="background_app">@color/light_background_app</color>
     <color name="background_app_error">#DDBDBD</color>
     <color name="background_overlay">#CFCFCF</color>
-    <color name="background_status_bar">#EDEDED</color>
-    <color name="background_menu_top">#2D8B9C</color>
+    <color name="background_status_bar">@color/light_background_status_bar</color>
+    <color name="background_menu_top">@color/light_background_menu_top</color>
     <color name="background_menu_top_error">#9C2D2D</color>
-    <color name="background_menu_element">#3299AB</color>
+    <color name="background_menu_element">@color/light_background_menu_element</color>
     <color name="background_ripple_effect">#00000000</color>
 
-    <color name="button_background">#DDE0E1</color>
-    <color name="button_background_selected">#BFC7CA</color>
-    <color name="dialog_background">#F4F4F4</color>
+    <color name="button_background">@color/light_button_background</color>
+    <color name="button_background_selected">@color/light_button_background_selected</color>
+    <color name="dialog_background">@color/light_dialog_background</color>
 
 
-    <color name="menu_bar">#EBF4F3</color>
+    <color name="menu_bar">@color/light_menu_bar</color>
     <color name="menu_bar_text">#EBF4F3</color>
-    <color name="menu_overlay">#BEFFFFFF</color>
-    <color name="menu_progress">#3FA3B5</color>
+    <color name="menu_overlay">@color/light_menu_overlay</color>
+    <color name="menu_progress">@color/light_menu_progress</color>
 
-    <color name="background_item">#CCFFFFFF</color>
-    <color name="background_item_selected">#D8DEEEF1</color>
+    <color name="background_item">@color/light_background_item</color>
+    <color name="background_item_selected">@color/light_background_item_selected</color>
     <color name="background_item_disabled">#D9FFDADA</color>
     <color name="background_sponsor_intermediate">#CCFFCB8B</color>
     <color name="background_sponsor_advanced">#CCFDA28A</color>
 
-    <color name="edit_box_fill">#E1EDEC</color>
-    <color name="edit_box_fill_selected">#D2E8E5</color>
+    <color name="edit_box_fill">@color/light_edit_box_fill</color>
+    <color name="edit_box_fill_selected">@color/light_edit_box_fill_selected</color>
 
     <color name="mod_category_fill">#80D1D1D1</color>
     <color name="text_background_fill">#B3DEDEDE</color>
 
-    <color name="settings_category">#17958B</color>
+    <color name="settings_category">@color/light_settings_category</color>
 
     <color name="favorite_color">#FA7C7C</color>
 
     <color name="icon_color">#151515</color>
 
     <color name="primary_text">#0E0E0E</color>
-    <color name="icon_container">#C4E7EC</color>
+    <color name="icon_container">@color/light_icon_container</color>
     <color name="switch_outline">#74777A</color>
     <color name="field_fill">#14000000</color>
 </resources>
