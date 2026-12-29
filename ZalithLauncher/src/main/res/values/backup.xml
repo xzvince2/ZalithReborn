@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Back up data</string>
+    <string name="backup_desc">Save your data to a zip file, to restore after reinstalling</string>
+    <string name="restore_title">Restore backup</string>
+    <string name="restore_desc">Import a backup zip. Files with the same name are replaced</string>
+    <string name="backup_settings">Launcher settings, mouse and background</string>
+    <string name="backup_controls">Control layouts</string>
+    <string name="backup_instances">Instances, worlds and mods</string>
+    <string name="backup_game_files">Minecraft libraries and assets (large)</string>
+    <string name="backup_accounts">Accounts (contains login tokens, keep the file private)</string>
+    <string name="backup_done">Backup saved</string>
+    <string name="backup_restored">Backup restored. The launcher will now close.</string>
+</resources>

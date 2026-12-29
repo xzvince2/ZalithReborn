@@ -1,6 +1,15 @@
 package com.xvince.zenith.ui.fragment.settings
 
+import android.content.Context
 import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.xvince.zenith.feature.backup.BackupManager
+import com.xvince.zenith.task.Task
+import com.xvince.zenith.task.TaskExecutors
+import com.xvince.zenith.ui.dialog.TipDialog
+import net.kdt.pojavlaunch.Tools
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -28,6 +37,55 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
 
     constructor(parentFragment: FragmentWithAnim?) : this() {
         this.parentFragment = parentFragment
+    }
+
+    private var backupCategories: Set<BackupManager.Category> = emptySet()
+    private val createBackup = registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        uri ?: return@registerForActivityResult
+        val categories = backupCategories
+        runBackupTask(R.string.backup_done, restart = false) { context ->
+            context.contentResolver.openOutputStream(uri, "wt")!!.use { BackupManager.export(categories, it) }
+        }
+    }
+    private val openBackup = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri ?: return@registerForActivityResult
+        runBackupTask(R.string.backup_restored, restart = true) { context ->
+            context.contentResolver.openInputStream(uri)!!.use { BackupManager.restore(it) }
+        }
+    }
+
+    private fun chooseBackupContents() {
+        val names = arrayOf(R.string.backup_settings, R.string.backup_controls, R.string.backup_instances,
+            R.string.backup_game_files, R.string.backup_accounts).map { getString(it) }.toTypedArray()
+        val checked = booleanArrayOf(true, true, true, false, false)
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.backup_title)
+            .setMultiChoiceItems(names, checked) { _, index, isChecked -> checked[index] = isChecked }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.generic_confirm) { _, _ ->
+                backupCategories = BackupManager.Category.entries.filter { checked[it.ordinal] }.toSet()
+                if (backupCategories.isNotEmpty()) createBackup.launch("zenith-backup.zip")
+            }
+            .show()
+    }
+
+    private fun runBackupTask(doneMessage: Int, restart: Boolean, work: (Context) -> Unit) {
+        val activity = requireActivity()
+        val dialog = ZHTools.showTaskRunningDialog(activity)
+        Task.runTask { work(activity) }
+            .ended(TaskExecutors.getAndroidUI()) {
+                if (restart) {
+                    TipDialog.Builder(activity)
+                        .setTitle(R.string.generic_tip)
+                        .setMessage(doneMessage)
+                        .setCancelable(false)
+                        .setConfirmClickListener { ZHTools.killProcess() }
+                        .showDialog()
+                } else Toast.makeText(activity, doneMessage, Toast.LENGTH_LONG).show()
+            }
+            .finallyTask(TaskExecutors.getAndroidUI()) { dialog.dismiss() }
+            .onThrowable { Tools.showErrorRemote(it) }
+            .execute()
     }
 
     override fun onCreateView(
@@ -163,6 +221,9 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
         ).setOnSeekBarProgressChangeListener {
             EventBus.getDefault().post(PageOpacityChangeEvent(it))
         }
+
+        BaseSettingsWrapper(context, binding.backupLayout) { chooseBackupContents() }
+        BaseSettingsWrapper(context, binding.restoreLayout) { openBackup.launch(arrayOf("application/zip")) }
 
         SwitchSettingsWrapper(
             context,

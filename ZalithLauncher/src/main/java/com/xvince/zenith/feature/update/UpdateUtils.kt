@@ -33,7 +33,7 @@ class UpdateUtils {
         val sApkFile: File = File(PathManager.DIR_APP_CACHE, "cache.apk")
         private var LAST_UPDATE_CHECK_TIME: Long = 0
 
-        private const val URL_API_RELEASES = "https://api.github.com/repos/xzvince2/ZalithReborn/releases"
+        private const val URL_API_RELEASES = "https://api.github.com/repos/xzvince2/Zenith-Launcher/releases"
         private const val CHECK_COOLDOWN = 5 * 60 * 1000L
         //Releases are tagged like v1.4.1.5. Older alpha tags used another numbering and are skipped
         private val TAG_PATTERN = Regex("""v(\d+\.\d+\.\d+\.\d+)(-.*)?""")
