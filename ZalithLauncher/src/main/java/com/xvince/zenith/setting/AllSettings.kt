@@ -168,6 +168,28 @@ class AllSettings {
         @JvmStatic
         val gameMenuStyle = StringSettingUnit("gameMenuStyle", "logo")
 
+        @JvmStatic
+        val gameMenuFloating = BooleanSettingUnit("gameMenuFloating", true)
+
+        /** What tapping the floating button does: "panel" or "menu" */
+        @JvmStatic
+        val gameMenuTap = StringSettingUnit("gameMenuTap", "panel")
+
+        @JvmStatic
+        val gameInfoSize = IntSettingUnit("gameInfoSize", 100)
+
+        @JvmStatic
+        val gameInfoTextOpacity = IntSettingUnit("gameInfoTextOpacity", 100)
+
+        @JvmStatic
+        val perfHudSize = IntSettingUnit("perfHudSize", 100)
+
+        @JvmStatic
+        val perfHudTextOpacity = IntSettingUnit("perfHudTextOpacity", 100)
+
+        @JvmStatic
+        val animationStyle = StringSettingUnit("animationStyle", "bounce")
+
         /** Floating button shortcuts: key indices joined by ",", shortcuts by ";" */
         @JvmStatic
         val gameMenuShortcuts = StringSettingUnit("gameMenuShortcuts", "")

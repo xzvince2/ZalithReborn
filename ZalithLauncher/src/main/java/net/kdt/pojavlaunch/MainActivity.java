@@ -294,10 +294,19 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         ViewGameMenuBinding menu = mGameMenuBinding;
         for (View card : new View[]{menu.frameGenHeader, menu.frameGenTypeCard, menu.frameGenMultiplierCard,
                 menu.frameGenUnlimitedCard}) card.setVisibility(View.VISIBLE);
-        menu.frameGenEngineLsfg.setEnabled(lsfg);
-        menu.frameGenEngineWinfg.setEnabled(winfg);
         boolean useLsfg = lsfg && (!winfg || "lsfg".equals(AllSettings.getFrameGenEngine().getValue()));
-        menu.frameGenEngine.check(useLsfg ? R.id.frame_gen_engine_lsfg : R.id.frame_gen_engine_winfg);
+        ObjectSpinnerAdapter<Integer> engines = new ObjectSpinnerAdapter<>(menu.frameGenEngine, engine -> {
+            if (engine == 0) return getString(lsfg ? R.string.frame_gen_engine_lsfg : R.string.frame_gen_engine_lsfg_missing);
+            return getString(winfg ? R.string.frame_gen_engine_winfg : R.string.frame_gen_engine_winfg_missing);
+        });
+        engines.setItems(java.util.Arrays.asList(0, 1));
+        menu.frameGenEngine.setSpinnerAdapter(engines);
+        menu.frameGenEngine.selectItemByIndex(useLsfg ? 0 : 1);
+        //An engine that can't run here snaps back to the other one
+        menu.frameGenEngine.setOnSpinnerItemSelectedListener((oldIndex, oldItem, newIndex, newItem) -> {
+            if (newIndex == 0 ? !lsfg : !winfg) menu.frameGenEngine.selectItemByIndex(1 - newIndex);
+            else applyFrameGeneration(true);
+        });
         int[] multipliers = {R.id.frame_gen_x1, R.id.frame_gen_x2, R.id.frame_gen_x3, R.id.frame_gen_x4};
         int multiplier = Math.max(1, Math.min(4, AllSettings.getFrameGenMultiplier().getValue()));
         menu.frameGenMultiplier.check(multipliers[multiplier - 1]);
@@ -320,7 +329,6 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 applyFrameGeneration(true);
             }
         });
-        menu.frameGenEngine.setOnCheckedChangeListener((group, id) -> applyFrameGeneration(true));
         menu.frameGenMultiplier.setOnCheckedChangeListener((group, id) -> applyFrameGeneration(true));
         menu.frameGenResolution.setOnCheckedChangeListener((group, id) -> applyFrameGeneration(true));
         menu.frameGenFlow.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
@@ -340,7 +348,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
 
     private void applyFrameGeneration(boolean save) {
         ViewGameMenuBinding menu = mGameMenuBinding;
-        boolean lsfg = menu.frameGenEngine.getCheckedRadioButtonId() == R.id.frame_gen_engine_lsfg;
+        boolean lsfg = menu.frameGenEngine.getSelectedIndex() == 0;
         int step = Math.max(0, menu.frameGenMultiplier.indexOfChild(
                 menu.frameGenMultiplier.findViewById(menu.frameGenMultiplier.getCheckedRadioButtonId())));
         int resolution = Math.max(0, menu.frameGenResolution.indexOfChild(
@@ -557,6 +565,11 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         if(!(handleEvent = binding.mainGameRenderView.processKeyEvent(event))) {
             if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && !binding.mainTouchCharInput.isEnabled()) {
                 if(event.getAction() != KeyEvent.ACTION_UP) return true; // We eat it anyway
+                //Without the floating button, Back is how the game menu opens
+                if(!AllSettings.getGameMenuFloating().getValue()) {
+                    onClickedMenu();
+                    return true;
+                }
                 sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_ESCAPE);
                 return true;
             }
@@ -1107,6 +1120,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
 
         public void closeSpinner() {
             binding.hotbarType.dismiss();
+            binding.frameGenEngine.dismiss();
         }
     }
 }

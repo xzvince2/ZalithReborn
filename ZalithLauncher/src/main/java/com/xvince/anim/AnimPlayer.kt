@@ -20,8 +20,25 @@ class AnimPlayer {
     }
 
     fun apply(entry: Entry): AnimPlayer {
-        mAnimators.addAll(entry.animations.animator.getAnimators(entry.target))
+        mAnimators.addAll(styled(entry.animations).animator.getAnimators(entry.target))
         return this
+    }
+
+    /** The same movement in the style the user picked */
+    private fun styled(animation: Animations): Animations {
+        val name = animation.name
+        val incoming = "In" in name
+        return when (AllSettings.animationStyle.getValue()) {
+            "fade" -> when {
+                name.startsWith("Bounce") || name.startsWith("Fade") || name.startsWith("Slide") ->
+                    if (incoming || name == "BounceEnlarge") Animations.FadeIn else Animations.FadeOut
+                else -> animation
+            }
+            "slide" -> Animations.entries.firstOrNull {
+                it.name == name.replace("BounceIn", "SlideIn").replace("FadeOut", "SlideOut")
+            } ?: animation
+            else -> animation
+        }
     }
 
     fun duration(long: Long): AnimPlayer {
@@ -50,7 +67,8 @@ class AnimPlayer {
         }
 
         mAnimatorSet.apply {
-            duration = mDuration ?: AllSettings.animationSpeed.getValue().toLong()
+            val off = AllSettings.animationStyle.getValue() == "none"
+            duration = if (off) 0 else mDuration ?: AllSettings.animationSpeed.getValue().toLong()
             startDelay = mDelay ?: 0
             interpolator = PathInterpolator(0.05f, 0.7f, 0.1f, 1f)
 

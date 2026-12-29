@@ -54,6 +54,7 @@ class PerfHud(private val activity: Activity) {
     }
 
     private var view: TextView? = null
+    private var textAlpha = 255
     private var thread: HandlerThread? = null
     private var lastCpuTime = 0L
     private var lastTime = 0L
@@ -83,6 +84,9 @@ class PerfHud(private val activity: Activity) {
             view = this
         }
         text.visibility = View.VISIBLE
+        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f * AllSettings.perfHudSize.getValue() / 100f)
+        textAlpha = AllSettings.perfHudTextOpacity.getValue() * 255 / 100
+        text.setTextColor(Color.argb(textAlpha, 255, 255, 255))
 
         val worker = HandlerThread("PerfHud").apply { start() }
         thread = worker
@@ -193,7 +197,7 @@ class PerfHud(private val activity: Activity) {
             if (line.isNotEmpty()) line.append(" | ")
             val start = line.length
             line.append(label)
-            line.setSpan(ForegroundColorSpan(Color.parseColor(item.color)), start, line.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            line.setSpan(ForegroundColorSpan((Color.parseColor(item.color) and 0x00FFFFFF) or (textAlpha shl 24)), start, line.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             if (value.isNotEmpty()) line.append(" ").append(value)
         }
 

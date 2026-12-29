@@ -430,6 +430,34 @@
             </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             <com.xvince.zenith.ui.layout.AnimRelativeLayout
+                android:id="@+id/animationStyle_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/ripple_rounded"
+                android:padding="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/animationStyle_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:text="@string/animation_style_title"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_14ssp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/animationStyle_value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/animationStyle_title"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:text="@string/animation_style_bounce" />
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
+
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/animationSpeed_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

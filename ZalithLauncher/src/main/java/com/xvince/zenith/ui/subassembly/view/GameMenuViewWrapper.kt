@@ -51,7 +51,8 @@ class GameMenuViewWrapper @JvmOverloads constructor(
         return FxScopeHelper.Builder().apply {
             setLayout(R.layout.view_game_menu_window)
             setOnClickListener(0L) { view ->
-                shortcuts?.toggle(view) ?: listener.onClick(view)
+                val panel = shortcuts?.takeIf { AllSettings.gameMenuTap.getValue() == "panel" }
+                panel?.toggle(view) ?: listener.onClick(view)
             }
             //The tab lives on the side of the screen
             setEnableEdgeAdsorption(FloatingButtonStyle.isTab)
@@ -94,7 +95,8 @@ class GameMenuViewWrapper @JvmOverloads constructor(
      * 根据三个条件判断是否显示悬浮窗（是否想要显示、是否展示内存信息、是否展示FPS）
      */
     private fun thinkForVisibility() {
-        if (visible) {
+        //The editor (no key sender) always keeps its button
+        if (visible && (sendKeys == null || AllSettings.gameMenuFloating.getValue())) {
             if (scopeFx == null) {
                 scopeFx = getWindow().apply {
                     show()

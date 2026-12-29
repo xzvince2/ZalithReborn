@@ -18,7 +18,8 @@ import net.kdt.pojavlaunch.Tools
 class InfoLabel(activity: Activity) {
     private val view = TextView(activity).apply {
         setTextColor(Color.WHITE)
-        textSize = 11f
+        textSize = 11f * AllSettings.gameInfoSize.getValue() / 100f
+        alpha = AllSettings.gameInfoTextOpacity.getValue() / 100f
         setBackgroundResource(R.drawable.background_game_menu)
         val padding = Tools.dpToPx(6f).toInt()
         setPadding(padding, padding / 2, padding, padding / 2)

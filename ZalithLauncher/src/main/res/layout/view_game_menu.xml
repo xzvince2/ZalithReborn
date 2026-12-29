@@ -23,10 +23,7 @@
 
             <LinearLayout android:id="@+id/frame_gen_type_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:text="@string/frame_gen_menu_type" android:textColor="@color/black_or_white"/>
-<RadioGroup android:id="@+id/frame_gen_engine" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="@dimen/_8sdp">
-<RadioButton android:id="@+id/frame_gen_engine_lsfg" style="@style/FrameGenChip" android:text="LSFG"/>
-<RadioButton android:id="@+id/frame_gen_engine_winfg" style="@style/FrameGenChip" android:text="Win-FG"/>
-</RadioGroup>
+<com.skydoves.powerspinner.PowerSpinnerView android:textSize="@dimen/_13ssp" android:id="@+id/frame_gen_engine" android:layout_width="match_parent" android:layout_height="@dimen/_40sdp" android:background="@android:color/transparent" android:paddingVertical="@dimen/_12sdp" android:paddingHorizontal="@dimen/padding_heavy" app:spinner_arrow_tint="@color/primary_text" app:spinner_item_height="@dimen/_40sdp" app:spinner_popup_max_height="@dimen/_240sdp" app:spinner_popup_background="@drawable/background_edit_box"/>
 <TextView android:id="@+id/frame_gen_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white"/>
 </LinearLayout>
 

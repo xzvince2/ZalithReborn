@@ -200,6 +200,11 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
             binding.animation
         )
 
+        ListSettingsWrapper(
+            context, AllSettings.animationStyle, binding.animationStyleLayout, binding.animationStyleTitle,
+            binding.animationStyleValue, R.array.animation_style_names, R.array.animation_style_values
+        )
+
         SeekBarSettingsWrapper(
             context,
             AllSettings.animationSpeed,

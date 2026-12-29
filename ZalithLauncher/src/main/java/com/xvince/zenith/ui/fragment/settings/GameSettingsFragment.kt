@@ -1,5 +1,6 @@
 package com.xvince.zenith.ui.fragment.settings
 
+import com.xvince.zenith.ui.subassembly.view.PerfHud
 import android.content.Context
 import android.net.Uri
 import android.os.Bundle
@@ -235,6 +236,34 @@ class GameSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragment
         ).setOnTextChangedListener {
             updateGameMenuMemoryText()
         }.setMaxLength(40)
+
+        SwitchSettingsWrapper(context, AllSettings.gameMenuFloating, binding.gameMenuFloatingLayout, binding.gameMenuFloating)
+        ListSettingsWrapper(
+            context, AllSettings.gameMenuTap, binding.gameMenuTapLayout, binding.gameMenuTapTitle, binding.gameMenuTapValue,
+            R.array.game_menu_tap_names, R.array.game_menu_tap_values
+        )
+        SwitchSettingsWrapper(context, AllSettings.perfHud, binding.perfHudLayout, binding.perfHud)
+        BaseSettingsWrapper(context, binding.perfHudItemsLayout) { PerfHud(requireActivity()).chooseItems() }
+        SeekBarSettingsWrapper(
+            context, AllSettings.gameInfoSize, binding.gameInfoSizeLayout, binding.gameInfoSizeTitle,
+            binding.gameInfoSizeTitle, binding.gameInfoSizeValue, binding.gameInfoSize, "%"
+        )
+        SeekBarSettingsWrapper(
+            context, AllSettings.gameInfoTextOpacity, binding.gameInfoTextOpacityLayout, binding.gameInfoTextOpacityTitle,
+            binding.gameInfoTextOpacityTitle, binding.gameInfoTextOpacityValue, binding.gameInfoTextOpacity, "%"
+        )
+        SeekBarSettingsWrapper(
+            context, AllSettings.perfHudSize, binding.perfHudSizeLayout, binding.perfHudSizeTitle,
+            binding.perfHudSizeTitle, binding.perfHudSizeValue, binding.perfHudSize, "%"
+        )
+        SeekBarSettingsWrapper(
+            context, AllSettings.perfHudTextOpacity, binding.perfHudTextOpacityLayout, binding.perfHudTextOpacityTitle,
+            binding.perfHudTextOpacityTitle, binding.perfHudTextOpacityValue, binding.perfHudTextOpacity, "%"
+        )
+        SeekBarSettingsWrapper(
+            context, AllSettings.perfHudOpacity, binding.perfHudOpacityLayout, binding.perfHudOpacityTitle,
+            binding.perfHudOpacityTitle, binding.perfHudOpacityValue, binding.perfHudOpacity, "%"
+        )
 
         ListSettingsWrapper(
             context,

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="overlay_floating_title">Floating button</string>
+    <string name="overlay_floating_desc">When off, the Back button or gesture opens the game menu</string>
+    <string name="overlay_tap">Tapping the floating button</string>
+    <string name="overlay_tap_panel">Shows shortcuts</string>
+    <string name="overlay_tap_menu">Opens the game menu</string>
+    <string name="overlay_info_size">FPS and memory size</string>
+    <string name="overlay_info_opacity">FPS and memory text opacity</string>
+    <string name="overlay_perf_heading">Performance bar</string>
+    <string name="overlay_perf_title">Show the performance bar</string>
+    <string name="overlay_perf_desc">Drag it anywhere in game</string>
+    <string name="overlay_perf_items_desc">Choose what the bar shows</string>
+    <string name="overlay_perf_size">Performance bar size</string>
+    <string name="overlay_perf_text">Performance bar text opacity</string>
+    <string name="overlay_perf_background">Performance bar background</string>
+    <string name="overlay_aspect_desc">Black bars instead of stretching a custom resolution</string>
+    <string name="animation_style_title">Animation style</string>
+    <string name="animation_style_bounce">Bounce</string>
+    <string name="animation_style_fade">Fade</string>
+    <string name="animation_style_slide">Slide</string>
+    <string name="animation_style_none">Off</string>
+    <string name="frame_gen_engine_lsfg">LSFG</string>
+    <string name="frame_gen_engine_winfg">Win-FG</string>
+    <string name="frame_gen_engine_lsfg_missing">LSFG (import the DLL first)</string>
+    <string name="frame_gen_engine_winfg_missing">Win-FG (not available)</string>
+    <string-array name="game_menu_tap_names">
+        <item>@string/overlay_tap_panel</item>
+        <item>@string/overlay_tap_menu</item>
+    </string-array>
+    <string-array name="game_menu_tap_values" translatable="false">
+        <item>panel</item>
+        <item>menu</item>
+    </string-array>
+    <string-array name="animation_style_names">
+        <item>@string/animation_style_bounce</item>
+        <item>@string/animation_style_fade</item>
+        <item>@string/animation_style_slide</item>
+        <item>@string/animation_style_none</item>
+    </string-array>
+    <string-array name="animation_style_values" translatable="false">
+        <item>bounce</item>
+        <item>fade</item>
+        <item>slide</item>
+        <item>none</item>
+    </string-array>
+</resources>

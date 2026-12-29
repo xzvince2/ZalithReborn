@@ -1,5 +1,7 @@
 package com.xvince.zenith.ui.fragment.settings
 
+import com.xvince.zenith.ui.dialog.EditTextDialog
+import net.kdt.pojavlaunch.MinecraftGLSurface
 import android.content.Context
 import com.xvince.zenith.ui.dialog.SelectOptionDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -130,6 +132,45 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
         binding.rendererOptionsLayout.visibility = if (isMobileGL) View.VISIBLE else View.GONE
     }
 
+    private fun showResolution() {
+        val value = AllSettings.customResolution.getValue()
+        binding.customResolutionValue.text = value.ifEmpty { getString(R.string.custom_resolution_off) }
+    }
+
+    private fun chooseResolution() {
+        val presets = listOf("", "640x480", "800x600", "1024x768", "1280x720")
+        val names = listOf(getString(R.string.custom_resolution_off)) + presets.drop(1) + getString(R.string.custom_resolution_enter)
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.custom_resolution)
+            .setItems(names.toTypedArray()) { _, which ->
+                if (which < presets.size) saveResolution(presets[which]) else enterResolution()
+            }
+            .show()
+    }
+
+    private fun enterResolution() {
+        EditTextDialog.Builder(requireActivity())
+            .setTitle(R.string.custom_resolution)
+            .setHintText("800x600")
+            .setEditText(AllSettings.customResolution.getValue())
+            .setConfirmListener { input, _ ->
+                val size = MinecraftGLSurface.parseResolution(input.text.toString())
+                if (size == null) {
+                    input.error = getString(R.string.custom_resolution_invalid)
+                    false
+                } else {
+                    saveResolution("${size[0]}x${size[1]}")
+                    true
+                }
+            }
+            .showDialog()
+    }
+
+    private fun saveResolution(value: String) {
+        AllSettings.customResolution.put(value).save()
+        showResolution()
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val context = requireActivity()
 
@@ -193,6 +234,15 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
         binding.driverRemove.setOnClickListener { showRemoveDriverDialog(context) }
 
         binding.driverDownload.setOnClickListener { ZHTools.openLink(context, UrlManager.URL_FCL_DRIVER_PLUGIN) }
+
+        showResolution()
+        BaseSettingsWrapper(context, binding.customResolutionLayout) { chooseResolution() }
+        SwitchSettingsWrapper(
+            context,
+            AllSettings.keepAspectRatio,
+            binding.keepAspectRatioLayout,
+            binding.keepAspectRatio
+        )
 
         val ignoreNotch = SwitchSettingsWrapper(
             context,

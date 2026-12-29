@@ -172,6 +172,10 @@ public class MinecraftGLSurface extends View implements GrabListener {
                 public void onSurfaceTextureUpdated(@NonNull SurfaceTexture surface) {
                     if (!mIsRenderingStarted) {
                         mIsRenderingStarted = true;
+                        //A saved custom resolution can end up offset or cut off on launch, while choosing
+                        //it again in game fixes it: do the same once the game is drawing
+                        post(MinecraftGLSurface.this::refreshSize);
+                        postDelayed(MinecraftGLSurface.this::refreshSize, 3000);
                         //在正式渲染画面的时候，调用这个监听器，关闭启动器背景图像，防止一些设备的半透明问题
                         if (mOnRenderingStartedListener != null) mOnRenderingStartedListener.isStarted();
                     }
