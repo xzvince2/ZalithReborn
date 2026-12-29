@@ -4,6 +4,7 @@ import android.content.Context
 import com.xvince.zenith.feature.log.Logging
 import com.xvince.zenith.renderer.renderers.FreedrenoRenderer
 import com.xvince.zenith.renderer.renderers.GL4ESRenderer
+import com.xvince.zenith.renderer.renderers.KryptonRenderer
 import com.xvince.zenith.renderer.renderers.KopperZinkRenderer
 import com.xvince.zenith.renderer.renderers.PanfrostRenderer
 import com.xvince.zenith.renderer.renderers.VirGLRenderer
@@ -32,6 +33,7 @@ object Renderers {
 
         addRenderers(
             GL4ESRenderer(),
+            KryptonRenderer(),
             VulkanZinkRenderer(),
             KopperZinkRenderer(),
             VirGLRenderer(),
