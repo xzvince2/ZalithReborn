@@ -677,6 +677,8 @@ extern "C" VkResult VKAPI_CALL winfg_CreateSwapchainKHR(
     if (maxImg != 0u && desired > maxImg) desired = maxImg;
     if (desired < origMin + 1u) desired = origMin + 1u;   // always keep at least the spare
     ci.minImageCount = desired;
+    // MAILBOX and IMMEDIATE replace a queued frame with the next one, dropping generated frames
+    ci.presentMode = VK_PRESENT_MODE_FIFO_KHR;
     if (haveCaps) ci.imageUsage = pCreateInfo->imageUsage | (ci.imageUsage & scaps.supportedUsageFlags
             & ~(VkImageUsageFlags)VK_IMAGE_USAGE_STORAGE_BIT);
     VkResult r = st.dd.CreateSwapchainKHR(device, &ci, pAlloc, pSwapchain);
@@ -688,7 +690,7 @@ extern "C" VkResult VKAPI_CALL winfg_CreateSwapchainKHR(
     }
     if (r != VK_SUCCESS) return r;
     SwapState s; s.swapchain = *pSwapchain; s.format = pCreateInfo->imageFormat; s.extent = pCreateInfo->imageExtent;
-    s.presentMode = pCreateInfo->presentMode;   // pacing: FIFO self-paces (waits skip)
+    s.presentMode = VK_PRESENT_MODE_FIFO_KHR;   // pacing: FIFO self-paces (waits skip)
     s.appMinImages = origMin;   // reserve this many for the guest in the headroom guard
     uint32_t n = 0; st.dd.GetSwapchainImagesKHR(device, *pSwapchain, &n, nullptr);
     s.images.resize(n); st.dd.GetSwapchainImagesKHR(device, *pSwapchain, &n, s.images.data());

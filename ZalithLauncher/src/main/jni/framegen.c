@@ -31,8 +31,8 @@
 #define GL_FUNCS(X) X(glGenTextures) X(glDeleteTextures) X(glBindTexture) X(glTexStorage2D) \
     X(glGenFramebuffers) X(glDeleteFramebuffers) X(glBindFramebuffer) X(glFramebufferTexture2D) \
     X(glCheckFramebufferStatus) X(glBlitFramebuffer) X(glGetIntegerv) X(glIsEnabled) X(glEnable) \
-    X(glDisable) X(glReadBuffer) X(glFlush) X(glFinish) X(glGetError)
-#define EGL_FUNCS(X) X(eglGetCurrentContext) X(eglGetCurrentDisplay) X(eglGetProcAddress) X(eglQuerySurface)
+    X(glDisable) X(glScissor) X(glClearColor) X(glClear) X(glGetFloatv) X(glReadBuffer) X(glFlush) X(glFinish) X(glGetError)
+#define EGL_FUNCS(X) X(eglGetCurrentContext) X(eglGetCurrentDisplay) X(eglGetProcAddress) X(eglQuerySurface) X(eglSwapInterval)
 #define BB_FUNCS(X) X(bb_lsfg_init) X(bb_lsfg_create_context) X(bb_lsfg_present) X(bb_lsfg_destroy_context) X(bb_lsfg_shutdown)
 
 #define DECLARE(name) static __typeof__(&name) p_##name;
@@ -403,9 +403,25 @@ void framegen_before_swap(EGLSurface surface, EGLBoolean (*swap)(EGLDisplay, EGL
     batchFd = out.batch_complete_fd;
     if (ok && generate) {
         // Spread evenly over the time of one real frame, which follows last
+        // With VSync off a newer frame replaces the queued one, so generated frames never show
+        p_eglSwapInterval(display, 1);
         for (int i = 0; i < count; i++) {
             wait_fence(out.out_ready_fd[i]);
             copy(framebuffers[2 + i], smallWidth, smallHeight, 0, width, height);
+            // Test build: red square in the top left corner of every generated frame
+            {
+                GLint box[4];
+                GLfloat color[4];
+                p_glGetIntegerv(GL_SCISSOR_BOX, box);
+                p_glGetFloatv(GL_COLOR_CLEAR_VALUE, color);
+                p_glEnable(GL_SCISSOR_TEST);
+                p_glScissor(0, height - 100, 100, 100);
+                p_glClearColor(1, 0, 0, 1);
+                p_glClear(GL_COLOR_BUFFER_BIT);
+                p_glDisable(GL_SCISSOR_TEST);
+                p_glScissor(box[0], box[1], box[2], box[3]);
+                p_glClearColor(color[0], color[1], color[2], color[3]);
+            }
             p_presentationTime(display, surface, time + interval * i / (count + 1));
             if (swap(display, surface)) generatedCount++;
         }
