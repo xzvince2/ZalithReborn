@@ -348,7 +348,9 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         File folder = config.getParentFile();
         if (folder == null || (!folder.isDirectory() && !folder.mkdirs())) return;
         try (java.io.FileWriter writer = new java.io.FileWriter(config)) {
-            writer.write("enabled = " + (step > 0) + "\nmultiplier = " + Math.max(2, step + 1) + "\n");
+            writer.write("enabled = " + (step > 0) + "\nmultiplier = " + Math.max(2, step + 1)
+                    // Without pacing the real frame replaces the generated one before it's shown
+                    + "\npacing = true\n");
         } catch (java.io.IOException e) {
             android.util.Log.w("FrameGen", "Could not write the Vulkan frame generation config", e);
         }
