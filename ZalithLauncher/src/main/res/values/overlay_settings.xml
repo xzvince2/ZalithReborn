@@ -44,4 +44,6 @@
         <item>slide</item>
         <item>none</item>
     </string-array>
+    <string name="setting_sfpew_title">SFPEW compatibility layer</string>
+    <string name="setting_sfpew_summary">Runs the renderer plugin through SimpleFPEWrapper, for older versions that need fixed-function OpenGL. Turn it off with Angelica or if rendering breaks.</string>
 </resources>

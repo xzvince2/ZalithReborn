@@ -118,6 +118,7 @@ public class MultiRTUtils {
     }
 
     public static void installRuntimeNamedBinpack(InputStream universalFileInputStream, InputStream platformBinsInputStream, String name, String binpackVersion) throws IOException {
+        try {
         File dest = new File(RUNTIME_FOLDER,"/"+name);
         if(dest.exists()) FileUtils.deleteDirectory(dest);
         installRuntimeNamedNoRemove(universalFileInputStream,dest);
@@ -130,9 +131,10 @@ public class MultiRTUtils {
         fos.write(binpackVersion.getBytes());
         fos.close();
 
-        ProgressLayout.clearProgress(ProgressLayout.UNPACK_RUNTIME);
-
         forceReread(name);
+        } finally {
+            ProgressLayout.clearProgress(ProgressLayout.UNPACK_RUNTIME);
+        }
     }
 
 

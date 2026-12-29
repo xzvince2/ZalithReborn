@@ -85,6 +85,8 @@ static void *renderer_handle;
 static const char *renderer_path(void) {
     static const char *path;
     if (path != NULL) return path;
+    const char *wrapper = getenv("SFPEW_LIB");
+    if (wrapper != NULL) return path = strdup(wrapper);
     const char *egl = getenv("POJAVEXEC_EGL");
     if (egl == NULL) return NULL;
     renderer_handle = dlopen(egl, RTLD_NOW);

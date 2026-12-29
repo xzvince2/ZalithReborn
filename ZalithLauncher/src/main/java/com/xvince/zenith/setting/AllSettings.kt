@@ -45,6 +45,8 @@ class AllSettings {
 
         @JvmStatic
         val sustainedPerformance = BooleanSettingUnit("sustainedPerformance", false)
+        @JvmStatic
+        val sfpewLayer = BooleanSettingUnit("sfpewLayer", false)
 
         @JvmStatic
         val alternateSurface = BooleanSettingUnit("alternate_surface", false)

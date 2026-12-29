@@ -282,6 +282,13 @@ public final class JREUtils {
             envMap.putAll(RendererOptionStore.environment((ApkRendererPlugin) selectedPlugin));
         }
 
+        if (useSfpew()) {
+            envMap.put("SFPEW_LAYER", "1");
+            String realEgl = envMap.get("POJAVEXEC_EGL");
+            envMap.put("SFPEW_EGL", realEgl != null ? realEgl : "libEGL.so");
+            envMap.put("SFPEW_LIB", sfpewPath());
+        }
+
         if (RendererPluginManager.getSelectedRendererPlugin() != null) return;
 
         if (!rendererId.startsWith("opengles")) {
@@ -645,12 +652,24 @@ public final class JREUtils {
         if (!Renderers.INSTANCE.isCurrentRendererValid()) return null;
         else {
             RendererPlugin rendererPlugin = RendererPluginManager.getSelectedRendererPlugin();
-            if (rendererPlugin != null) {
+            if (useSfpew()) {
+                return sfpewPath();
+            } else if (rendererPlugin != null) {
                 return rendererPlugin.getPath() + "/" + rendererPlugin.getGlName();
             } else {
                 return Renderers.INSTANCE.getCurrentRenderer().getRendererLibrary();
             }
         }
+    }
+
+    /** The SimpleFPEWrapper layer only goes on top of renderer plugins */
+    private static boolean useSfpew() {
+        return com.xvince.zenith.setting.AllSettings.getSfpewLayer().getValue()
+                && RendererPluginManager.getSelectedRendererPlugin() != null;
+    }
+
+    private static String sfpewPath() {
+        return DIR_NATIVE_LIB + "/libSimpleFPEWrapper.so";
     }
 
     /**

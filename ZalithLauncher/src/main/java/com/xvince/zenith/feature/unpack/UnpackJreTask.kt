@@ -48,7 +48,11 @@ class UnpackJreTask(val context: Context, val jre: Jre) : AbstractUnpackTask() {
                 jre.jreName, launcherRuntimeVersion
             )
             MultiRTUtils.postPrepare(jre.jreName)
-        }.getOrElse { e -> Logging.e("UnpackJREAuto", "Internal JRE unpack failed", e) }
+        }.getOrElse { e ->
+            Logging.e("UnpackJREAuto", "Internal JRE unpack failed", e)
+            runCatching { MultiRTUtils.removeRuntimeNamed(jre.jreName) }
+            Tools.showError(context, e)
+        }
         listener?.onTaskEnd()
     }
 }

@@ -67,4 +67,23 @@ void dlsym_EGL() {
     eglTerminate_p = GLGetProcAddress(dl_handle, "eglTerminate");
     eglGetCurrentSurface_p = GLGetProcAddress(dl_handle,"eglGetCurrentSurface");
     eglQuerySurface_p = GLGetProcAddress(dl_handle, "eglQuerySurface");
+
+    // SimpleFPEWrapper layer: context and swap calls go through it
+    if (getenv("SFPEW_LAYER") != NULL) {
+        void* wrapper = dlopen("libSimpleFPEWrapper.so", RTLD_NOW | RTLD_LOCAL);
+        void* (*get_proc)(const char*) =
+                wrapper != NULL ? (void* (*)(const char*)) dlsym(wrapper, "eglGetProcAddress") : NULL;
+        if (get_proc != NULL) {
+            void* create = get_proc("eglCreateContext");
+            void* destroy = get_proc("eglDestroyContext");
+            void* current = get_proc("eglMakeCurrent");
+            void* swap = get_proc("eglSwapBuffers");
+            if (create != NULL && destroy != NULL && current != NULL && swap != NULL) {
+                eglCreateContext_p = create;
+                eglDestroyContext_p = destroy;
+                eglMakeCurrent_p = current;
+                eglSwapBuffers_p = swap;
+            }
+        }
+    }
 }

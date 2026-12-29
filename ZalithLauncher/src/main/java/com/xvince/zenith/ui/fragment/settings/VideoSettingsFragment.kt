@@ -1,5 +1,6 @@
 package com.xvince.zenith.ui.fragment.settings
 
+import com.xvince.zenith.utils.anim.ViewReveal
 import com.xvince.zenith.ui.dialog.EditTextDialog
 import net.kdt.pojavlaunch.MinecraftGLSurface
 import android.content.Context
@@ -123,13 +124,20 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
         return binding.root
     }
 
+    private fun reveal(view: View, show: Boolean, animate: Boolean) {
+        if (animate) ViewReveal.set(view, show, Animations.BounceInDown, Animations.FadeOutUp)
+        else view.visibility = if (show) View.VISIBLE else View.GONE
+    }
+
     /** Only MobileGL has its options shown here */
-    private fun updateRendererOptionsVisibility() {
+    private fun updateRendererOptionsVisibility(animate: Boolean = false) {
         val selected = AllSettings.renderer.getValue()
         val isMobileGL = RendererPluginManager.getRendererList()
             .filterIsInstance<ApkRendererPlugin>()
             .any { it.uniqueIdentifier == selected && it.packageName.startsWith("top.mobilegl") && it.options.isNotEmpty() }
-        binding.rendererOptionsLayout.visibility = if (isMobileGL) View.VISIBLE else View.GONE
+        reveal(binding.rendererOptionsLayout, isMobileGL, animate)
+        val isPlugin = RendererPluginManager.getRendererList().any { it.uniqueIdentifier == selected }
+        reveal(binding.sfpewLayout, isPlugin, animate)
     }
 
     private fun showResolution() {
@@ -204,7 +212,7 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
 
         binding.rendererDownload.setOnClickListener { ZHTools.openLink(context, UrlManager.URL_FCL_RENDERER_PLUGIN) }
 
-        rendererWrapper.onValueChanged = { updateRendererOptionsVisibility() }
+        rendererWrapper.onValueChanged = { updateRendererOptionsVisibility(true) }
 
         BaseSettingsWrapper(context, binding.rendererOptionsLayout) {
             val selected = AllSettings.renderer.getValue()
@@ -213,6 +221,7 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
                 .find { it.uniqueIdentifier == selected }
             plugin?.let { RendererOptionsDialog(context, it).show() }
         }
+        SwitchSettingsWrapper(context, AllSettings.sfpewLayer, binding.sfpewLayout, binding.sfpew)
         updateRendererOptionsVisibility()
 
         BaseSettingsWrapper(

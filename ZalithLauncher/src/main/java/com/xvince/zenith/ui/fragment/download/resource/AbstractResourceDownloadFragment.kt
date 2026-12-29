@@ -1,5 +1,6 @@
 package com.xvince.zenith.ui.fragment.download.resource
 
+import com.xvince.zenith.utils.anim.ViewReveal
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -196,7 +197,7 @@ abstract class AbstractResourceDownloadFragment(
                 mFiltersChanged = true
             }
 
-            filterButton.setOnClickListener { setFilterPanel(filterPanel.visibility != View.VISIBLE) }
+            filterButton.setOnClickListener { setFilterPanel(!ViewReveal.isShown(filterPanel)) }
             filterScrim.setOnClickListener { setFilterPanel(false) }
             mFiltersChanged = false
 
@@ -217,8 +218,8 @@ abstract class AbstractResourceDownloadFragment(
     /** Changed filters are searched for when the panel closes */
     private fun setFilterPanel(show: Boolean) {
         if (!show) closeSpinner()
-        binding.filterPanel.visibility = if (show) View.VISIBLE else View.GONE
-        binding.filterScrim.visibility = binding.filterPanel.visibility
+        ViewReveal.set(binding.filterPanel, show, Animations.BounceInRight, Animations.FadeOutRight)
+        ViewReveal.set(binding.filterScrim, show, Animations.FadeIn, Animations.FadeOut)
         if (!show && mFiltersChanged) search()
     }
 
