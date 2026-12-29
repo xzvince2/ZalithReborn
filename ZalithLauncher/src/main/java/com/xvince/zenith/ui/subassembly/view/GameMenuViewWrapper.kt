@@ -53,13 +53,19 @@ class GameMenuViewWrapper @JvmOverloads constructor(
             setOnClickListener(0L) { view ->
                 shortcuts?.toggle(view) ?: listener.onClick(view)
             }
-            setEnableEdgeAdsorption(false)
+            //The tab lives on the side of the screen
+            setEnableEdgeAdsorption(FloatingButtonStyle.isTab)
             addViewLifecycle(object : IFxViewLifecycle {
                 override fun initView(holder: FxViewHolder) {
+                    //Each look draws its own shape
+                    holder.view.background = null
+                    FloatingButtonStyle.apply(holder.view.findViewById(R.id.settings_button))
                     holder.view.alpha = AllSettings.gameMenuAlpha.getValue().toFloat() / 100f
                 }
             })
-            setGravity(getCurrentGravity())
+            setGravity(getCurrentGravity().let {
+                if (FloatingButtonStyle.isTab && it == FxGravity.CENTER) FxGravity.LEFT_OR_CENTER else it
+            })
         }.build().toControl(activity)
     }
 

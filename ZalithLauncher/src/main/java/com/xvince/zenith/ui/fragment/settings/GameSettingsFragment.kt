@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.xvince.anim.AnimPlayer
 import com.xvince.anim.animations.Animations
+import com.xvince.zenith.ui.subassembly.view.FloatingButtonStyle
 import com.xvince.zenith.R
 import com.xvince.zenith.databinding.SettingsFragmentGameBinding
 import com.xvince.zenith.setting.AllSettings
@@ -234,6 +235,16 @@ class GameSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragment
         ).setOnTextChangedListener {
             updateGameMenuMemoryText()
         }.setMaxLength(40)
+
+        ListSettingsWrapper(
+            context,
+            AllSettings.gameMenuStyle,
+            binding.gameMenuStyleLayout,
+            binding.gameMenuStyleTitle,
+            binding.gameMenuStyleValue,
+            R.array.game_menu_style_names, R.array.game_menu_style_values
+        ).onValueChanged = { FloatingButtonStyle.apply(binding.gameMenuPreview.settingsButton) }
+        FloatingButtonStyle.apply(binding.gameMenuPreview.settingsButton)
 
         ListSettingsWrapper(
             context,

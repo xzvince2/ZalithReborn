@@ -165,6 +165,9 @@ class AllSettings {
         @JvmStatic
         val gameMenuAlpha = IntSettingUnit("gameMenuAlpha", 100)
 
+        @JvmStatic
+        val gameMenuStyle = StringSettingUnit("gameMenuStyle", "logo")
+
         /** Floating button shortcuts: key indices joined by ",", shortcuts by ";" */
         @JvmStatic
         val gameMenuShortcuts = StringSettingUnit("gameMenuShortcuts", "")

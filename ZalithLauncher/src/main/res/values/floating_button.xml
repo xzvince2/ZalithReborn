@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_game_menu_style_title">Floating button style</string>
+    <string name="setting_game_menu_style_logo">Zenith logo</string>
+    <string name="setting_game_menu_style_pill">Pill with dots</string>
+    <string name="setting_game_menu_style_tab">Edge tab</string>
+    <string-array name="game_menu_style_names">
+        <item>@string/setting_game_menu_style_logo</item>
+        <item>@string/setting_game_menu_style_pill</item>
+        <item>@string/setting_game_menu_style_tab</item>
+    </string-array>
+    <string-array name="game_menu_style_values" translatable="false">
+        <item>logo</item>
+        <item>pill</item>
+        <item>tab</item>
+    </string-array>
+</resources>
