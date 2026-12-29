@@ -19,7 +19,7 @@ import org.lwjgl.glfw.CallbackBridge
 import java.util.Timer
 import java.util.TimerTask
 
-class GameMenuViewWrapper(
+class GameMenuViewWrapper @JvmOverloads constructor(
     private val activity: Activity,
     private val listener: View.OnClickListener,
     private val showInfo: Boolean,
