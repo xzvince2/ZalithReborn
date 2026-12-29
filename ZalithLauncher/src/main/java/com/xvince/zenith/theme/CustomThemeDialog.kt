@@ -123,7 +123,7 @@ class CustomThemeDialog(private val activity: Activity, private val onApplied: (
                 null, null, null, GradientDrawable().apply {
                     shape = GradientDrawable.OVAL
                     setSize(dp(20), dp(20))
-                    setColor(colors[index])
+                    setColor(this@CustomThemeDialog.colors[index])
                     setStroke(dp(1), Color.GRAY)
                 })
         }
