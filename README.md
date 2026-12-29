@@ -1,31 +1,34 @@
 <div align="center">
     <img width="256" src="ZalithLauncher/src/main/res/drawable/app_name_title.png">
 
-# ZalithReborn
+# Zenith Launcher
 
-[![Latest release](https://img.shields.io/github/v/release/xzvince2/ZalithReborn)](https://github.com/xzvince2/ZalithReborn/releases/latest)
-![Downloads](https://img.shields.io/github/downloads/xzvince2/ZalithReborn/total)
+[![Latest release](https://img.shields.io/github/v/release/xzvince2/Zenith-Launcher)](https://github.com/xzvince2/Zenith-Launcher/releases/latest)
+![Downloads](https://img.shields.io/github/downloads/xzvince2/Zenith-Launcher/total)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 </div>
 
-A Minecraft: Java Edition launcher for Android. ZalithReborn is a community fork that continues the archived [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher), which is based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher).
+A Minecraft: Java Edition launcher for Android. Zenith (formerly ZalithReborn) continues the archived [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher), which is based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher).
 
-**[Download the latest release](https://github.com/xzvince2/ZalithReborn/releases/latest)** (Android 8.0+). Use the `arm64-v8a` APK on most phones.
+**[Download](https://github.com/xzvince2/Zenith-Launcher/releases/latest)** · [Website](https://xzvince2.github.io/Zenith-Launcher/) · [Discord](https://discord.gg/hXsPqgtBkz) · [TikTok](https://www.tiktok.com/@z.hanzz45)
 
-## What's new in Reborn
+Android 8.0 or newer. Most phones need the `arm64-v8a` APK.
+
+## Features
 
 - Newer Minecraft versions, including 26.x (SDL3)
-- Material 3 Expressive UI with color themes
+- Frame generation (experimental): LSFG with your own `Lossless.dll`, or Win-FG on Vulkan renderers
+- Backup and restore
+- Material 3 Expressive UI with color themes and adjustable UI size
 - Kopper Zink and MobileGL renderers, custom GPU drivers, force OpenGL/Vulkan
 - Cleanroom loader, loader/version changes per instance, modpack export
 - Quick download for mods, resource packs and shaders
+- Multiplayer rooms through Terracotta
 - Built-in screen recorder with audio
 - Custom resolution, control opacity, ZalithLauncher 2 control layout import
 - Per-instance memory, log upload to mclo.gs
 - In-app updates
-
-FrameGen in works
 
 ## Screenshots
 
@@ -63,3 +66,9 @@ This project uses several useful code libraries. Special thanks to them!
 >- [CommonMark](https://github.com/thephpleague/commonmark) (for rendering Markdown text): [BSD-3-Clause License](https://github.com/thephpleague/commonmark/blob/2.5/LICENSE)
 >- [AndroidViewAnimations](https://github.com/daimajia/AndroidViewAnimations) (uses part of the animation source code): [MIT License](https://github.com/daimajia/AndroidViewAnimations/blob/master/License)
 >- [TapTargetView](https://github.com/KeepSafe/TapTargetView) (for creating onboarding guides): [Apache License 2.0](https://github.com/KeepSafe/TapTargetView/blob/master/LICENSE)
+
+#### Additional Code Libraries Used by Zenith Launcher
+
+>- [Bloodframe](bloodframe) (LSFG frame generation)
+>- [Win-FG](https://github.com/The412Banner/win-fg) (Vulkan frame generation): MIT License
+>- [Terracotta](https://github.com/burningtnt/Terracotta) (multiplayer rooms)
