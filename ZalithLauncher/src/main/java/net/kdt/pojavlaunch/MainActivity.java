@@ -338,8 +338,25 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             AllSettings.getFrameGenResolution().put(resolution).save();
         }
         CallbackBridge.setFrameGeneration(lsfg ? step : 0, flow, FRAME_GEN_HEIGHTS[resolution],
-                Math.round(getWindowManager().getDefaultDisplay().getRefreshRate()));
+                requestRefreshRate(step > 0));
         writeVulkanFrameGenConfig(lsfg ? 0 : step);
+    }
+
+    /** Generated frames need room on screen, so ask for the fastest mode. Returns the rate expected */
+    private int requestRefreshRate(boolean fastest) {
+        android.view.Display display = getWindowManager().getDefaultDisplay();
+        android.view.Display.Mode current = display.getMode(), best = current;
+        for (android.view.Display.Mode mode : display.getSupportedModes()) {
+            if (mode.getPhysicalWidth() == current.getPhysicalWidth()
+                    && mode.getPhysicalHeight() == current.getPhysicalHeight()
+                    && mode.getRefreshRate() > best.getRefreshRate()) best = mode;
+        }
+        android.view.WindowManager.LayoutParams attributes = getWindow().getAttributes();
+        attributes.preferredDisplayModeId = fastest ? best.getModeId() : 0;
+        getWindow().setAttributes(attributes);
+        android.util.Log.i("FrameGen", "Display is at " + current.getRefreshRate() + " Hz, fastest is " + best.getRefreshRate());
+        System.out.println("framegen: display " + current.getRefreshRate() + " Hz, fastest " + best.getRefreshRate() + " Hz");
+        return Math.round(fastest ? best.getRefreshRate() : current.getRefreshRate());
     }
 
     /** Win-FG rereads this file while the game runs */
