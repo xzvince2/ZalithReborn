@@ -31,7 +31,7 @@
 #define GL_FUNCS(X) X(glGenTextures) X(glDeleteTextures) X(glBindTexture) X(glTexStorage2D) \
     X(glGenFramebuffers) X(glDeleteFramebuffers) X(glBindFramebuffer) X(glFramebufferTexture2D) \
     X(glCheckFramebufferStatus) X(glBlitFramebuffer) X(glGetIntegerv) X(glIsEnabled) X(glEnable) \
-    X(glDisable) X(glScissor) X(glClearColor) X(glClear) X(glGetFloatv) X(glReadBuffer) X(glFlush) X(glFinish) X(glGetError)
+    X(glDisable) X(glReadPixels) X(glBindBuffer) X(glPixelStorei) X(glScissor) X(glClearColor) X(glClear) X(glGetFloatv) X(glReadBuffer) X(glFlush) X(glFinish) X(glGetError)
 #define EGL_FUNCS(X) X(eglGetCurrentContext) X(eglGetCurrentDisplay) X(eglGetProcAddress) X(eglQuerySurface) X(eglSwapInterval)
 #define BB_FUNCS(X) X(bb_lsfg_init) X(bb_lsfg_create_context) X(bb_lsfg_present) X(bb_lsfg_destroy_context) X(bb_lsfg_shutdown)
 
@@ -295,6 +295,40 @@ static int make_fence(void) {
     return fd;
 }
 
+// Test build: how different the generated frame is from the two it sits between
+static void compare_frames(GLuint generated, GLuint previous, GLuint current, int imageWidth, int imageHeight) {
+    static uint8_t pixels[3][128 * 128 * 4];
+    static int calls, logged;
+    if (logged >= 60 || calls++ % 15 || imageWidth < 128 || imageHeight < 128) return;
+
+    GLint pack, rowLength;
+    p_glGetIntegerv(GL_PIXEL_PACK_BUFFER_BINDING, &pack);
+    p_glGetIntegerv(GL_PACK_ROW_LENGTH, &rowLength);
+    p_glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+    p_glPixelStorei(GL_PACK_ROW_LENGTH, 0);
+    const GLuint from[3] = {generated, previous, current};
+    for (int i = 0; i < 3; i++) {
+        p_glBindFramebuffer(GL_READ_FRAMEBUFFER, from[i]);
+        // Below and left of the middle, away from the crosshair
+        p_glReadPixels(imageWidth / 2 - 192, imageHeight / 2 - 128, 128, 128, GL_RGBA, GL_UNSIGNED_BYTE, pixels[i]);
+    }
+    p_glPixelStorei(GL_PACK_ROW_LENGTH, rowLength);
+    p_glBindBuffer(GL_PIXEL_PACK_BUFFER, (GLuint) pack);
+
+    double moved = 0, fromPrevious = 0, fromCurrent = 0;
+    for (int i = 0; i < 128 * 128 * 4; i++) {
+        if (i % 4 == 3) continue;
+        moved += abs(pixels[1][i] - pixels[2][i]);
+        fromPrevious += abs(pixels[0][i] - pixels[1][i]);
+        fromCurrent += abs(pixels[0][i] - pixels[2][i]);
+    }
+    const double values = 128 * 128 * 3;
+    if (moved / values < 3) return; // the picture is still, nothing to tell
+    logged++;
+    LOG("check: moved=%.1f generated-previous=%.1f generated-current=%.1f",
+        moved / values, fromPrevious / values, fromCurrent / values);
+}
+
 // Copies between the screen (0) and the framebuffers, scaling if the sizes differ
 static void copy(GLuint from, int fromWidth, int fromHeight, GLuint to, int toWidth, int toHeight) {
     p_glBindFramebuffer(GL_READ_FRAMEBUFFER, from);
@@ -407,6 +441,10 @@ void framegen_before_swap(EGLSurface surface, EGLBoolean (*swap)(EGLDisplay, EGL
         p_eglSwapInterval(display, 1);
         for (int i = 0; i < count; i++) {
             wait_fence(out.out_ready_fd[i]);
+            if (i == 0) {
+                compare_frames(framebuffers[2], framebuffers[(frame + 1) % 2], framebuffers[frame % 2],
+                               smallWidth, smallHeight);
+            }
             copy(framebuffers[2 + i], smallWidth, smallHeight, 0, width, height);
             // Test build: red square in the top left corner of every generated frame
             {
