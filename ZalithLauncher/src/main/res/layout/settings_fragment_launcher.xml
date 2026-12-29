@@ -458,6 +458,57 @@
             </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             <com.xvince.zenith.ui.layout.AnimRelativeLayout
+                android:id="@+id/uiScale_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/ripple_rounded">
+
+                <TextView
+                    android:id="@+id/uiScale_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginHorizontal="@dimen/_12sdp"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:text="@string/setting_ui_scale_title"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_14ssp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/uiScale_summary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/uiScale_title"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginHorizontal="@dimen/_12sdp"
+                    android:text="@string/setting_ui_scale_desc" />
+
+                <SeekBar
+                    android:id="@+id/uiScale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignTop="@+id/uiScale_value"
+                    android:layout_alignBottom="@+id/uiScale_value"
+                    android:layout_alignParentStart="true"
+                    android:layout_toStartOf="@id/uiScale_value"
+                    android:max="130"
+                    android:min="70" />
+
+                <TextView
+                    android:id="@+id/uiScale_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/uiScale_summary"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginVertical="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    tools:text="0" />
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
+
+            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/pageOpacity_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

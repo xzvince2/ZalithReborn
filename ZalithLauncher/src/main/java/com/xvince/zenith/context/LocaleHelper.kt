@@ -19,11 +19,14 @@ class LocaleHelper(context: Context) : ContextWrapper(context) {
             LauncherPreferences.loadPreferences()
             //The order matches the values-mnc99x folders
             val accent = listOf("dynamic", "velvet", "amethyst", "ocean", "forest", "sunset").indexOf(AllSettings.launcherAccent.getValue())
-            if (accent < 0) return LocaleHelper(context)
+            val scale = AllSettings.uiScale.getValue().coerceIn(70, 130)
+            if (accent < 0 && scale == 100) return LocaleHelper(context)
             //Only the overridden fields are set, everything else follows the system
             val override = Configuration().apply {
                 fontScale = 0f
-                mnc = 990 + accent
+                if (accent >= 0) mnc = 990 + accent
+                //Changes density only: the dp screen size stays, so layouts keep their dimensions and just scale
+                if (scale != 100) densityDpi = context.resources.configuration.densityDpi * scale / 100
             }
             return LocaleHelper(context.createConfigurationContext(override))
         }

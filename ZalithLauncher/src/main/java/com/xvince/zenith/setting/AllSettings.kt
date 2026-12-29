@@ -207,6 +207,9 @@ class AllSettings {
         val launcherAccent = StringSettingUnit("launcherAccent", "default")
 
         @JvmStatic
+        val uiScale = IntSettingUnit("uiScale", 100)
+
+        @JvmStatic
         val animation = BooleanSettingUnit("animation", true)
 
         @JvmStatic

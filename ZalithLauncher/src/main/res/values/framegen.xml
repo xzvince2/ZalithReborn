@@ -22,4 +22,6 @@
     <string name="frame_gen_menu_cap">Real FPS cap: %d</string>
     <string name="frame_gen_menu_cap_unlimited">Real FPS cap: Unlimited</string>
     <string name="frame_gen_menu_unlimited_warning">Generated frames may not show, and your phone may get hotter and drain faster. On Win-FG, switching to or from Unlimited needs a game restart.</string>
+    <string name="setting_ui_scale_title">UI size</string>
+    <string name="setting_ui_scale_desc">Size of text and buttons in the launcher and game menu. On-screen controls are not affected.</string>
 </resources>

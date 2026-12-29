@@ -108,6 +108,17 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
             R.array.launcher_accent_names, R.array.launcher_accent_values
         ).setRequiresReboot()
 
+        SeekBarSettingsWrapper(
+            context,
+            AllSettings.uiScale,
+            binding.uiScaleLayout,
+            binding.uiScaleTitle,
+            binding.uiScaleSummary,
+            binding.uiScaleValue,
+            binding.uiScale,
+            "%"
+        ).setRequiresReboot()
+
         BaseSettingsWrapper(
             context,
             binding.customBackgroundLayout

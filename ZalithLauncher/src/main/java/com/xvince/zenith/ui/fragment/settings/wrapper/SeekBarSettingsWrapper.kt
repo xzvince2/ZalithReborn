@@ -62,7 +62,7 @@ class SeekBarSettingsWrapper(
                 listener?.onChange(progress)
                 if (saveValue) unit.put(progress).save()
                 setSeekBarValueTextView()
-                checkShowRebootDialog(context)
+                if (saveValue) checkShowRebootDialog(context)
             }
 
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
