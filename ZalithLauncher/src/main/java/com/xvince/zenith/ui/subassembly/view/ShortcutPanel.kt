@@ -3,6 +3,7 @@ package com.xvince.zenith.ui.subassembly.view
 import android.app.Activity
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
+import android.os.Looper
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -25,6 +26,16 @@ class ShortcutPanel(
     private val sendKeys: (List<Int>) -> Unit
 ) {
     private var popup: PopupWindow? = null
+
+    //Building the hundred-key keyboard takes a moment: keep one, and build it while the app is idle
+    private val keyboard by lazy { KeyboardDialog(activity).setShowSpecialButtons(false) }
+
+    init {
+        Looper.myQueue().addIdleHandler {
+            if (!activity.isFinishing) keyboard.create()
+            false
+        }
+    }
 
     private fun dp(value: Float) = Tools.dpToPx(value).toInt()
 
@@ -85,9 +96,7 @@ class ShortcutPanel(
     }
 
     private fun pickKeys(picked: (List<Int>) -> Unit) {
-        KeyboardDialog(activity).setShowSpecialButtons(false)
-            .setOnMultiKeycodeSelectListener { picked(it) }
-            .show()
+        keyboard.setOnMultiKeycodeSelectListener { picked(it) }.show()
     }
 
     private fun label(keys: List<Int>): String {

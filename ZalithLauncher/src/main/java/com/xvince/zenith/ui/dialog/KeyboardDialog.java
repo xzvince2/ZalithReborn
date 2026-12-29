@@ -223,10 +223,16 @@ public class KeyboardDialog extends FullScreenDialog implements View.OnClickList
     }
 
     private void closeDialog() {
+        this.dismiss();
+    }
+
+    //Also runs when closed with the back button, so a reused dialog starts clean
+    @Override
+    protected void onStop() {
+        super.onStop();
         mSelectedViews.forEach(sv -> sv.setSelected(false));
         mSelectedViews.clear();
         mSelectedKeycodes.clear();
-        this.dismiss();
     }
 
     private AnimButton getKey(String text) {

@@ -17,13 +17,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <HorizontalScrollView
-                android:fillViewport="true"
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_250sdp"
                 android:paddingHorizontal="@dimen/_12sdp"
-                android:paddingVertical="@dimen/_8sdp"
-                android:scrollbars="none">
+                android:paddingVertical="@dimen/_8sdp">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -942,7 +940,7 @@
                         </LinearLayout>
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </HorizontalScrollView>
+            </FrameLayout>
 
             <com.google.android.flexbox.FlexboxLayout
                 android:id="@+id/special_key"
