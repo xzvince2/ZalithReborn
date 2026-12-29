@@ -1,6 +1,6 @@
 // Fills downloads and notes from the latest GitHub release; the plain links stay if this fails
 (async () => {
-  const response = await fetch('https://api.github.com/repos/xzvince2/ZalithReborn/releases/latest');
+  const response = await fetch('https://api.github.com/repos/xzvince2/Zenith-Launcher/releases/latest');
   if (!response.ok) return;
   const release = await response.json();
   document.getElementById('version').textContent = release.tag_name;
