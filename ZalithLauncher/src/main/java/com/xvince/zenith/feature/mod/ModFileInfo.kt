@@ -18,6 +18,8 @@ import java.util.zip.ZipFile
 object ModFileInfo {
     private class Info(val name: String?, val icon: Bitmap?, val id: String? = null)
 
+    private val PACK_ICONS = listOf("pack.png", "icon.png")
+    private const val MAX_ICON = 2_000_000L
     private val cache = LruCache<String, Info>(200)
     private val executor = Executors.newFixedThreadPool(2)
 
@@ -25,7 +27,7 @@ object ModFileInfo {
     @JvmStatic
     fun bind(file: File?, name: TextView, detail: TextView, detailLayout: android.view.View, image: ImageView) {
         // Rows are recycled: the tag says which file the row shows now
-        val key = file?.takeIf { isMod(it) }?.let { "${it.absolutePath}:${it.lastModified()}" }
+        val key = file?.takeIf { isMod(it) || isPack(it) }?.let { "${it.absolutePath}:${it.lastModified()}" }
         name.setTag(R.id.name, key)
         // Rows are recycled, so restore the default before deciding
         image.scaleType = ImageView.ScaleType.CENTER_INSIDE
@@ -54,9 +56,10 @@ object ModFileInfo {
             }
         }
 
+        // Screenshots and other pictures keep their thumbnail
         cache.get(key)?.let { show(it); return }
         executor.execute {
-            val info = runCatching { read(file) }.getOrDefault(Info(null, null))
+            val info = runCatching { if (isMod(file)) read(file) else readPackIcon(file) }.getOrDefault(Info(null, null))
             cache.put(key, info)
             TaskExecutors.runInUIThread { show(info) }
         }
@@ -76,6 +79,23 @@ object ModFileInfo {
 
     private fun isMod(file: File) =
         file.isFile && (file.name.endsWith(ModUtils.JAR_FILE_SUFFIX) || file.name.endsWith(ModUtils.DISABLE_JAR_FILE_SUFFIX))
+
+    /** Resource packs and shader packs (zip or folder) and worlds (folder) */
+    private fun isPack(file: File) =
+        if (file.isDirectory) PACK_ICONS.any { File(file, it).isFile }
+        else file.name.endsWith(".zip", true) || file.name.endsWith(".zip.disabled", true)
+
+    private fun readPackIcon(file: File): Info {
+        val bitmap = if (file.isDirectory) {
+            PACK_ICONS.map { File(file, it) }.firstOrNull { it.isFile && it.length() in 1..MAX_ICON }
+                ?.let { BitmapFactory.decodeFile(it.path) }
+        } else ZipFile(file).use { zip ->
+            PACK_ICONS.firstNotNullOfOrNull { zip.getEntry(it) }
+                ?.takeIf { it.size in 1..MAX_ICON }
+                ?.let { zip.getInputStream(it).use { stream -> BitmapFactory.decodeStream(stream) } }
+        }
+        return Info(null, bitmap)
+    }
 
     private fun read(file: File): Info = ZipFile(file).use { jar ->
         fun text(path: String) = jar.getEntry(path)?.let { jar.getInputStream(it).bufferedReader().use { r -> r.readText() } }

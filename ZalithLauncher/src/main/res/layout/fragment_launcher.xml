@@ -33,6 +33,69 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <LinearLayout
+                    android:id="@+id/manager_shortcuts"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <com.xvince.zenith.ui.view.AnimTextView
+                        android:id="@+id/shortcut_mods"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="0dp"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:background="@drawable/background_card_item"
+                        android:drawableTop="@drawable/ic_profile_mods"
+                        android:drawablePadding="@dimen/_4sdp"
+                        android:gravity="center"
+                        android:paddingVertical="@dimen/_10sdp"
+                        android:text="@string/version_manager_shortcuts_mods"
+                        android:textColor="@color/primary_text"
+                        android:textSize="@dimen/_11ssp"
+                        android:textStyle="bold"
+                        app:ripple_for_text="true" />
+                    <com.xvince.zenith.ui.view.AnimTextView
+                        android:id="@+id/shortcut_resources"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_2sdp"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:background="@drawable/background_card_item"
+                        android:drawableTop="@drawable/ic_profile_resource_pack"
+                        android:drawablePadding="@dimen/_4sdp"
+                        android:gravity="center"
+                        android:paddingVertical="@dimen/_10sdp"
+                        android:text="@string/version_manager_shortcuts_resource_path"
+                        android:textColor="@color/primary_text"
+                        android:textSize="@dimen/_11ssp"
+                        android:textStyle="bold"
+                        app:ripple_for_text="true" />
+                    <com.xvince.zenith.ui.view.AnimTextView
+                        android:id="@+id/shortcut_shaders"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_2sdp"
+                        android:layout_marginEnd="0dp"
+                        android:background="@drawable/background_card_item"
+                        android:drawableTop="@drawable/ic_profile_shader_pack"
+                        android:drawablePadding="@dimen/_4sdp"
+                        android:gravity="center"
+                        android:paddingVertical="@dimen/_10sdp"
+                        android:text="@string/version_manager_shortcuts_shader_path"
+                        android:textColor="@color/primary_text"
+                        android:textSize="@dimen/_11ssp"
+                        android:textStyle="bold"
+                        app:ripple_for_text="true" />
+                </LinearLayout>
+
                 <com.xvince.zenith.ui.layout.AnimRelativeLayout
                     android:id="@+id/about_button"
                     android:layout_width="match_parent"

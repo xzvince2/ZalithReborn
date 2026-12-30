@@ -28,6 +28,7 @@ import com.xvince.zenith.ui.fragment.AboutFragment;
 import com.xvince.zenith.ui.fragment.ControlButtonFragment;
 import com.xvince.zenith.ui.fragment.FilesFragment;
 import com.xvince.zenith.ui.fragment.FragmentWithAnim;
+import com.xvince.zenith.ui.fragment.ModsFragment;
 import com.xvince.zenith.ui.fragment.VersionManagerFragment;
 import com.xvince.zenith.ui.fragment.VersionsListFragment;
 import com.xvince.zenith.ui.subassembly.account.AccountViewWrapper;
@@ -41,6 +42,8 @@ import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+
+import java.io.File;
 
 public class MainMenuFragment extends FragmentWithAnim {
     public static final String TAG = "MainMenuFragment";
@@ -75,6 +78,9 @@ public class MainMenuFragment extends FragmentWithAnim {
             runInstallerWithConfirmation(true);
             return true;
         });
+        binding.shortcutMods.setOnClickListener(v -> openManager("mods"));
+        binding.shortcutResources.setOnClickListener(v -> openManager("resourcepacks"));
+        binding.shortcutShaders.setOnClickListener(v -> openManager("shaderpacks"));
         binding.shareLogsButton.setOnClickListener(v -> ZHTools.shareLogs(requireActivity()));
 
         binding.version.setOnClickListener(v -> {
@@ -103,8 +109,29 @@ public class MainMenuFragment extends FragmentWithAnim {
         refreshCurrentVersion();
     }
 
+    /** Opens a folder manager of the selected instance */
+    private void openManager(String folder) {
+        Version version = VersionsManager.INSTANCE.getCurrentVersion();
+        if (version == null) return;
+        File gameDir = version.getGameDir();
+        File target = new File(gameDir, folder);
+        if (!target.exists() && !target.mkdirs()) return;
+
+        Bundle bundle = new Bundle();
+        if (folder.equals("mods")) {
+            bundle.putString(ModsFragment.BUNDLE_ROOT_PATH, target.getAbsolutePath());
+            ZHTools.swapFragmentWithAnim(this, ModsFragment.class, ModsFragment.TAG, bundle);
+        } else {
+            bundle.putString(FilesFragment.BUNDLE_LOCK_PATH, gameDir.getAbsolutePath());
+            bundle.putString(FilesFragment.BUNDLE_LIST_PATH, target.getAbsolutePath());
+            bundle.putBoolean(FilesFragment.BUNDLE_QUICK_ACCESS_PATHS, false);
+            ZHTools.swapFragmentWithAnim(this, FilesFragment.class, FilesFragment.TAG, bundle);
+        }
+    }
+
     private void refreshCurrentVersion() {
         Version version = VersionsManager.INSTANCE.getCurrentVersion();
+        binding.managerShortcuts.setVisibility(version != null ? View.VISIBLE : View.GONE);
 
         int versionInfoVisibility;
         if (version != null) {

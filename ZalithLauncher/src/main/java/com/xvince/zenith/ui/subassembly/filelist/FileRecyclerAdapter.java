@@ -4,6 +4,8 @@ import com.xvince.zenith.ui.layout.SegmentedCards;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Outline;
+import android.view.ViewOutlineProvider;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -140,6 +142,16 @@ public class FileRecyclerAdapter extends RecyclerView.Adapter<FileRecyclerAdapte
             this.binding = binding;
             context = itemView.getContext();
 
+            // Rounded corners for mod, pack and world icons
+            float radius = context.getResources().getDimension(R.dimen._8sdp);
+            binding.image.setOutlineProvider(new ViewOutlineProvider() {
+                @Override
+                public void getOutline(View view, Outline outline) {
+                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radius);
+                }
+            });
+            binding.image.setClipToOutline(true);
+
             binding.check.setOnClickListener(v -> {
                 if (isMultiSelectMode) {
                     toggleSelection(mFileItemBean, binding.check);
@@ -203,9 +215,11 @@ public class FileRecyclerAdapter extends RecyclerView.Adapter<FileRecyclerAdapte
                 binding.check.setVisibility(View.GONE);
             }
 
+            Glide.with(context).clear(binding.image);
             if (file != null && file.isFile() && ImageUtils.isImage(file)) {
+                int size = context.getResources().getDimensionPixelSize(R.dimen._34sdp);
                 Glide.with(context).load(file)
-                        .override(binding.image.getWidth(), binding.image.getHeight())
+                        .override(size, size)
                         .centerCrop()
                         .into(new DrawableImageViewTarget(binding.image));
             } else {

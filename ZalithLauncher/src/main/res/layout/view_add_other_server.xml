@@ -1,69 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="@dimen/_240sdp"
+    android:layout_width="@dimen/_180sdp"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@drawable/background_card"
-    android:padding="@dimen/_8sdp"
-    android:orientation="vertical"
+    android:background="@drawable/background_popup"
+    android:clipToOutline="true"
     android:elevation="@dimen/_8sdp"
-    android:translationZ="4dp"
-    tools:ignore="ContentDescription">
+    android:orientation="vertical"
+    android:paddingVertical="@dimen/_6sdp">
 
-    <androidx.appcompat.widget.LinearLayoutCompat
+    <TextView
+        android:id="@+id/add_other_server"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_height="@dimen/_40sdp"
+        android:background="?android:attr/selectableItemBackground"
+        android:drawableStart="@drawable/ic_add"
+        android:drawablePadding="@dimen/_12sdp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/_14sdp"
+        android:text="@string/other_login_server"
+        android:textColor="@color/black_or_white"
+        android:textSize="@dimen/_12ssp" />
 
-        <ImageView
-            android:layout_width="@dimen/_24sdp"
-            android:layout_height="@dimen/_24sdp"
-            android:layout_marginStart="@dimen/_4sdp"
-            android:layout_gravity="center_vertical"
-            android:src="@drawable/ic_add" />
-
-        <com.xvince.zenith.ui.view.AnimTextView
-            android:id="@+id/add_other_server"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:layout_gravity="center_vertical"
-            android:background="@drawable/background_item"
-            android:gravity="center_horizontal"
-            android:paddingHorizontal="@dimen/_20sdp"
-            android:paddingVertical="@dimen/_12sdp"
-            android:text="@string/other_login_server"
-            app:ripple_for_text="true"/>
-
-    </androidx.appcompat.widget.LinearLayoutCompat>
-
-    <androidx.appcompat.widget.LinearLayoutCompat
+    <TextView
+        android:id="@+id/add_uniform_pass"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_8sdp"
-        android:orientation="horizontal">
-
-        <ImageView
-            android:layout_width="@dimen/_24sdp"
-            android:layout_height="@dimen/_24sdp"
-            android:layout_marginStart="@dimen/_4sdp"
-            android:layout_gravity="center_vertical"
-            android:src="@drawable/ic_add" />
-
-        <com.xvince.zenith.ui.view.AnimTextView
-            android:id="@+id/add_uniform_pass"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:layout_gravity="center_vertical"
-            android:background="@drawable/background_item"
-            android:gravity="center_horizontal"
-            android:paddingHorizontal="@dimen/_20sdp"
-            android:paddingVertical="@dimen/_12sdp"
-            android:text="@string/other_login_uniform_pass"
-            app:ripple_for_text="true"/>
-
-    </androidx.appcompat.widget.LinearLayoutCompat>
-
+        android:layout_height="@dimen/_40sdp"
+        android:background="?android:attr/selectableItemBackground"
+        android:drawableStart="@drawable/ic_add"
+        android:drawablePadding="@dimen/_12sdp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/_14sdp"
+        android:text="@string/other_login_uniform_pass"
+        android:textColor="@color/black_or_white"
+        android:textSize="@dimen/_12ssp" />
 </LinearLayout>

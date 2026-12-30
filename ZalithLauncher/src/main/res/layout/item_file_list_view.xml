@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/_48sdp"
+    android:layout_height="@dimen/_56sdp"
     android:layout_marginVertical="@dimen/_4sdp"
     android:background="@drawable/background_item_2"
     app:ripple_for_constraint="true"
@@ -11,8 +11,8 @@
 
     <ImageView
         android:id="@+id/image"
-        android:layout_width="@dimen/_18sdp"
-        android:layout_height="@dimen/_18sdp"
+        android:layout_width="@dimen/_34sdp"
+        android:layout_height="@dimen/_34sdp"
         android:layout_marginStart="@dimen/_12sdp"
         android:scaleType="centerInside"
         android:src="@drawable/ic_file"
@@ -23,7 +23,7 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/_8sdp"
+        android:layout_marginHorizontal="@dimen/_12sdp"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="@+id/image"
         app:layout_constraintEnd_toStartOf="@+id/check"
@@ -36,7 +36,9 @@
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:text="File Name"
-            android:textSize="@dimen/_11sdp"/>
+            android:textColor="@color/black_or_white"
+            android:textStyle="bold"
+            android:textSize="@dimen/_13ssp"/>
 
         <LinearLayout
             android:id="@+id/info_layout"
@@ -51,7 +53,7 @@
                 android:layout_height="wrap_content"
                 android:singleLine="true"
                 android:text="Time"
-                android:textSize="@dimen/_8sdp"/>
+                android:textSize="@dimen/_10ssp"/>
 
             <TextView
                 android:id="@+id/size"
@@ -60,7 +62,7 @@
                 android:layout_marginStart="@dimen/_8sdp"
                 android:singleLine="true"
                 android:text="Size"
-                android:textSize="@dimen/_8sdp"/>
+                android:textSize="@dimen/_10ssp"/>
 
         </LinearLayout>
 
