@@ -45,7 +45,7 @@
         <item>none</item>
     </string-array>
     <string name="setting_sfpew_title">SFPEW compatibility layer</string>
-    <string name="setting_sfpew_summary">Runs the renderer plugin through SimpleFPEWrapper, for older versions that need fixed-function OpenGL. Turn it off with Angelica or if rendering breaks.</string>
+    <string name="setting_sfpew_summary">Runs the renderer plugin through SimpleFPEWrapper, for Minecraft 1.16.5 and older (ignored on newer versions). Turn it off with Angelica or if rendering breaks.</string>
     <string name="setting_discord_title">Discord activity</string>
     <string name="setting_discord_summary">Show that you\'re playing on your Discord profile. Needs the Discord app installed and signed in.</string>
     <string name="setting_haptics_title">Vibrate on button press</string>

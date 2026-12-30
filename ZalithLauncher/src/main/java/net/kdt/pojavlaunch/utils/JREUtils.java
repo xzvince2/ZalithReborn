@@ -667,9 +667,18 @@ public final class JREUtils {
         }
     }
 
-    /** The SimpleFPEWrapper layer only goes on top of renderer plugins */
+    private static boolean sFixedFunctionGame = false;
+
+    /** Minecraft dropped the fixed function pipeline in 1.17 (snapshot 21w19a) */
+    public static void setGameVersion(String version) {
+        sFixedFunctionGame = version != null
+                && version.matches("(1\\.([0-9]|1[0-6])([.\\- ].*)?)|([ab]1\\..*)|((1[0-9]|20)w[0-9]{2}.*)|(rd-.*)|(c0\\..*)|(inf-.*)");
+    }
+
+    /** The SimpleFPEWrapper layer only goes on top of renderer plugins, and only for old versions */
     private static boolean useSfpew() {
-        return com.xvince.zenith.setting.AllSettings.getSfpewLayer().getValue()
+        return sFixedFunctionGame
+                && com.xvince.zenith.setting.AllSettings.getSfpewLayer().getValue()
                 && RendererPluginManager.getSelectedRendererPlugin() != null;
     }
 

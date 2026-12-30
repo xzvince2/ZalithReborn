@@ -112,8 +112,9 @@ gl_render_window_t* gl_init_context(gl_render_window_t *share) {
 
     if (bundle->context == EGL_NO_CONTEXT)
     {
-        __android_log_print(ANDROID_LOG_ERROR, g_LogTag, "eglCreateContext_p() finished with error: %04x",
-                            eglGetError_p());
+        EGLint error = eglGetError_p();
+        __android_log_print(ANDROID_LOG_ERROR, g_LogTag, "eglCreateContext_p() finished with error: %04x", error);
+        printf("EGLBridge: eglCreateContext failed (context version %d): %04x\n", libgl_es, error);
         free(bundle);
         return NULL;
     }
@@ -176,7 +177,9 @@ void gl_make_current(gl_render_window_t* bundle) {
             gl_swap_surface((gl_render_window_t*)pojav_environ->mainWindowBundle);
             pojav_environ->mainWindowBundle = NULL;
         }
-        __android_log_print(ANDROID_LOG_ERROR, g_LogTag, "eglMakeCurrent returned with error: %04x", eglGetError_p());
+        EGLint error = eglGetError_p();
+        __android_log_print(ANDROID_LOG_ERROR, g_LogTag, "eglMakeCurrent returned with error: %04x", error);
+        printf("EGLBridge: eglMakeCurrent failed: %04x\n", error);
     }
 
 }

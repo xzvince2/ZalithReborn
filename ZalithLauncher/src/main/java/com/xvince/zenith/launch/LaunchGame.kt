@@ -254,6 +254,7 @@ class LaunchGame {
 
             FFmpegPlugin.discover(activity)
 
+            JREUtils.setGameVersion(minecraftVersion.getVersionInfo()?.minecraftVersion)
             JREUtils.launchWithUtils(activity, runtime, minecraftVersion, launchArgs, customArgs)
         }
 
