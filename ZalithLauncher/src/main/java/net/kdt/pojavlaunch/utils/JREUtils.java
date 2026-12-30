@@ -468,6 +468,11 @@ public final class JREUtils {
         userArgs.add("-Xms" + (lowMemory ? Math.min(256, ram) : ram) + "M");
         userArgs.add("-Xmx" + VersionConfig.currentRamAllocation() + "M");
         if (Renderers.INSTANCE.isCurrentRendererValid()) userArgs.add("-Dorg.lwjgl.opengl.libname=" + loadGraphicsLibrary());
+        // LAN worlds announced over IPv6 give a link-local address without an interface, which the
+        // game fails to join with "Invalid argument". Java arguments set by the player win
+        boolean choseIpStack = false;
+        for (String arg : userArgs) choseIpStack |= arg.startsWith("-Djava.net.preferIPv");
+        if (!choseIpStack) userArgs.add("-Djava.net.preferIPv4Stack=true");
 
         // Force LWJGL to use the Freetype library intended for it, instead of using the one
         // that we ship with Java (since it may be older than what's needed)
