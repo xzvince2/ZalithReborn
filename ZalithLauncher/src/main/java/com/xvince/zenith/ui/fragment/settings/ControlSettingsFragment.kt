@@ -55,6 +55,19 @@ class ControlSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fra
             binding.disableDoubleTap
         )
 
+        SwitchSettingsWrapper(context, AllSettings.controlHaptics, binding.controlHapticsLayout, binding.controlHaptics)
+
+        SeekBarSettingsWrapper(
+            context,
+            AllSettings.controlHapticStrength,
+            binding.controlHapticStrengthLayout,
+            binding.controlHapticStrengthTitle,
+            binding.controlHapticStrengthSummary,
+            binding.controlHapticStrengthValue,
+            binding.controlHapticStrength,
+            "%"
+        )
+
         SeekBarSettingsWrapper(
             context,
             AllSettings.timeLongPressTrigger,

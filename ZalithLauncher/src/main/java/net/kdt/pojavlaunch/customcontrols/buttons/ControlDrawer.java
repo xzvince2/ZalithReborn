@@ -140,6 +140,10 @@ public class ControlDrawer extends ControlButton {
     public boolean onTouchEvent(MotionEvent event) {
         if(!getControlLayoutParent().getModifiable()){
             switch (event.getActionMasked()){
+                case MotionEvent.ACTION_DOWN:
+                case MotionEvent.ACTION_POINTER_DOWN:
+                    com.xvince.zenith.utils.Haptics.press(getContext());
+                    break;
                 case MotionEvent.ACTION_UP: // 1
                 case MotionEvent.ACTION_POINTER_UP: // 6
                     switchButtonVisibility();

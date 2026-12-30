@@ -146,6 +146,7 @@ public class ControlButton extends TextView implements ControlInterface {
 
             case MotionEvent.ACTION_DOWN: // 0
             case MotionEvent.ACTION_POINTER_DOWN: // 5
+                com.xvince.zenith.utils.Haptics.press(getContext());
                 if(!getProperties().isToggle){
                     sendKeyPresses(true);
                 }

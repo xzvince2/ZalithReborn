@@ -69,6 +69,9 @@ class AllSettings {
 
         @JvmStatic
         val disableDoubleTap = BooleanSettingUnit("disableDoubleTap", false)
+        @JvmStatic
+        val controlHaptics = BooleanSettingUnit("controlHaptics", false)
+        val controlHapticStrength = IntSettingUnit("controlHapticStrength", 50)
 
         @JvmStatic
         val timeLongPressTrigger = IntSettingUnit("timeLongPressTrigger", 300)

@@ -418,6 +418,7 @@ public class ControlLayout extends FrameLayout {
 
 				//Press the new key
 				if (!button.equals(lastControlButton)) {
+					com.xvince.zenith.utils.Haptics.press(getContext());
 					button.sendKeyPresses(true);
 					mapTable.put(v, button);
 					return;
