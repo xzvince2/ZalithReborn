@@ -3,9 +3,7 @@ package net.kdt.pojavlaunch;
 import com.xvince.zenith.ui.dialog.EditTextDialog;
 import com.xvince.zenith.ui.dialog.SelectOptionDialog;
 import android.widget.EditText;
-import com.xvince.zenith.ui.dialog.SelectRecordingAudioDialog;
 import com.xvince.zenith.feature.record.AudioTap;
-import com.xvince.zenith.ui.dialog.SelectRecordingDialog;
 import com.xvince.zenith.feature.record.ScreenRecorder;
 import static net.kdt.pojavlaunch.Tools.currentDisplayMetrics;
 import static org.lwjgl.glfw.CallbackBridge.sendKeyPress;
@@ -790,6 +788,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             this.binding.multiplayer.setOnClickListener(this);
             mPerfHud.bindOpacity(this.binding.perfHudOpacity, this.binding.perfHudOpacityLabel);
             bindFrameGeneration();
+            com.xvince.zenith.ui.subassembly.menu.GameMenuTabs.bind(this.binding);
 
             this.binding.resolutionScaler.setOnSeekBarChangeListener(this);
             this.binding.resolutionScalerRemove.setOnClickListener(this);
@@ -858,18 +857,17 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 updateRecordText();
                 return;
             }
-            new SelectRecordingDialog(MainActivity.this, (fps, quality) -> {
-                new SelectRecordingAudioDialog(MainActivity.this, withMic -> {
-                    if (withMic && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
-                            != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                        requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, 0);
-                        Toast.makeText(MainActivity.this, R.string.record_audio_permission, Toast.LENGTH_LONG).show();
-                        return;
-                    }
-                    ScreenRecorder.start(MainActivity.this, MainActivity.binding.mainGameRenderView.mSurface, fps, quality, withMic);
-                    updateRecordText();
-                }).show();
-            }).show();
+            boolean withMic = AllSettings.getRecordMic().getValue();
+            if (withMic && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, 0);
+                Toast.makeText(MainActivity.this, R.string.record_audio_permission, Toast.LENGTH_LONG).show();
+                return;
+            }
+            int quality = Math.max(0, Math.min(ScreenRecorder.QUALITIES.length - 1, AllSettings.getRecordQuality().getValue()));
+            ScreenRecorder.start(MainActivity.this, MainActivity.binding.mainGameRenderView.mSurface,
+                    AllSettings.getRecordFps().getValue(), ScreenRecorder.QUALITIES[quality], withMic);
+            updateRecordText();
         }
 
         private void dialogSendCustomKey() {

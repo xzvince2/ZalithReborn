@@ -1,62 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/background_menu_panel" android:padding="@dimen/_14sdp" tools:ignore="UseSwitchCompatOrMaterialXml">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:background="@drawable/background_menu_panel" android:padding="@dimen/_10sdp" tools:ignore="UseSwitchCompatOrMaterialXml">
 
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/TextAppearance.Material3.TitleMedium" android:text="@string/setting_category_game_menu"/>
+    <ScrollView android:layout_width="wrap_content" android:layout_height="match_parent" android:scrollbars="none">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical"><ImageButton android:id="@+id/rail_general" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_general" app:tint="@color/black_or_white" android:contentDescription="@string/game_menu_category_session"/><ImageButton android:id="@+id/rail_display" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_display" app:tint="@color/black_or_white" android:contentDescription="@string/game_menu_category_display"/><ImageButton android:id="@+id/rail_framegen" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_framegen" app:tint="@color/black_or_white" android:contentDescription="@string/frame_gen_title"/><ImageButton android:id="@+id/rail_record" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_record" app:tint="@color/black_or_white" android:contentDescription="@string/game_menu_category_record"/><ImageButton android:id="@+id/rail_controls" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_controls" app:tint="@color/black_or_white" android:contentDescription="@string/option_category_control"/><ImageButton android:id="@+id/rail_touch" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_touch" app:tint="@color/black_or_white" android:contentDescription="@string/game_menu_category_touch"/><ImageButton android:id="@+id/rail_mouse" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_mouse" app:tint="@color/black_or_white" android:contentDescription="@string/game_menu_category_mouse"/><ImageButton android:id="@+id/rail_gyro" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_gyro" app:tint="@color/black_or_white" android:contentDescription="@string/setting_category_gyro_controls"/></LinearLayout>
+    </ScrollView>
 
-    <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/_8sdp" android:orientation="vertical">
 
-        <com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:id="@+id/tab_title" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/TextAppearance.Material3.TitleMedium" android:text="@string/game_menu_category_session"/>
 
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/game_menu_category_session"/>
-
-            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/force_close" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_force_close" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
-
-            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/multiplayer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/terracotta_title" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
-
-            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/screen_record" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/record_start" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
-
-            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/log_output" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_log_out" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
-
-            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/send_custom_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_send_custom_key" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
-
-            <TextView android:id="@+id/frame_gen_header" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/frame_gen_title"/>
-
-            <LinearLayout android:id="@+id/frame_gen_type_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:text="@string/frame_gen_menu_type" android:textColor="@color/black_or_white"/>
-<com.skydoves.powerspinner.PowerSpinnerView android:textSize="@dimen/_13ssp" android:id="@+id/frame_gen_engine" android:layout_width="match_parent" android:layout_height="@dimen/_40sdp" android:background="@android:color/transparent" android:paddingVertical="@dimen/_12sdp" android:paddingHorizontal="@dimen/padding_heavy" app:spinner_arrow_tint="@color/primary_text" app:spinner_item_height="@dimen/_40sdp" app:spinner_popup_max_height="@dimen/_240sdp" app:spinner_popup_background="@drawable/background_edit_box"/>
-<TextView android:id="@+id/frame_gen_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white"/>
-</LinearLayout>
-
-            <LinearLayout android:id="@+id/frame_gen_multiplier_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:text="@string/frame_gen_menu_frames" android:textColor="@color/black_or_white"/>
-<RadioGroup android:id="@+id/frame_gen_multiplier" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="@dimen/_8sdp">
-<RadioButton android:id="@+id/frame_gen_x1" style="@style/FrameGenChip" android:text="@string/frame_gen_off"/>
-<RadioButton android:id="@+id/frame_gen_x2" style="@style/FrameGenChip" android:text="2x"/>
-<RadioButton android:id="@+id/frame_gen_x3" style="@style/FrameGenChip" android:text="3x"/>
-<RadioButton android:id="@+id/frame_gen_x4" style="@style/FrameGenChip" android:text="4x"/>
-</RadioGroup>
-</LinearLayout>
-
-            <LinearLayout android:id="@+id/frame_gen_lsfg_options" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
-<TextView android:id="@+id/frame_gen_flow_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white"/>
-<SeekBar android:id="@+id/frame_gen_flow" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_8sdp" android:max="15"/>
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:text="@string/frame_gen_menu_resolution" android:textColor="@color/black_or_white"/>
-<RadioGroup android:id="@+id/frame_gen_resolution" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="@dimen/_8sdp">
-<RadioButton android:id="@+id/frame_gen_540" style="@style/FrameGenChip" android:text="540p"/>
-<RadioButton android:id="@+id/frame_gen_720" style="@style/FrameGenChip" android:text="720p"/>
-<RadioButton android:id="@+id/frame_gen_1080" style="@style/FrameGenChip" android:text="1080p"/>
-</RadioGroup>
-</LinearLayout>
-
-            <LinearLayout android:id="@+id/frame_gen_unlimited_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
-<TextView android:id="@+id/frame_gen_cap_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white" />
-<SeekBar android:id="@+id/frame_gen_cap" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:max="19" />
-<TextView android:id="@+id/frame_gen_unlimited_warning" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:textSize="@dimen/_12ssp" android:textColor="@color/black_or_white" android:text="@string/frame_gen_menu_unlimited_warning" android:visibility="gone" />
-</LinearLayout>
-
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/game_menu_category_display"/>
-
-            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/resolution_scaler_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
+        <ScrollView android:id="@+id/tab_scroll" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/_8sdp">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_general"><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/force_close" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_force_close" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/multiplayer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/terracotta_title" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/log_output" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_log_out" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/send_custom_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_send_custom_key" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/></com.xvince.zenith.ui.layout.SegmentedLayout>
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_display" android:visibility="gone"><androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/resolution_scaler_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
 
                 <TextView android:textSize="@dimen/_13ssp" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/setting_resolution_scaler_title" android:singleLine="true" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/resolution_scaler_preview"/>
 
@@ -74,49 +30,55 @@
 
                 </RelativeLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/custom_resolution" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/custom_resolution" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
-
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/game_menu_category_overlay"/>
-
-            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/perf_hud_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            </androidx.constraintlayout.widget.ConstraintLayout><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/custom_resolution" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/custom_resolution" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/game_menu_category_overlay"/><com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/perf_hud_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/perf_hud" android:text="@string/perf_hud_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/perf_hud" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
-
-            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/perf_hud_items" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/perf_hud_items" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/_14sdp">
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/perf_hud_items" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/perf_hud_items" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/_14sdp">
 
             <TextView android:textSize="@dimen/_13ssp" android:id="@+id/perf_hud_opacity_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:textColor="@color/black_or_white"/>
 
             <SeekBar android:id="@+id/perf_hud_opacity" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            </LinearLayout>
-
-            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/open_fps_info_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            </LinearLayout><com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/open_fps_info_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:id="@+id/open_fps_info_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/open_fps_info" android:text="@string/setting_game_menu_show_fps_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/open_fps_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
-
-            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/open_memory_info_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout><com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/open_memory_info_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:id="@+id/open_memory_info_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/open_memory_info" android:text="@string/setting_game_menu_show_memory_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/open_memory_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
-
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/option_category_control"/>
-
-            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/edit_control" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_edit_controls" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
-
-            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/replacement_customcontrol" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/replacement_customcontrol" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
-
-            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/control_opacity_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout></com.xvince.zenith.ui.layout.SegmentedLayout>
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_framegen" android:visibility="gone"><TextView android:id="@+id/frame_gen_header" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/frame_gen_title"/><LinearLayout android:id="@+id/frame_gen_type_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:text="@string/frame_gen_menu_type" android:textColor="@color/black_or_white"/>
+<com.skydoves.powerspinner.PowerSpinnerView android:textSize="@dimen/_13ssp" android:id="@+id/frame_gen_engine" android:layout_width="match_parent" android:layout_height="@dimen/_40sdp" android:background="@android:color/transparent" android:paddingVertical="@dimen/_12sdp" android:paddingHorizontal="@dimen/padding_heavy" app:spinner_arrow_tint="@color/primary_text" app:spinner_item_height="@dimen/_40sdp" app:spinner_popup_max_height="@dimen/_240sdp" app:spinner_popup_background="@drawable/background_edit_box"/>
+<TextView android:id="@+id/frame_gen_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white"/>
+</LinearLayout><LinearLayout android:id="@+id/frame_gen_multiplier_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:text="@string/frame_gen_menu_frames" android:textColor="@color/black_or_white"/>
+<RadioGroup android:id="@+id/frame_gen_multiplier" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="@dimen/_8sdp">
+<RadioButton android:id="@+id/frame_gen_x1" style="@style/FrameGenChip" android:text="@string/frame_gen_off"/>
+<RadioButton android:id="@+id/frame_gen_x2" style="@style/FrameGenChip" android:text="2x"/>
+<RadioButton android:id="@+id/frame_gen_x3" style="@style/FrameGenChip" android:text="3x"/>
+<RadioButton android:id="@+id/frame_gen_x4" style="@style/FrameGenChip" android:text="4x"/>
+</RadioGroup>
+</LinearLayout><LinearLayout android:id="@+id/frame_gen_lsfg_options" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
+<TextView android:id="@+id/frame_gen_flow_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white"/>
+<SeekBar android:id="@+id/frame_gen_flow" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_8sdp" android:max="15"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:text="@string/frame_gen_menu_resolution" android:textColor="@color/black_or_white"/>
+<RadioGroup android:id="@+id/frame_gen_resolution" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="@dimen/_8sdp">
+<RadioButton android:id="@+id/frame_gen_540" style="@style/FrameGenChip" android:text="540p"/>
+<RadioButton android:id="@+id/frame_gen_720" style="@style/FrameGenChip" android:text="720p"/>
+<RadioButton android:id="@+id/frame_gen_1080" style="@style/FrameGenChip" android:text="1080p"/>
+</RadioGroup>
+</LinearLayout><LinearLayout android:id="@+id/frame_gen_unlimited_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp" android:visibility="gone">
+<TextView android:id="@+id/frame_gen_cap_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white"/>
+<SeekBar android:id="@+id/frame_gen_cap" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:max="19"/>
+<TextView android:id="@+id/frame_gen_unlimited_warning" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:textSize="@dimen/_12ssp" android:textColor="@color/black_or_white" android:text="@string/frame_gen_menu_unlimited_warning" android:visibility="gone"/>
+</LinearLayout></com.xvince.zenith.ui.layout.SegmentedLayout>
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_record" android:visibility="gone"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp"><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white" android:text="@string/record_frame_rate"/><RadioGroup android:id="@+id/record_fps" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"><RadioButton android:id="@+id/record_fps_30" style="@style/FrameGenChip" android:text="30 FPS"/><RadioButton android:id="@+id/record_fps_60" style="@style/FrameGenChip" android:text="60 FPS"/></RadioGroup></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp"><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white" android:text="@string/record_quality"/><RadioGroup android:id="@+id/record_quality" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"><RadioButton android:id="@+id/record_quality_low" style="@style/FrameGenChip" android:text="480p"/><RadioButton android:id="@+id/record_quality_medium" style="@style/FrameGenChip" android:text="720p"/><RadioButton android:id="@+id/record_quality_high" style="@style/FrameGenChip" android:text="1080p"/></RadioGroup></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp"><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:textSize="@dimen/_13ssp" android:textColor="@color/black_or_white" android:text="@string/record_audio_title"/><RadioGroup android:id="@+id/record_audio" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"><RadioButton android:id="@+id/record_audio_game" style="@style/FrameGenChip" android:text="@string/record_audio_game_short"/><RadioButton android:id="@+id/record_audio_with_mic" style="@style/FrameGenChip" android:text="@string/record_audio_mic_short"/></RadioGroup></LinearLayout><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/screen_record" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/record_start" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/></com.xvince.zenith.ui.layout.SegmentedLayout>
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_controls" android:visibility="gone"><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/edit_control" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/option_edit_controls" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/replacement_customcontrol" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/replacement_customcontrol" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/control_opacity_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
 
                 <TextView android:textSize="@dimen/_13ssp" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/control_opacity_title" android:singleLine="true" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/control_opacity_preview"/>
 
@@ -134,30 +96,60 @@
 
                 </RelativeLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/builtin_keyboard_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            </androidx.constraintlayout.widget.ConstraintLayout><com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/builtin_keyboard_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/builtin_keyboard" android:text="@string/setting_builtin_keyboard_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/builtin_keyboard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/option_category_hotbar"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/_14sdp">
 
-            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/disableGestures_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            <TextView android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:text="@string/option_hotbar_type"/>
+
+            <com.skydoves.powerspinner.PowerSpinnerView android:textSize="@dimen/_13ssp" android:id="@+id/hotbar_type" android:layout_width="match_parent" android:layout_height="@dimen/_40sdp" android:background="@android:color/transparent" android:paddingVertical="@dimen/_12sdp" android:paddingHorizontal="@dimen/padding_heavy" app:spinner_arrow_tint="@color/primary_text" app:spinner_item_height="@dimen/_40sdp" app:spinner_popup_max_height="@dimen/_240sdp" app:spinner_popup_background="@drawable/background_edit_box"/>
+            </LinearLayout><LinearLayout android:id="@+id/hotbar_width_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
+
+                <TextView android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/option_hotbar_width"/>
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+
+                    <TextView android:id="@+id/hotbar_width_remove" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_8sdp" android:layout_marginEnd="@dimen/_4sdp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:gravity="center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="-" android:textSize="@dimen/_16sdp" tools:ignore="HardcodedText"/>
+
+                    <SeekBar android:id="@+id/hotbar_width" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:layout_centerVertical="true" android:layout_toEndOf="@id/hotbar_width_remove" android:layout_toStartOf="@id/hotbar_width_add" android:min="40"/>
+
+                    <TextView android:id="@+id/hotbar_width_add" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_4sdp" android:layout_centerVertical="true" android:layout_toStartOf="@id/hotbar_width_value" android:gravity="center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="+" android:textSize="@dimen/_16sdp" tools:ignore="HardcodedText"/>
+
+                    <TextView android:textSize="@dimen/_13ssp" android:id="@+id/hotbar_width_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_8sdp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:background="@drawable/background_text" tools:text="0"/>
+
+                </RelativeLayout>
+
+            </LinearLayout><LinearLayout android:id="@+id/hotbar_height_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
+
+                <TextView android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/option_hotbar_height"/>
+
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+
+                    <TextView android:id="@+id/hotbar_height_remove" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_8sdp" android:layout_marginEnd="@dimen/_4sdp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:gravity="center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="-" android:textSize="@dimen/_16sdp" tools:ignore="HardcodedText"/>
+
+                    <SeekBar android:id="@+id/hotbar_height" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:layout_centerVertical="true" android:layout_toEndOf="@id/hotbar_height_remove" android:layout_toStartOf="@id/hotbar_height_add" android:min="20"/>
+
+                    <TextView android:id="@+id/hotbar_height_add" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_4sdp" android:layout_centerVertical="true" android:layout_toStartOf="@id/hotbar_height_value" android:gravity="center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="+" android:textSize="@dimen/_16sdp" tools:ignore="HardcodedText"/>
+
+                    <TextView android:textSize="@dimen/_13ssp" android:id="@+id/hotbar_height_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_8sdp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:background="@drawable/background_text" tools:text="0"/>
+
+                </RelativeLayout>
+
+            </LinearLayout></com.xvince.zenith.ui.layout.SegmentedLayout>
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_touch" android:visibility="gone"><com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/disableGestures_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:id="@+id/disableGestures_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/disableGestures" android:text="@string/setting_disable_gestures_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/disableGestures" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
-
-            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/disableDoubleTap_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout><com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/disableDoubleTap_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:id="@+id/disableDoubleTap_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/disableDoubleTap" android:text="@string/setting_disable_swap_hand_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/disableDoubleTap" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
-
-            <LinearLayout android:id="@+id/timeLongPressTrigger_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout><LinearLayout android:id="@+id/timeLongPressTrigger_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
 
                 <TextView android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/setting_longpress_trigger_title"/>
 
@@ -173,9 +165,8 @@
 
                 </RelativeLayout>
 
-            </LinearLayout>
-
-            <LinearLayout android:id="@+id/mouse_speed_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
+            </LinearLayout><com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/haptics_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:padding="@dimen/_14sdp" app:ripple_for_relative="true"><TextView android:textSize="@dimen/_13ssp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/haptics" android:text="@string/setting_haptics_title" android:textColor="@color/black_or_white"/><Switch android:id="@+id/haptics" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/></com.xvince.zenith.ui.layout.AnimRelativeLayout><LinearLayout android:id="@+id/haptics_strength_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical" android:padding="@dimen/_14sdp"><TextView android:id="@+id/haptics_strength_label" android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/black_or_white"/><SeekBar android:id="@+id/haptics_strength" android:layout_width="match_parent" android:layout_height="wrap_content" android:min="1" android:max="100"/></LinearLayout></com.xvince.zenith.ui.layout.SegmentedLayout>
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_mouse" android:visibility="gone"><LinearLayout android:id="@+id/mouse_speed_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
 
                 <TextView android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mouse_settings_speed_name"/>
 
@@ -191,9 +182,7 @@
 
                 </RelativeLayout>
 
-            </LinearLayout>
-
-            <LinearLayout android:id="@+id/camera_sensitivity_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
+            </LinearLayout><LinearLayout android:id="@+id/camera_sensitivity_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
 
                 <TextView android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/setting_camera_sensitivity_title"/>
 
@@ -209,20 +198,13 @@
 
                 </RelativeLayout>
 
-            </LinearLayout>
-
-            <com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/custom_mouse" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/custom_mouse_title" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/>
-
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/setting_category_gyro_controls"/>
-
-            <com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/enableGyro_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
+            </LinearLayout><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/custom_mouse" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/custom_mouse_title" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/></com.xvince.zenith.ui.layout.SegmentedLayout>
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_gyro" android:visibility="gone"><com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/enableGyro_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
                 <TextView android:textSize="@dimen/_13ssp" android:id="@+id/enableGyro_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/enableGyro" android:text="@string/setting_enable_gyro_title" android:textColor="@color/black_or_white"/>
 
                 <Switch android:id="@+id/enableGyro" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
-            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
-
-            <LinearLayout android:id="@+id/gyro_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout><LinearLayout android:id="@+id/gyro_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
 
                 <LinearLayout android:id="@+id/gyro_sensitivity_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
 
@@ -256,55 +238,8 @@
                     <Switch android:id="@+id/gyroInvertY" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
                 </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
-            </LinearLayout>
-
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:textStyle="bold" android:textColor="@color/background_menu_element" android:text="@string/option_category_hotbar"/>
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/_14sdp">
-
-            <TextView android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:text="@string/option_hotbar_type"/>
-
-            <com.skydoves.powerspinner.PowerSpinnerView android:textSize="@dimen/_13ssp" android:id="@+id/hotbar_type" android:layout_width="match_parent" android:layout_height="@dimen/_40sdp" android:background="@android:color/transparent" android:paddingVertical="@dimen/_12sdp" android:paddingHorizontal="@dimen/padding_heavy" app:spinner_arrow_tint="@color/primary_text" app:spinner_item_height="@dimen/_40sdp" app:spinner_popup_max_height="@dimen/_240sdp" app:spinner_popup_background="@drawable/background_edit_box"/>
-            </LinearLayout>
-
-            <LinearLayout android:id="@+id/hotbar_width_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
-
-                <TextView android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/option_hotbar_width"/>
-
-                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-
-                    <TextView android:id="@+id/hotbar_width_remove" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_8sdp" android:layout_marginEnd="@dimen/_4sdp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:gravity="center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="-" android:textSize="@dimen/_16sdp" tools:ignore="HardcodedText"/>
-
-                    <SeekBar android:id="@+id/hotbar_width" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:layout_centerVertical="true" android:layout_toEndOf="@id/hotbar_width_remove" android:layout_toStartOf="@id/hotbar_width_add" android:min="40"/>
-
-                    <TextView android:id="@+id/hotbar_width_add" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_4sdp" android:layout_centerVertical="true" android:layout_toStartOf="@id/hotbar_width_value" android:gravity="center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="+" android:textSize="@dimen/_16sdp" tools:ignore="HardcodedText"/>
-
-                    <TextView android:textSize="@dimen/_13ssp" android:id="@+id/hotbar_width_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_8sdp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:background="@drawable/background_text" tools:text="0"/>
-
-                </RelativeLayout>
-
-            </LinearLayout>
-
-            <LinearLayout android:id="@+id/hotbar_height_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
-
-                <TextView android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/option_hotbar_height"/>
-
-                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-
-                    <TextView android:id="@+id/hotbar_height_remove" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_8sdp" android:layout_marginEnd="@dimen/_4sdp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:gravity="center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="-" android:textSize="@dimen/_16sdp" tools:ignore="HardcodedText"/>
-
-                    <SeekBar android:id="@+id/hotbar_height" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:layout_centerVertical="true" android:layout_toEndOf="@id/hotbar_height_remove" android:layout_toStartOf="@id/hotbar_height_add" android:min="20"/>
-
-                    <TextView android:id="@+id/hotbar_height_add" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_4sdp" android:layout_centerVertical="true" android:layout_toStartOf="@id/hotbar_height_value" android:gravity="center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="+" android:textSize="@dimen/_16sdp" tools:ignore="HardcodedText"/>
-
-                    <TextView android:textSize="@dimen/_13ssp" android:id="@+id/hotbar_height_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_8sdp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:background="@drawable/background_text" tools:text="0"/>
-
-                </RelativeLayout>
-
-            </LinearLayout>
-
-        </com.xvince.zenith.ui.layout.SegmentedLayout>
-
-    </ScrollView>
-
+            </LinearLayout></com.xvince.zenith.ui.layout.SegmentedLayout>
+            </FrameLayout>
+        </ScrollView>
+    </LinearLayout>
 </LinearLayout>

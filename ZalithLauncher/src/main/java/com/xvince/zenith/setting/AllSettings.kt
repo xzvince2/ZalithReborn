@@ -15,6 +15,12 @@ class AllSettings {
     companion object {
         // Video
         @JvmStatic
+        val recordFps = IntSettingUnit("recordFps", 30)
+        @JvmStatic
+        val recordQuality = IntSettingUnit("recordQuality", 1)
+        @JvmStatic
+        val recordMic = BooleanSettingUnit("recordMic", false)
+        @JvmStatic
         val controlOpacity = IntSettingUnit("controlOpacity", 100)
 
         /** "800x600", or empty to follow the resolution ratio */

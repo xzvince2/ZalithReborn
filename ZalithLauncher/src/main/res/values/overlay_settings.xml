@@ -52,4 +52,11 @@
     <string name="setting_haptics_summary">A short vibration when you press an on-screen game button.</string>
     <string name="setting_haptics_strength_title">Vibration strength</string>
     <string name="setting_haptics_strength_summary">How strong each press feels.</string>
+    <string name="game_menu_category_record">Screen recorder</string>
+    <string name="game_menu_category_touch">Touch</string>
+    <string name="game_menu_category_mouse">Mouse</string>
+    <string name="record_frame_rate">Frame rate</string>
+    <string name="record_quality">Quality</string>
+    <string name="record_audio_game_short">Game</string>
+    <string name="record_audio_mic_short">Game + mic</string>
 </resources>

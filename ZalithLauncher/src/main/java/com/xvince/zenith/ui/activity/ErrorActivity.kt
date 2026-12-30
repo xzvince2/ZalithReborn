@@ -99,11 +99,15 @@ class ErrorActivity : BaseActivity() {
             this.scrollView.visibility = View.GONE
             this.shareLog.visibility = View.GONE
             this.centerText.visibility = View.VISIBLE
+            this.easterEggImage.setImageResource(R.drawable.image_easter_egg)
+            this.easterEggImage.visibility = View.VISIBLE
+            //Keeps the text below the faces
+            (this.centerText.layoutParams as androidx.constraintlayout.widget.ConstraintLayout.LayoutParams).verticalBias = 0.95f
 
             this.centerText.text = InfoCenter.replaceName(context, R.string.error_fatal)
 
             this.topView.setBackgroundColor(ContextCompat.getColor(context, R.color.background_menu_top_error))
-            this.background.setBackgroundResource(R.drawable.image_xibao)
+            this.background.setBackgroundColor(android.graphics.Color.BLACK)
         }
     }
 
