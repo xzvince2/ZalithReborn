@@ -72,5 +72,6 @@ This project uses several useful code libraries. Special thanks to them!
 >- [Bloodframe](bloodframe) (LSFG frame generation)
 >- [Win-FG](https://github.com/The412Banner/win-fg) (Vulkan frame generation): MIT License
 >- [NG-GL4ES](https://github.com/BZLZHH/NG-GL4ES) (Krypton Wrapper renderer): MIT License
+>- [Discord Social SDK](https://discord.com/developers/docs/discord-social-sdk) (Discord activity): proprietary, not part of this repository
 >- [SimpleFPEWrapper](https://github.com/MobileGL-Dev/SimpleFPEWrapper) (SFPEW layer, from ZalithLauncher 2): LGPL-3.0
 >- [Terracotta](https://github.com/burningtnt/Terracotta) (multiplayer rooms)

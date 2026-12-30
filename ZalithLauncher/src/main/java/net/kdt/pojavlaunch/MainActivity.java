@@ -136,6 +136,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         if (minecraftVersion == null) throw new RuntimeException("The game version is not selected!");
 
         MCOptions.INSTANCE.setup(this, () -> minecraftVersion);
+        com.xvince.zenith.feature.discord.DiscordPresence.start(this, minecraftVersion.getVersionName());
         if (AllSettings.getAutoSetGameLanguage().getValue()) {
             ProfileLanguageSelector.setGameLanguage(minecraftVersion, AllSettings.getGameLanguageOverridden().getValue());
         }

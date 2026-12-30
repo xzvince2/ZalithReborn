@@ -287,6 +287,8 @@ class AllSettings {
         val quitLauncher = BooleanSettingUnit("quitLauncher", true)
 
         @JvmStatic
+        val discordActivity = BooleanSettingUnit("discordActivity", true)
+        @JvmStatic
         val acceptPreReleaseUpdates = BooleanSettingUnit("acceptPreReleaseUpdates", false)
 
         // Experimental

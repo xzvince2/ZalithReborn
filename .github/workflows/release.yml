@@ -31,6 +31,11 @@ jobs:
           if [ -z "$KEYSTORE_BASE64" ]; then echo "The KEYSTORE_BASE64 secret is not set"; exit 1; fi
           echo "$KEYSTORE_BASE64" | base64 -d > ZalithLauncher/movtery-key.jks
 
+      - name: Fetch Discord SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/fetch-discord-sdk.sh
+
       - name: Build JRE JAR files
         run: |
           chmod +x gradlew

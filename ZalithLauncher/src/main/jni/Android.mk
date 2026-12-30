@@ -108,3 +108,19 @@ LOCAL_MODULE := audiotap
 LOCAL_LDLIBS := -llog -lOpenSLES
 LOCAL_SRC_FILES := audio_tap.c
 include $(BUILD_SHARED_LIBRARY)
+
+ifeq ($(HAS_DISCORD),1)
+LOCAL_PATH := $(HERE_PATH)
+include $(CLEAR_VARS)
+LOCAL_MODULE := discord_partner_sdk
+LOCAL_SRC_FILES := discord/libs/$(TARGET_ARCH_ABI)/libdiscord_partner_sdk.so
+LOCAL_EXPORT_C_INCLUDES := $(HERE_PATH)/discord/include
+include $(PREBUILT_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := discord_presence
+LOCAL_SHARED_LIBRARIES := discord_partner_sdk
+LOCAL_LDLIBS := -llog
+LOCAL_SRC_FILES := discord_presence.c
+include $(BUILD_SHARED_LIBRARY)
+endif

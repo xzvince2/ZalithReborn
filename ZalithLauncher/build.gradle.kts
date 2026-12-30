@@ -71,6 +71,10 @@ android {
     defaultConfig {
         applicationId = nameId
         minSdk = 26
+        // Discord activity is only built when its SDK has been fetched
+        if (file("src/main/jni/discord/include/cdiscord.h").exists()) {
+            externalNativeBuild { ndkBuild { arguments("HAS_DISCORD=1") } }
+        }
         targetSdk = 34
         versionCode = launcherVersionCode
         versionName = launcherVersionName
@@ -174,7 +178,7 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
-            pickFirsts += listOf("**/libbytehook.so")
+            pickFirsts += listOf("**/libbytehook.so", "**/libdiscord_partner_sdk.so")
         }
     }
 

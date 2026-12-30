@@ -270,6 +270,8 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
             UpdateUtils.checkDownloadedPackage(context, force = true, ignore = false)
         }
 
+        SwitchSettingsWrapper(context, AllSettings.discordActivity, binding.discordActivityLayout, binding.discordActivity)
+
         SwitchSettingsWrapper(
             context,
             AllSettings.acceptPreReleaseUpdates,
