@@ -285,7 +285,10 @@ public final class JREUtils {
         if (useSfpew()) {
             envMap.put("SFPEW_LAYER", "1");
             String realEgl = envMap.get("POJAVEXEC_EGL");
-            envMap.put("SFPEW_EGL", realEgl != null ? realEgl : "libEGL.so");
+            if (realEgl == null) realEgl = "libEGL.so";
+            // The wrapper can't find a plugin's library by name, it needs the full path
+            File pluginEgl = new File(RendererPluginManager.getSelectedRendererPlugin().getPath(), realEgl);
+            envMap.put("SFPEW_EGL", pluginEgl.isFile() ? pluginEgl.getAbsolutePath() : realEgl);
             envMap.put("SFPEW_LIB", sfpewPath());
         }
 
