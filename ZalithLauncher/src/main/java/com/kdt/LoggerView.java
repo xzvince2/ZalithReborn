@@ -20,6 +20,8 @@ import com.xvince.zenith.utils.anim.ViewAnimUtils;
 
 import net.kdt.pojavlaunch.Logger;
 
+import java.util.ArrayDeque;
+
 /**
  * A class able to display logs to the user.
  * It has support for the Logger class
@@ -28,6 +30,9 @@ public class LoggerView extends ConstraintLayout {
     private Logger.eventLogListener mLogListener;
     private static final int MAX_LINES = 1000, TRIM_LINES = 200;
     private int mLineCount = 0;
+    private static final long FLUSH_DELAY_MS = 100;
+    private final ArrayDeque<String> mPending = new ArrayDeque<>();
+    private boolean mFlushScheduled = false;
     private ViewLoggerBinding binding;
     private boolean isShowing = false;
 
@@ -115,12 +120,28 @@ public class LoggerView extends ConstraintLayout {
         // Listen to logs
         mLogListener = text -> {
             if (binding.logView.getVisibility() != VISIBLE) return;
-            post(() -> {
-                appendLine(text);
-                if (binding.scroll.isKeepFocusing())
-                    binding.scroll.fullScroll(View.FOCUS_DOWN);
-            });
+            // Lines are drawn in batches, one UI task per line would freeze the app on heavy output
+            synchronized (mPending) {
+                mPending.add(text);
+                if (mPending.size() > MAX_LINES) mPending.poll();
+                if (mFlushScheduled) return;
+                mFlushScheduled = true;
+            }
+            postDelayed(this::flushLines, FLUSH_DELAY_MS);
         };
+    }
+
+    private void flushLines() {
+        String[] lines;
+        synchronized (mPending) {
+            lines = mPending.toArray(new String[0]);
+            mPending.clear();
+            mFlushScheduled = false;
+        }
+        if (binding.logView.getVisibility() != VISIBLE) return;
+        for (String line : lines) appendLine(line);
+        if (binding.scroll.isKeepFocusing())
+            binding.scroll.fullScroll(View.FOCUS_DOWN);
     }
 
     /** Errors are shown in red and warnings in amber */

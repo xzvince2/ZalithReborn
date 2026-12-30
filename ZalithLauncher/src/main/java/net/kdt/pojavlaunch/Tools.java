@@ -126,6 +126,28 @@ public final class Tools {
         }
     }
 
+    /**
+     * The Forge/NeoForge loading window needs a GL context that Android renderers often can't give it,
+     * and on failure it can loop forever asking a question on the console
+     */
+    public static void disableEarlyWindow(File gameDir) {
+        if (!FileUtils.ensureDirectorySilently(new File(gameDir, "config"))) return;
+        File config = new File(gameDir, "config/fml.toml");
+        String line = "earlyWindowControl = false";
+        String pattern = "(?m)^[ \\t]*earlyWindowControl[ \\t]*=[^\r\n]*";
+        try {
+            String content = config.exists() ? Tools.read(config.getAbsolutePath()) : "";
+            if (java.util.regex.Pattern.compile(pattern).matcher(content).find()) {
+                content = content.replaceFirst(pattern, line);
+            } else {
+                content = line + "\n" + content;
+            }
+            Tools.write(config.getAbsolutePath(), content);
+        } catch (IOException e) {
+            Logging.w(InfoDistributor.LAUNCHER_NAME, "Could not disable the Forge early loading window", e);
+        }
+    }
+
     /** Writes the chosen graphics API to options.txt. Only Minecraft 26.2+ reads it */
     public static void setGraphicsBackend(File gameDir, String backend) {
         if ("default".equals(backend)) return;

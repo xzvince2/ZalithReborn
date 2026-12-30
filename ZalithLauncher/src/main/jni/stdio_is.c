@@ -26,12 +26,21 @@ static pthread_t logger;
 static jmethodID logger_onEventLogged;
 static volatile jobject logListener = NULL;
 static int latestlog_fd = -1;
+/* A mod or loader stuck in a print loop must not fill the storage or freeze the log view */
+#define LOG_SIZE_LIMIT (16 * 1024 * 1024)
+static size_t latestlog_size = 0;
 
 static bool recordBuffer(char* buf, ssize_t len) {
     if (strstr(buf, "Session ID is")) return false;
+    if (latestlog_size >= LOG_SIZE_LIMIT) return false;
+    latestlog_size += len;
     if (latestlog_fd != -1)
     {
         write(latestlog_fd, buf, len);
+        if (latestlog_size >= LOG_SIZE_LIMIT) {
+            static const char notice[] = "\n[Log limit of 16 MB reached, further output is discarded]\n";
+            write(latestlog_fd, notice, sizeof(notice) - 1);
+        }
     }
     return true;
 }
@@ -73,6 +82,7 @@ Java_net_kdt_pojavlaunch_Logger_begin(JNIEnv *env, __attribute((unused)) jclass 
         latestlog_fd = -1;
         close(localfd);
     }
+    latestlog_size = 0;
 
     if (logger_onEventLogged == NULL)
     {
