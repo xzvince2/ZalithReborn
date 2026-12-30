@@ -858,9 +858,11 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:paddingVertical="@dimen/_8sdp"
                 android:text="@string/overlay_perf_heading"
                 android:textColor="@color/settings_category"
+                android:textSize="@dimen/_17ssp"
                 android:textStyle="bold" />
 
             <com.xvince.zenith.ui.layout.AnimRelativeLayout
