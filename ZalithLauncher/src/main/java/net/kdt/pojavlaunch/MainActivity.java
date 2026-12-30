@@ -789,6 +789,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             mPerfHud.bindOpacity(this.binding.perfHudOpacity, this.binding.perfHudOpacityLabel);
             bindFrameGeneration();
             com.xvince.zenith.ui.subassembly.menu.GameMenuTabs.bind(this.binding);
+            bindExtraSettings(this.binding);
 
             this.binding.resolutionScaler.setOnSeekBarChangeListener(this);
             this.binding.resolutionScalerRemove.setOnClickListener(this);
@@ -845,6 +846,42 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             this.binding.hotbarWidth.setOnSeekBarChangeListener(this);
             this.binding.hotbarWidthRemove.setOnClickListener(this);
             this.binding.hotbarWidthAdd.setOnClickListener(this);
+        }
+
+        private void bindExtraSettings(ViewGameMenuBinding menu) {
+            com.xvince.zenith.ui.subassembly.menu.GameMenuExtras.bind(menu, new com.xvince.zenith.ui.subassembly.menu.GameMenuExtras.Host() {
+                @Override public void refreshPerfHud() {
+                    mPerfHud.stop();
+                    mPerfHud.refresh();
+                }
+
+                //A new button picks up its look and place
+                @Override public void refreshFloatingButton() {
+                    mGameMenuWrapper.setVisibility(false);
+                    mGameMenuWrapper.setVisibility(!MainActivity.binding.mainControlLayout.hasMenuButton());
+                    mGameMenuWrapper.refreshSettingsState();
+                }
+
+                @Override public void reloadControls() {
+                    try {
+                        MainActivity.binding.mainControlLayout.loadLayout(PathManager.DIR_CTRLMAP_PATH
+                                + "/" + MainActivity.binding.mainControlLayout.mLayoutFileName + ".json");
+                    } catch (IOException e) {
+                        Tools.showError(MainActivity.this, e);
+                    }
+                }
+
+                @Override public void refreshMouse() {
+                    MainActivity.binding.mainTouchpad.updateMouseDrawable();
+                    MainActivity.binding.mainTouchpad.invalidate();
+                }
+
+                @Override public void restartGyro() {
+                    mGyroControl.disable();
+                    mGyroControl = new GyroControl(MainActivity.this);
+                    if (AllStaticSettings.enableGyro) mGyroControl.enable();
+                }
+            });
         }
 
         private void updateRecordText() {

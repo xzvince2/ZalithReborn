@@ -26,6 +26,12 @@ class InfoLabel(activity: Activity) {
         visibility = View.GONE
     }
 
+    /** Picks up a changed size or opacity */
+    fun applyStyle() {
+        view.textSize = 11f * AllSettings.gameInfoSize.getValue() / 100f
+        view.alpha = AllSettings.gameInfoTextOpacity.getValue() / 100f
+    }
+
     init {
         activity.addContentView(view, FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.START

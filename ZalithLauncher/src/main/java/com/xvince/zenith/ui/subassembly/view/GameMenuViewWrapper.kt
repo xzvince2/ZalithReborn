@@ -88,6 +88,7 @@ class GameMenuViewWrapper @JvmOverloads constructor(
 
     fun refreshSettingsState() {
         refreshState()
+        infoLabel?.applyStyle()
         thinkForVisibility()
     }
 
