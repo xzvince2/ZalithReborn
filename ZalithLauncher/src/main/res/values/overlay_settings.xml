@@ -59,4 +59,6 @@
     <string name="record_quality">Quality</string>
     <string name="record_audio_game_short">Game</string>
     <string name="record_audio_mic_short">Game + mic</string>
+    <string name="control_tab_add">Add controls</string>
+    <string name="control_tab_file">Layout file</string>
 </resources>

@@ -4,266 +4,46 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
+    android:orientation="horizontal"
     android:background="@drawable/background_menu_panel"
-    android:padding="@dimen/_14sdp"
+    android:padding="@dimen/_10sdp"
     tools:ignore="UseSwitchCompatOrMaterialXml">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        style="@style/TextAppearance.Material3.TitleMedium"
-        android:text="@string/option_edit_controls"/>
+    <ScrollView android:layout_width="wrap_content" android:layout_height="match_parent" android:scrollbars="none">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical"><ImageButton android:id="@+id/rail_add" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_add" app:tint="@color/black_or_white" android:contentDescription="@string/control_tab_add"/><ImageButton android:id="@+id/rail_file" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_file" app:tint="@color/black_or_white" android:contentDescription="@string/control_tab_file"/><ImageButton android:id="@+id/rail_snap" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginBottom="@dimen/_4sdp" android:background="@drawable/background_menu_tab" android:padding="@dimen/_7sdp" android:scaleType="fitCenter" android:src="@drawable/ic_tab_snap" app:tint="@color/black_or_white" android:contentDescription="@string/controls_settings_button_snapping"/></LinearLayout>
+    </ScrollView>
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_8sdp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/_8sdp" android:orientation="vertical">
 
-        <com.xvince.zenith.ui.layout.SegmentedLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+        <TextView android:id="@+id/tab_title" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/TextAppearance.Material3.TitleMedium" android:text="@string/control_tab_add"/>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textStyle="bold"
-                android:textColor="@color/background_menu_element"
-                android:text="@string/option_edit_controls"/>
-            <com.xvince.zenith.ui.view.AnimTextView
-                android:textStyle="bold"
-                android:textSize="@dimen/_13ssp"
-                android:id="@+id/add_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@android:color/transparent"
-                android:text="@string/customctrl_addbutton"
-                android:paddingVertical="@dimen/_17sdp"
-                android:paddingHorizontal="@dimen/_16sdp"
-                app:ripple_for_text="true"/>
+        <ScrollView android:id="@+id/tab_scroll" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/_8sdp">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_add"><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/add_button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/customctrl_addbutton" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/add_drawer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/customctrl_addbutton_drawer" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/add_joystick" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/customctrl_addbutton_joystick" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/></com.xvince.zenith.ui.layout.SegmentedLayout>
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_file" android:visibility="gone"><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/load" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/generic_load" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/save" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/generic_save" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/save_and_exit" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/global_save_and_exit" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/save_and_export" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/customctrl_export" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/select_default" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/customctrl_selectdefault" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/><com.xvince.zenith.ui.view.AnimTextView android:textStyle="bold" android:textSize="@dimen/_13ssp" android:id="@+id/exit" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:text="@string/customctrl_editor_exit" android:paddingVertical="@dimen/_17sdp" android:paddingHorizontal="@dimen/_16sdp" app:ripple_for_text="true"/></com.xvince.zenith.ui.layout.SegmentedLayout>
+<com.xvince.zenith.ui.layout.SegmentedLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/tab_snap" android:visibility="gone"><com.xvince.zenith.ui.layout.AnimRelativeLayout android:minHeight="@dimen/_50sdp" android:id="@+id/snapping_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:background="@android:color/transparent" android:padding="@dimen/_14sdp" app:ripple_for_relative="true">
 
-            <com.xvince.zenith.ui.view.AnimTextView
-                android:textStyle="bold"
-                android:textSize="@dimen/_13ssp"
-                android:id="@+id/add_drawer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@android:color/transparent"
-                android:text="@string/customctrl_addbutton_drawer"
-                android:paddingVertical="@dimen/_17sdp"
-                android:paddingHorizontal="@dimen/_16sdp"
-                app:ripple_for_text="true"/>
+                <TextView android:textSize="@dimen/_13ssp" android:id="@+id/snapping_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginEnd="@dimen/_8sdp" android:layout_toStartOf="@+id/snapping" android:text="@string/controls_settings_button_snapping" android:textColor="@color/black_or_white"/>
 
-            <com.xvince.zenith.ui.view.AnimTextView
-                android:textStyle="bold"
-                android:textSize="@dimen/_13ssp"
-                android:id="@+id/add_joystick"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@android:color/transparent"
-                android:text="@string/customctrl_addbutton_joystick"
-                android:paddingVertical="@dimen/_17sdp"
-                android:paddingHorizontal="@dimen/_16sdp"
-                app:ripple_for_text="true"/>
+                <Switch android:id="@+id/snapping" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true"/>
+            </com.xvince.zenith.ui.layout.AnimRelativeLayout><LinearLayout android:id="@+id/snapping_distance_layout" android:padding="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:orientation="vertical">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:textStyle="bold"
-                android:textColor="@color/background_menu_element"
-                android:text="@string/generic_save"/>
-            <com.xvince.zenith.ui.view.AnimTextView
-                android:textStyle="bold"
-                android:textSize="@dimen/_13ssp"
-                android:id="@+id/load"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@android:color/transparent"
-                android:text="@string/generic_load"
-                android:paddingVertical="@dimen/_17sdp"
-                android:paddingHorizontal="@dimen/_16sdp"
-                app:ripple_for_text="true"/>
+                <TextView android:textSize="@dimen/_13ssp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/controls_settings_button_snapping_distance"/>
 
-            <com.xvince.zenith.ui.view.AnimTextView
-                android:textStyle="bold"
-                android:textSize="@dimen/_13ssp"
-                android:id="@+id/save"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@android:color/transparent"
-                android:text="@string/generic_save"
-                android:paddingVertical="@dimen/_17sdp"
-                android:paddingHorizontal="@dimen/_16sdp"
-                app:ripple_for_text="true"/>
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
 
-            <com.xvince.zenith.ui.view.AnimTextView
-                android:textStyle="bold"
-                android:textSize="@dimen/_13ssp"
-                android:id="@+id/save_and_exit"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@android:color/transparent"
-                android:text="@string/global_save_and_exit"
-                android:paddingVertical="@dimen/_17sdp"
-                android:paddingHorizontal="@dimen/_16sdp"
-                app:ripple_for_text="true"/>
+                    <TextView android:id="@+id/snapping_distance_remove" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_8sdp" android:layout_marginEnd="@dimen/_4sdp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:gravity="center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="-" android:textSize="@dimen/_16sdp" tools:ignore="HardcodedText"/>
 
-            <com.xvince.zenith.ui.view.AnimTextView
-                android:textStyle="bold"
-                android:textSize="@dimen/_13ssp"
-                android:id="@+id/save_and_export"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@android:color/transparent"
-                android:text="@string/customctrl_export"
-                android:paddingVertical="@dimen/_17sdp"
-                android:paddingHorizontal="@dimen/_16sdp"
-                app:ripple_for_text="true"/>
+                    <SeekBar android:id="@+id/snapping_distance" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:layout_centerVertical="true" android:layout_toEndOf="@id/snapping_distance_remove" android:layout_toStartOf="@id/snapping_distance_add" android:max="30"/>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:textStyle="bold"
-                android:textColor="@color/background_menu_element"
-                android:text="@string/pedit_control"/>
-            <com.xvince.zenith.ui.layout.AnimRelativeLayout
-                android:minHeight="@dimen/_50sdp"
-                android:id="@+id/snapping_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@android:color/transparent"
-                android:padding="@dimen/_14sdp"
-                app:ripple_for_relative="true">
+                    <TextView android:id="@+id/snapping_distance_add" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_4sdp" android:layout_centerVertical="true" android:layout_toStartOf="@id/snapping_distance_value" android:gravity="center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless" android:text="+" android:textSize="@dimen/_16sdp" tools:ignore="HardcodedText"/>
 
-                <TextView
-                android:textSize="@dimen/_13ssp"
-                    android:id="@+id/snapping_title"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_alignParentStart="true"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:layout_toStartOf="@+id/snapping"
-                    android:text="@string/controls_settings_button_snapping"
-                    android:textColor="@color/black_or_white" />
-
-                <Switch
-                    android:id="@+id/snapping"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
-            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
-
-            <LinearLayout
-                android:id="@+id/snapping_distance_layout"
-                android:padding="@dimen/_14sdp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:orientation="vertical">
-
-                <TextView
-                android:textSize="@dimen/_13ssp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/controls_settings_button_snapping_distance"/>
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <TextView
-                        android:id="@+id/snapping_distance_remove"
-                        android:layout_width="@dimen/_16sdp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_8sdp"
-                        android:layout_marginEnd="@dimen/_4sdp"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:gravity="center_horizontal"
-                        android:background="?android:attr/selectableItemBackgroundBorderless"
-                        android:text="-"
-                        android:textSize="@dimen/_16sdp"
-                        tools:ignore="HardcodedText" />
-
-                    <SeekBar
-                        android:id="@+id/snapping_distance"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_8sdp"
-                        android:layout_centerVertical="true"
-                        android:layout_toEndOf="@id/snapping_distance_remove"
-                        android:layout_toStartOf="@id/snapping_distance_add"
-                        android:max="30"/>
-
-                    <TextView
-                        android:id="@+id/snapping_distance_add"
-                        android:layout_width="@dimen/_16sdp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/_4sdp"
-                        android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/snapping_distance_value"
-                        android:gravity="center_horizontal"
-                        android:background="?android:attr/selectableItemBackgroundBorderless"
-                        android:text="+"
-                        android:textSize="@dimen/_16sdp"
-                        tools:ignore="HardcodedText" />
-
-                    <TextView
-                android:textSize="@dimen/_13ssp"
-                        android:id="@+id/snapping_distance_value"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/_8sdp"
-                        android:layout_centerVertical="true"
-                        android:layout_alignParentEnd="true"
-                        android:background="@drawable/background_text"
-                        tools:text="0"/>
+                    <TextView android:textSize="@dimen/_13ssp" android:id="@+id/snapping_distance_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_8sdp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:background="@drawable/background_text" tools:text="0"/>
 
                 </RelativeLayout>
 
-            </LinearLayout>
-
-            <com.xvince.zenith.ui.view.AnimTextView
-                android:textStyle="bold"
-                android:textSize="@dimen/_13ssp"
-                android:id="@+id/select_default"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@android:color/transparent"
-                android:text="@string/customctrl_selectdefault"
-                android:paddingVertical="@dimen/_17sdp"
-                android:paddingHorizontal="@dimen/_16sdp"
-                app:ripple_for_text="true"/>
-
-            <com.xvince.zenith.ui.view.AnimTextView
-                android:textStyle="bold"
-                android:textSize="@dimen/_13ssp"
-                android:id="@+id/exit"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@android:color/transparent"
-                android:text="@string/customctrl_editor_exit"
-                android:paddingVertical="@dimen/_17sdp"
-                android:paddingHorizontal="@dimen/_16sdp"
-                app:ripple_for_text="true"/>
-
-        </com.xvince.zenith.ui.layout.SegmentedLayout>
-
-    </ScrollView>
-
+            </LinearLayout></com.xvince.zenith.ui.layout.SegmentedLayout>
+            </FrameLayout>
+        </ScrollView>
+    </LinearLayout>
 </LinearLayout>

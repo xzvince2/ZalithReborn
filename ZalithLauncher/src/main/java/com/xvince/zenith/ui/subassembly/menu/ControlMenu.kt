@@ -26,6 +26,22 @@ class ControlMenu(
     init {
         val listener = this
         binding.apply {
+            val tabs = listOf(
+                Triple(railAdd, tabAdd, R.string.control_tab_add),
+                Triple(railFile, tabFile, R.string.control_tab_file),
+                Triple(railSnap, tabSnap, R.string.controls_settings_button_snapping)
+            )
+            fun select(index: Int) {
+                tabs.forEachIndexed { i, (button, page, title) ->
+                    button.isSelected = i == index
+                    page.visibility = if (i == index) View.VISIBLE else View.GONE
+                    if (i == index) tabTitle.setText(title)
+                }
+                tabScroll.scrollTo(0, 0)
+            }
+            tabs.forEachIndexed { i, tab -> tab.first.setOnClickListener { select(i) } }
+            select(0)
+
             snapping.isChecked = AllSettings.buttonSnapping.getValue()
 
             MenuUtils.initSeekBarValue(snappingDistance, AllSettings.buttonSnappingDistance.getValue(), snappingDistanceValue, "dp")
