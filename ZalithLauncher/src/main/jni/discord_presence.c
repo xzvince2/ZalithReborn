@@ -41,6 +41,7 @@ Java_com_xvince_zenith_feature_discord_DiscordPresence_nativeUpdate(JNIEnv *env,
     Discord_Activity activity;
     Discord_Activity_Init(&activity);
     Discord_Activity_SetType(&activity, Discord_ActivityTypes_Playing);
+    Discord_Activity_SetName(&activity, wrap("Zenith Launcher"));
     Discord_Activity_SetDetails(&activity, &details_value);
     Discord_Activity_SetState(&activity, &state_value);
     Discord_Activity_SetTimestamps(&activity, &timestamps);
