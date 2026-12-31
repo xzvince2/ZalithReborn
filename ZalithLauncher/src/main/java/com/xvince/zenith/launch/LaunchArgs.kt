@@ -44,7 +44,11 @@ class LaunchArgs(
             argsList.add("-Dorg.lwjgl.spvc.libname=spirv-cross-c-shared")
             argsList.add("-Dorg.lwjgl.freetype.libname=$natives/libfreetype.so")
             classPath
-        } else Tools.getLWJGL3ClassPath()
+        } else {
+            //26.2 loads SPIRV-Cross on startup, ours has a different file name than LWJGL expects
+            argsList.add("-Dorg.lwjgl.spvc.libname=spirv-cross-c-shared")
+            Tools.getLWJGL3ClassPath()
+        }
         argsList.add("-cp")
         argsList.add("$lwjglClassPath:$launchClassPath")
 
