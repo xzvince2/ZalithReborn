@@ -209,6 +209,7 @@ EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
     // The renderer to go back to when the game gives up on Vulkan and asks for OpenGL (26.2+)
     static int opengl_renderer = RENDERER_VULKAN;
     if (hint != GLFW_CLIENT_API) return;
+    printf("EGLBridge: client API hint 0x%x, renderer %d\n", value, pojav_environ->config_renderer);
     switch (value) {
         case GLFW_NO_API:
             if (pojav_environ->config_renderer != RENDERER_VULKAN)
@@ -231,6 +232,12 @@ EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
 
 EXTERNAL_API void pojavSwapBuffers() {
     calculateFPS();
+
+    static int logged;
+    if (!logged) {
+        logged = 1;
+        printf("EGLBridge: first swap call, renderer %d\n", pojav_environ->config_renderer);
+    }
 
     if (pojav_environ->config_renderer == RENDERER_VK_ZINK
      || pojav_environ->config_renderer == RENDERER_GL4ES)
