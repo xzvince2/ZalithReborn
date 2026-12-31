@@ -1,5 +1,6 @@
 package net.kdt.pojavlaunch;
 
+import net.kdt.pojavlaunch.customcontrols.gamepad.Gamepad;
 import com.xvince.zenith.ui.dialog.EditTextDialog;
 import com.xvince.zenith.ui.dialog.SelectOptionDialog;
 import android.widget.EditText;
@@ -560,15 +561,20 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             }
             return super.dispatchKeyEvent(event);
         }
+        //Without the floating button, Back is how the game menu opens. Checked before the game,
+        //which would take it as Esc. A mouse sends Back for its right button, leave that alone
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && !AllSettings.getGameMenuFloating().getValue()
+                && !binding.mainTouchCharInput.isEnabled()
+                && !event.isFromSource(InputDevice.SOURCE_MOUSE)
+                && !event.isFromSource(InputDevice.SOURCE_MOUSE_RELATIVE)
+                && !Gamepad.isGamepadEvent(event)) {
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) onClickedMenu();
+            return true;
+        }
         boolean handleEvent;
         if(!(handleEvent = binding.mainGameRenderView.processKeyEvent(event))) {
             if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && !binding.mainTouchCharInput.isEnabled()) {
                 if(event.getAction() != KeyEvent.ACTION_UP) return true; // We eat it anyway
-                //Without the floating button, Back is how the game menu opens
-                if(!AllSettings.getGameMenuFloating().getValue()) {
-                    onClickedMenu();
-                    return true;
-                }
                 sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_ESCAPE);
                 return true;
             }
