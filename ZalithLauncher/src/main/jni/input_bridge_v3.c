@@ -38,6 +38,8 @@
 static void registerFunctions(JNIEnv *env);
 
 static jmethodID method_notifyLauncher;
+/* Only set for the LWJGL 3.4.1 GLFW class, which takes the size separately */
+static jmethodID method_internalChangeMonitorSize;
 static jmethodID method_onCursorShapeChanged;
 
 jint JNI_OnLoad(JavaVM* vm, __attribute__((unused)) void* reserved) {
@@ -60,7 +62,13 @@ jint JNI_OnLoad(JavaVM* vm, __attribute__((unused)) void* reserved) {
         if (getenv("ZL_SDL") == NULL) {
             pojav_environ->vmGlfwClass = (*pojav_environ->runtimeJNIEnvPtr_JRE)->NewGlobalRef(pojav_environ->runtimeJNIEnvPtr_JRE, (*pojav_environ->runtimeJNIEnvPtr_JRE)->FindClass(pojav_environ->runtimeJNIEnvPtr_JRE, "org/lwjgl/glfw/GLFW"));
             pojav_environ->method_glftSetWindowAttrib = (*pojav_environ->runtimeJNIEnvPtr_JRE)->GetStaticMethodID(pojav_environ->runtimeJNIEnvPtr_JRE, pojav_environ->vmGlfwClass, "glfwSetWindowAttrib", "(JII)V");
-            pojav_environ->method_internalWindowSizeChanged = (*pojav_environ->runtimeJNIEnvPtr_JRE)->GetStaticMethodID(pojav_environ->runtimeJNIEnvPtr_JRE, pojav_environ->vmGlfwClass, "internalWindowSizeChanged", "(JII)V");
+            JNIEnv *jre = pojav_environ->runtimeJNIEnvPtr_JRE;
+            pojav_environ->method_internalWindowSizeChanged = (*jre)->GetStaticMethodID(jre, pojav_environ->vmGlfwClass, "internalWindowSizeChanged", "(JII)V");
+            if (pojav_environ->method_internalWindowSizeChanged == NULL) {
+                (*jre)->ExceptionClear(jre);
+                pojav_environ->method_internalWindowSizeChanged = (*jre)->GetStaticMethodID(jre, pojav_environ->vmGlfwClass, "internalWindowSizeChanged", "(J)V");
+                method_internalChangeMonitorSize = (*jre)->GetStaticMethodID(jre, pojav_environ->vmGlfwClass, "internalChangeMonitorSize", "(II)V");
+            }
             jfieldID field_keyDownBuffer = (*pojav_environ->runtimeJNIEnvPtr_JRE)->GetStaticFieldID(pojav_environ->runtimeJNIEnvPtr_JRE, pojav_environ->vmGlfwClass, "keyDownBuffer", "Ljava/nio/ByteBuffer;");
             jobject keyDownBufferJ = (*pojav_environ->runtimeJNIEnvPtr_JRE)->GetStaticObjectField(pojav_environ->runtimeJNIEnvPtr_JRE, pojav_environ->vmGlfwClass, field_keyDownBuffer);
             pojav_environ->keyDownBuffer = (*pojav_environ->runtimeJNIEnvPtr_JRE)->GetDirectBufferAddress(pojav_environ->runtimeJNIEnvPtr_JRE, keyDownBufferJ);
@@ -104,7 +112,13 @@ ADD_CALLBACK_WWIN(WindowSize)
 #undef ADD_CALLBACK_WWIN
 
 void handleFramebufferSizeJava(long window, int w, int h) {
-    (*pojav_environ->runtimeJNIEnvPtr_JRE)->CallStaticVoidMethod(pojav_environ->runtimeJNIEnvPtr_JRE, pojav_environ->vmGlfwClass, pojav_environ->method_internalWindowSizeChanged, (long)window, w, h);
+    JNIEnv *env = pojav_environ->runtimeJNIEnvPtr_JRE;
+    if (method_internalChangeMonitorSize != NULL) {
+        (*env)->CallStaticVoidMethod(env, pojav_environ->vmGlfwClass, method_internalChangeMonitorSize, w, h);
+        (*env)->CallStaticVoidMethod(env, pojav_environ->vmGlfwClass, pojav_environ->method_internalWindowSizeChanged, (jlong) window);
+    } else {
+        (*env)->CallStaticVoidMethod(env, pojav_environ->vmGlfwClass, pojav_environ->method_internalWindowSizeChanged, (jlong) window, w, h);
+    }
 }
 
 void pojavPumpEvents(void* window) {
