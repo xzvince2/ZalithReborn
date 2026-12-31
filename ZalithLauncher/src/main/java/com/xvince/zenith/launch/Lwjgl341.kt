@@ -33,6 +33,7 @@ object Lwjgl341 {
 
     /** Unpacks the component and returns its classpath */
     fun prepare(version: JMinecraftVersionList.Version): String {
+        Os.setenv("ZL_LWJGL341", "1", true)
         if (usesSdl(version)) Os.setenv("ZL_SDL", "1", true)
         val abi = when (Architecture.getDeviceArchitecture()) {
             Architecture.ARCH_ARM -> "armeabi-v7a"
