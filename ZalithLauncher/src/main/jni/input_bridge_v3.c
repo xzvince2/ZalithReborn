@@ -10,6 +10,7 @@
  * - Implements glfwSetCursorPos() to handle grab camera pos correctly.
  */
  
+#include <unistd.h>
 #include <android/native_window.h>
 #include <assert.h>
 #include <dlfcn.h>
@@ -617,4 +618,26 @@ Java_org_lwjgl_glfw_CallbackBridge_nativeSetCursorShape(__attribute__((unused)) 
     if (attached) (*pojav_environ->dalvikJavaVMPtr)->AttachCurrentThread(pojav_environ->dalvikJavaVMPtr, &dalvikEnv, NULL);
     (*dalvikEnv)->CallStaticVoidMethod(dalvikEnv, pojav_environ->bridgeClazz, method_onCursorShapeChanged, shape);
     if (attached) (*pojav_environ->dalvikJavaVMPtr)->DetachCurrentThread(pojav_environ->dalvikJavaVMPtr);
+}
+
+/* Natives of the LWJGL 3.4.1 GLFW classes (26.2). Waits may wake up early, so a short sleep will do */
+JNIEXPORT void JNICALL Java_org_lwjgl_glfw_GLFW_gwResetEventWait(JNIEnv *env, jclass clazz) {}
+
+JNIEXPORT void JNICALL Java_org_lwjgl_glfw_GLFW_gwStopEventWait(JNIEnv *env, jclass clazz) {}
+
+JNIEXPORT jint JNICALL Java_org_lwjgl_glfw_GLFW_gwPostEmptyEvent(JNIEnv *env, jclass clazz) {
+    return 0;
+}
+
+JNIEXPORT jint JNICALL Java_org_lwjgl_glfw_GLFW_gwWaitEvents(JNIEnv *env, jclass clazz,
+                                                             jdouble seconds, jboolean timed) {
+    double wait = timed && seconds < 0.005 ? seconds : 0.005;
+    if (wait > 0) usleep((useconds_t) (wait * 1000000));
+    return 0;
+}
+
+/* No controller state is shared with these classes, they read an idle one */
+JNIEXPORT jlong JNICALL Java_org_lwjgl_glfw_GLFW_internalGetGamepadDataPointer(JNIEnv *env, jclass clazz) {
+    static char idle_state[256];
+    return (jlong) (intptr_t) idle_state;
 }

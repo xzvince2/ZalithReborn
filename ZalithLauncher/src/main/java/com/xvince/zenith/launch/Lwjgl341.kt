@@ -10,7 +10,7 @@ import net.kdt.pojavlaunch.Logger
 import net.kdt.pojavlaunch.utils.DownloadUtils
 import java.io.File
 
-/** LWJGL 3.4.1 component, used only by versions that need SDL (26.3+) */
+/** LWJGL 3.4.1 component, used by the versions built against it (26.2+) */
 object Lwjgl341 {
     private const val ASSETS = "app_runtime/lwjgl/3.4.1"
     private val dir get() = File(PathManager.DIR_CACHE, "lwjgl-3.4.1")
@@ -20,12 +20,20 @@ object Lwjgl341 {
     var isCleanroom = false
         private set
 
-    fun isRequired(version: JMinecraftVersionList.Version): Boolean =
+    fun isRequired(version: JMinecraftVersionList.Version): Boolean {
+        if (usesSdl(version)) return true
+        val names = version.libraries?.map { it.name } ?: return false
+        //26.2 still uses GLFW, but the bundled 3.3 classes can't serve its Vulkan libraries
+        return names.any { it.startsWith("org.lwjgl:lwjgl-spvc:") } &&
+                names.none { it.startsWith("org.lwjgl:lwjgl:3.3.") }
+    }
+
+    private fun usesSdl(version: JMinecraftVersionList.Version): Boolean =
         version.libraries?.any { it.name.startsWith("org.lwjgl:lwjgl-sdl:") } == true
 
     /** Unpacks the component and returns its classpath */
-    fun prepare(): String {
-        Os.setenv("ZL_SDL", "1", true)
+    fun prepare(version: JMinecraftVersionList.Version): String {
+        if (usesSdl(version)) Os.setenv("ZL_SDL", "1", true)
         val abi = when (Architecture.getDeviceArchitecture()) {
             Architecture.ARCH_ARM -> "armeabi-v7a"
             Architecture.ARCH_ARM64 -> "arm64-v8a"
