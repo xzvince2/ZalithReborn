@@ -206,14 +206,20 @@ EXTERNAL_API int pojavInit() {
 }
 
 EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
+    // The renderer to go back to when the game gives up on Vulkan and asks for OpenGL (26.2+)
+    static int opengl_renderer = RENDERER_VULKAN;
     if (hint != GLFW_CLIENT_API) return;
     switch (value) {
         case GLFW_NO_API:
+            if (pojav_environ->config_renderer != RENDERER_VULKAN)
+                opengl_renderer = pojav_environ->config_renderer;
             pojav_environ->config_renderer = RENDERER_VULKAN;
             /* Nothing to do: initialization is handled in Java-side */
             // pojavInitVulkan();
             break;
         case GLFW_OPENGL_API:
+            if (opengl_renderer != RENDERER_VULKAN)
+                pojav_environ->config_renderer = opengl_renderer;
             /* Nothing to do: initialization is called in pojavCreateContext */
             // pojavInitOpenGL();
             break;
