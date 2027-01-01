@@ -18,6 +18,7 @@
 
 package com.movtery.layer_controller.utils
 
+import kotlinx.serialization.encodeToString
 import androidx.compose.ui.graphics.Color
 import com.movtery.layer_controller.layout.ControlLayout
 import kotlinx.coroutines.Dispatchers
