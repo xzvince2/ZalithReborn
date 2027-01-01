@@ -96,11 +96,14 @@ android {
         }
         create("proguard") {
             initWith(getByName("debug"))
+            //The library modules only have debug and release
+            matchingFallbacks += "release"
             isMinifyEnabled = true
             isShrinkResources = true
         }
         create("proguardNoDebug") {
             initWith(getByName("proguard"))
+            matchingFallbacks += "release"
             isDebuggable = false
         }
         getByName("release") {
