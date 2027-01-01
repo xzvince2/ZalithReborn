@@ -53,6 +53,12 @@
 
         </net.kdt.pojavlaunch.customcontrols.ControlLayout>
 
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/main_zl2_controls"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
         <LinearLayout
             android:id="@+id/game_tip"
             android:layout_width="@dimen/_340sdp"

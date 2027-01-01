@@ -175,6 +175,8 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         getWindow().getDecorView().getViewTreeObserver().addOnGlobalLayoutListener(this);
     }
 
+    private com.xvince.zenith.feature.controls.Zl2Overlay mZl2Controls;
+
     protected void initLayout() {
         binding = ActivityGameBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -191,6 +193,9 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         keyboardDialog = new KeyboardDialog(this).setShowSpecialButtons(false);
 
         binding.mainControlLayout.setMenuListener(this);
+        mZl2Controls = new com.xvince.zenith.feature.controls.Zl2Overlay(
+                binding.mainZl2Controls, binding.mainControlLayout,
+                this::onClickedMenu, MainActivity::switchKeyboardState);
 
         binding.mainDrawerOptions.setScrimColor(Color.TRANSPARENT);
         binding.mainDrawerOptions.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
@@ -412,7 +417,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     private void loadControls() {
         try {
             // Load keys
-            binding.mainControlLayout.loadLayout(minecraftVersion.getControl());
+            loadControlFile(minecraftVersion.getControl());
         } catch(IOException e) {
             try {
                 Logging.w("MainActivity", "Unable to load the control file, loading the default now", e);
@@ -423,8 +428,23 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         } catch (Throwable th) {
             Tools.showError(this, th);
         }
-        mGameMenuWrapper.setVisibility(!binding.mainControlLayout.hasMenuButton());
+        mGameMenuWrapper.setVisibility(!hasMenuButton());
         binding.mainControlLayout.toggleControlVisible();
+    }
+
+    /** Loads a layout; ZalithLauncher 2 layouts are played by the overlay over an empty old layout. */
+    private void loadControlFile(String path) throws IOException {
+        mZl2Controls.hide();
+        binding.mainControlLayout.loadLayout(path);
+        java.io.File file = path == null ? null : new java.io.File(path);
+        if (file != null && file.exists() && mZl2Controls.show(file)) {
+            binding.mainControlLayout.loadLayout(new CustomControls());
+        }
+    }
+
+    private boolean hasMenuButton() {
+        return mZl2Controls.isActive() ? mZl2Controls.getHasMenuButton()
+                : binding.mainControlLayout.hasMenuButton();
     }
 
     @Override
@@ -695,8 +715,8 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             MainActivity.binding.mainControlLayout.loadLayout((CustomControls)null);
             MainActivity.binding.mainControlLayout.setModifiable(false);
             System.gc();
-            MainActivity.binding.mainControlLayout.loadLayout(minecraftVersion.getControl());
-            mGameMenuWrapper.setVisibility(!binding.mainControlLayout.hasMenuButton());
+            loadControlFile(minecraftVersion.getControl());
+            mGameMenuWrapper.setVisibility(!hasMenuButton());
         } catch (IOException e) {
             Tools.showError(this,e);
         }
@@ -864,13 +884,13 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 //A new button picks up its look and place
                 @Override public void refreshFloatingButton() {
                     mGameMenuWrapper.setVisibility(false);
-                    mGameMenuWrapper.setVisibility(!MainActivity.binding.mainControlLayout.hasMenuButton());
+                    mGameMenuWrapper.setVisibility(!hasMenuButton());
                     mGameMenuWrapper.refreshSettingsState();
                 }
 
                 @Override public void reloadControls() {
                     try {
-                        MainActivity.binding.mainControlLayout.loadLayout(PathManager.DIR_CTRLMAP_PATH
+                        loadControlFile(PathManager.DIR_CTRLMAP_PATH
                                 + "/" + MainActivity.binding.mainControlLayout.mLayoutFileName + ".json");
                     } catch (IOException e) {
                         Tools.showError(MainActivity.this, e);
@@ -971,9 +991,9 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         private void replacementCustomControls() {
             SelectControlsDialog dialog = new SelectControlsDialog(MainActivity.this, file -> {
                 try {
-                    MainActivity.binding.mainControlLayout.loadLayout(file.getAbsolutePath());
+                    loadControlFile(file.getAbsolutePath());
                     //刷新：是否隐藏菜单按钮
-                    mGameMenuWrapper.setVisibility(!MainActivity.binding.mainControlLayout.hasMenuButton());
+                    mGameMenuWrapper.setVisibility(!hasMenuButton());
                 } catch (IOException ignored) {}
             });
             dialog.setTitleText(R.string.replacement_customcontrol);
@@ -981,6 +1001,16 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         }
 
         private void openCustomControls() {
+            //The old editor works on the converted layout
+            if (mZl2Controls.isActive()) {
+                mZl2Controls.hide();
+                try {
+                    binding.mainControlLayout.loadLayout(PathManager.DIR_CTRLMAP_PATH
+                            + "/" + binding.mainControlLayout.mLayoutFileName + ".json");
+                } catch (IOException e) {
+                    Tools.showError(MainActivity.this, e);
+                }
+            }
             MainActivity.binding.mainControlLayout.setModifiable(true);
             MainActivity.binding.mainNavigationView.removeAllViews();
             MainActivity.binding.mainNavigationView.addView(mControlSettingsBinding.getRoot());
