@@ -1005,8 +1005,8 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             if (mZl2Controls.isActive()) {
                 mZl2Controls.hide();
                 try {
-                    binding.mainControlLayout.loadLayout(PathManager.DIR_CTRLMAP_PATH
-                            + "/" + binding.mainControlLayout.mLayoutFileName + ".json");
+                    MainActivity.binding.mainControlLayout.loadLayout(PathManager.DIR_CTRLMAP_PATH
+                            + "/" + MainActivity.binding.mainControlLayout.mLayoutFileName + ".json");
                 } catch (IOException e) {
                     Tools.showError(MainActivity.this, e);
                 }
