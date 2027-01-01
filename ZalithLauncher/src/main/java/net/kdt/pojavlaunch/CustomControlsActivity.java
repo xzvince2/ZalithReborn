@@ -30,6 +30,10 @@ public class CustomControlsActivity extends BaseActivity implements EditorExitab
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		parseBundle();
+		if (mControlPath != null && com.xvince.zenith.feature.controls.Zl2Overlay.isZl2(new java.io.File(mControlPath))) {
+			openZl2Editor(new java.io.File(mControlPath));
+			return;
+		}
 		binding = ActivityCustomControlsBinding.inflate(getLayoutInflater());
 		setContentView(binding.getRoot());
 
@@ -67,6 +71,10 @@ public class CustomControlsActivity extends BaseActivity implements EditorExitab
 				binding.customctrlControllayout.askToExit(CustomControlsActivity.this);
 			}
 		});
+	}
+
+	private void openZl2Editor(java.io.File file) {
+		com.xvince.zenith.feature.controls.Zl2EditorScreen.open(this, file);
 	}
 
 	private void parseBundle() {

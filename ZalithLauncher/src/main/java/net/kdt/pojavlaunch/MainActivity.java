@@ -588,7 +588,10 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 && !event.isFromSource(InputDevice.SOURCE_MOUSE)
                 && !event.isFromSource(InputDevice.SOURCE_MOUSE_RELATIVE)
                 && !Gamepad.isGamepadEvent(event)) {
-            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) onClickedMenu();
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
+                if (mZl2Controls.isEditing()) mZl2Controls.requestEditorExit();
+                else onClickedMenu();
+            }
             return true;
         }
         boolean handleEvent;
@@ -1001,15 +1004,19 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         }
 
         private void openCustomControls() {
-            //The old editor works on the converted layout
             if (mZl2Controls.isActive()) {
-                mZl2Controls.hide();
-                try {
-                    MainActivity.binding.mainControlLayout.loadLayout(PathManager.DIR_CTRLMAP_PATH
-                            + "/" + MainActivity.binding.mainControlLayout.mLayoutFileName + ".json");
-                } catch (IOException e) {
-                    Tools.showError(MainActivity.this, e);
-                }
+                mGameMenuWrapper.setVisibility(false);
+                MainActivity.binding.mainDrawerOptions.closeDrawers();
+                mZl2Controls.edit(() -> {
+                    try {
+                        loadControlFile(PathManager.DIR_CTRLMAP_PATH
+                                + "/" + MainActivity.binding.mainControlLayout.mLayoutFileName + ".json");
+                    } catch (IOException e) {
+                        Tools.showError(MainActivity.this, e);
+                    }
+                    mGameMenuWrapper.setVisibility(!hasMenuButton());
+                });
+                return;
             }
             MainActivity.binding.mainControlLayout.setModifiable(true);
             MainActivity.binding.mainNavigationView.removeAllViews();

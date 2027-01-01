@@ -39,6 +39,8 @@ class Zl2Overlay(
     private val toggleKeyboard: Runnable
 ) {
     private var layout by mutableStateOf<ObservableControlLayout?>(null)
+    private var editor by mutableStateOf<Zl2EditorState?>(null)
+    private var file: File? = null
     private var grabbing by mutableStateOf(CallbackBridge.isGrabbing())
 
     /** Pointers that a control owns, and pointers that may only move the camera */
@@ -57,10 +59,31 @@ class Zl2Overlay(
         private set
 
     val isActive: Boolean get() = layout != null
+    val isEditing: Boolean get() = editor != null
+
+    /** Opens the editor on the layout being played; [onExit] has to load it again */
+    fun edit(onExit: Runnable) {
+        val current = file ?: return
+        hide()
+        editor = Zl2EditorState(current) {
+            editor = null
+            view.visibility = android.view.View.GONE
+            onExit.run()
+        }
+        view.visibility = android.view.View.VISIBLE
+    }
+
+    fun requestEditorExit() {
+        editor?.requestExit()
+    }
 
     init {
         CallbackBridge.addGrabListener { grabbing = it }
         view.setContent {
+            editor?.let {
+                Zl2Editor(it)
+                return@setContent
+            }
             val current = layout ?: return@setContent
             val isGrabbing by rememberUpdatedState(grabbing)
             ControlBoxLayout(
@@ -93,9 +116,9 @@ class Zl2Overlay(
     fun show(file: File): Boolean {
         hide()
         return runCatching {
+            if (!isZl2(file)) return false
             val text = file.readText()
-            val json = JSONObject(text)
-            if (!json.has("layers") || !json.has("editorVersion")) return false
+            this.file = file
             layout = ObservableControlLayout(loadLayoutFromFile(file))
             hasMenuButton = text.contains("launcher.event.switch_menu")
             view.visibility = android.view.View.VISIBLE
@@ -242,8 +265,14 @@ class Zl2Overlay(
         }, if (inGame) 100 else 0)
     }
 
-    private companion object {
-        const val GLFW_KEY_T = 84
-        const val GLFW_KEY_ENTER = 257
+    companion object {
+        @JvmStatic
+        fun isZl2(file: File): Boolean = runCatching {
+            val json = JSONObject(file.readText())
+            json.has("layers") && json.has("editorVersion")
+        }.getOrDefault(false)
+
+        private const val GLFW_KEY_T = 84
+        private const val GLFW_KEY_ENTER = 257
     }
 }

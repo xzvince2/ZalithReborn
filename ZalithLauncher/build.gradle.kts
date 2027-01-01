@@ -243,6 +243,8 @@ dependencies {
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
 
     implementation("io.github.Rosemoe.sora-editor:editor:0.23.4")
     implementation("javax.annotation:javax.annotation-api:1.3.2")
