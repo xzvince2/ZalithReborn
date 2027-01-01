@@ -623,9 +623,19 @@ static void registerFunctions(JNIEnv *env) {
                             sizeof(critical_fcns)/sizeof(critical_fcns[0]));
 }
 
+// The LWJGL 3.4.1 GLFW class has no screen size of its own: until told, its windows are 0x0
+// and Minecraft 26.2 never shows a frame
+void sendMonitorSize(JNIEnv *env) {
+    int w = pojav_environ->savedWidth, h = pojav_environ->savedHeight;
+    if (method_internalChangeMonitorSize == NULL || pojav_environ->vmGlfwClass == NULL || w <= 0 || h <= 0) return;
+    printf("GLFW: monitor size %dx%d\n", w, h);
+    (*env)->CallStaticVoidMethod(env, pojav_environ->vmGlfwClass, method_internalChangeMonitorSize, w, h);
+}
+
 // Called by the LWJGL 3.4.1 GLFW class
 JNIEXPORT void JNICALL Java_org_lwjgl_glfw_GLFW_nativeInitializeGLFWNativeBridge(JNIEnv* env, jclass clazz) {
     if (getenv("ZL_SDL") == NULL && pojav_environ->vmGlfwClass == NULL) bindGlfwClass(env, clazz);
+    sendMonitorSize(env);
 }
 
 JNIEXPORT jboolean JNICALL Java_org_lwjgl_glfw_CallbackBridge_nativeNotifyLauncher(JNIEnv* env, __attribute__((unused)) jclass clazz, jint type, jintArray action) {

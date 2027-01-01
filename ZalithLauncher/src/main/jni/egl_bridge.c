@@ -12,6 +12,7 @@
 #include <EGL/egl.h>
 #include <GL/osmesa.h>
 #include "frame_watch.h"
+void sendMonitorSize(JNIEnv *env);
 #include "ctxbridges/egl_loader.h"
 #include "ctxbridges/osmesa_loader.h"
 #include "ctxbridges/renderer_config.h"
@@ -203,6 +204,8 @@ EXTERNAL_API int pojavInit() {
     pojav_environ->savedHeight = ANativeWindow_getHeight(pojav_environ->pojavWindow);
     ANativeWindow_setBuffersGeometry(pojav_environ->pojavWindow,pojav_environ->savedWidth,pojav_environ->savedHeight,AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM);
     pojavInitOpenGL();
+    // Again now that the window's size is known, before the game creates its own
+    if (pojav_environ->runtimeJNIEnvPtr_JRE != NULL) sendMonitorSize(pojav_environ->runtimeJNIEnvPtr_JRE);
     return 1;
 }
 
