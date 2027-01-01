@@ -17,3 +17,5 @@ dependencyResolutionManagement {
 rootProject.name = "Zenith Launcher"
 include(":jre_lwjgl3glfw")
 include(":ZalithLauncher")
+include(":LayerController")
+include(":InputMap")

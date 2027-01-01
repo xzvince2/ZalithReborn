@@ -102,6 +102,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      # Goes first while the new control system is being ported, its errors show quickly
+      - name: Compile the control modules
+        run: |
+          chmod +x gradlew
+          ./gradlew LayerController:compileDebugKotlin
+
       - name: Build JRE JAR files
         run: |
           chmod +x gradlew
