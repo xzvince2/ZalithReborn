@@ -130,19 +130,6 @@ void handleFramebufferSizeJava(long window, int w, int h) {
 }
 
 void pojavPumpEvents(void* window) {
-    // Like ZalithLauncher2, tell LWJGL 3.4.1 games (26.2) the size once they are polling:
-    // anything sent earlier arrived before their callbacks were registered
-    static bool sizeAnnounced;
-    if (!sizeAnnounced && method_internalChangeMonitorSize != NULL && pojav_environ->vmGlfwClass != NULL
-        && pojav_environ->showingWindow != 0 && pojav_environ->GLFW_invoke_FramebufferSize != NULL) {
-        sizeAnnounced = true;
-        int w = pojav_environ->savedWidth, h = pojav_environ->savedHeight;
-        printf("GLFW: announcing window size %dx%d\n", w, h);
-        handleFramebufferSizeJava(pojav_environ->showingWindow, w, h);
-        pojav_environ->GLFW_invoke_FramebufferSize(window, w, h);
-        if (pojav_environ->GLFW_invoke_WindowSize) pojav_environ->GLFW_invoke_WindowSize(window, w, h);
-    }
-
     if(pojav_environ->shouldUpdateMouse) {
         pojav_environ->GLFW_invoke_CursorPos(window, floor(pojav_environ->cursorX),
                                              floor(pojav_environ->cursorY));
@@ -472,7 +459,6 @@ void noncritical_send_mouse_button(__attribute__((unused)) JNIEnv* env, __attrib
 }
 
 void critical_send_screen_size(jint width, jint height) {
-    printf("GLFW: screen size %dx%d\n", width, height);
     // A zero size makes Minecraft 26.2+ think it is minimized and stop showing frames
     if (width <= 0 || height <= 0) return;
     pojav_environ->savedWidth = width;

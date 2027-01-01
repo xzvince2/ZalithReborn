@@ -200,6 +200,32 @@ public class ControlButton extends TextView implements ControlInterface {
         }
     }
 
+    /* Scroll buttons: one notch on press, then repeating for as long as they are held or toggled */
+    private static final long SCROLL_REPEAT_DELAY = 350;
+    private static final long SCROLL_REPEAT_INTERVAL = 80;
+    private int mScrollDirection;
+    private final Runnable mScrollRepeat = new Runnable() {
+        @Override
+        public void run() {
+            CallbackBridge.sendScroll(0, mScrollDirection);
+            postDelayed(this, SCROLL_REPEAT_INTERVAL);
+        }
+    };
+
+    private void scroll(int direction, boolean isDown){
+        removeCallbacks(mScrollRepeat);
+        if (!isDown) return;
+        mScrollDirection = direction;
+        CallbackBridge.sendScroll(0, direction);
+        postDelayed(mScrollRepeat, SCROLL_REPEAT_DELAY);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        removeCallbacks(mScrollRepeat);
+        super.onDetachedFromWindow();
+    }
+
     private void sendSpecialKey(int keycode, boolean isDown){
         switch (keycode) {
             case ControlData.SPECIALBTN_KEYBOARD:
@@ -227,11 +253,11 @@ public class ControlButton extends TextView implements ControlInterface {
                 break;
 
             case ControlData.SPECIALBTN_SCROLLDOWN:
-                if (!isDown) CallbackBridge.sendScroll(0, 1d);
+                scroll(-1, isDown);
                 break;
 
             case ControlData.SPECIALBTN_SCROLLUP:
-                if (!isDown) CallbackBridge.sendScroll(0, -1d);
+                scroll(1, isDown);
                 break;
             case ControlData.SPECIALBTN_MENU:
                 mControlLayout.notifyAppMenu();

@@ -11,7 +11,6 @@
 
 #include <EGL/egl.h>
 #include <GL/osmesa.h>
-#include "frame_watch.h"
 void sendMonitorSize(JNIEnv *env);
 #include "ctxbridges/egl_loader.h"
 #include "ctxbridges/osmesa_loader.h"
@@ -213,7 +212,6 @@ EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
     // The renderer to go back to when the game gives up on Vulkan and asks for OpenGL (26.2+)
     static int opengl_renderer = RENDERER_VULKAN;
     if (hint != GLFW_CLIENT_API) return;
-    printf("EGLBridge: client API hint 0x%x, renderer %d\n", value, pojav_environ->config_renderer);
     switch (value) {
         case GLFW_NO_API:
             if (pojav_environ->config_renderer != RENDERER_VULKAN)
@@ -235,14 +233,7 @@ EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
 }
 
 EXTERNAL_API void pojavSwapBuffers() {
-    frame_watch_swapped();
     calculateFPS();
-
-    static int logged;
-    if (!logged) {
-        logged = 1;
-        printf("EGLBridge: first swap call, renderer %d\n", pojav_environ->config_renderer);
-    }
 
     if (pojav_environ->config_renderer == RENDERER_VK_ZINK
      || pojav_environ->config_renderer == RENDERER_GL4ES)
@@ -260,7 +251,6 @@ EXTERNAL_API void pojavSwapBuffers() {
 void bigcore_apply_render_affinity(void);
 
 EXTERNAL_API void pojavMakeCurrent(void* window) {
-    if (window != NULL) frame_watch_start();
     bigcore_apply_render_affinity();
     if (pojav_environ->config_renderer == RENDERER_VK_ZINK
      || pojav_environ->config_renderer == RENDERER_GL4ES)
@@ -326,7 +316,6 @@ Java_org_lwjgl_vulkan_VK_getVulkanDriverHandle(ABI_COMPAT JNIEnv *env, ABI_COMPA
 }
 
 EXTERNAL_API void pojavSwapInterval(int interval) {
-    printf("EGLBridge: swap interval %d\n", interval);
     if (pojav_environ->config_renderer == RENDERER_VK_ZINK
      || pojav_environ->config_renderer == RENDERER_GL4ES)
     {

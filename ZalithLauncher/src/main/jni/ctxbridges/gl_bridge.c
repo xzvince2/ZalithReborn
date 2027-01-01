@@ -136,8 +136,6 @@ void gl_swap_surface(gl_render_window_t* bundle) {
         ANativeWindow_acquire(bundle->nativeSurface);
         ANativeWindow_setBuffersGeometry(bundle->nativeSurface, 0, 0, bundle->format);
         bundle->surface = eglCreateWindowSurface_p(g_EglDisplay, bundle->config, bundle->nativeSurface, NULL);
-        printf("EGLBridge: window surface %p on window %p (%dx%d)\n", bundle->surface, bundle->nativeSurface,
-               ANativeWindow_getWidth(bundle->nativeSurface), ANativeWindow_getHeight(bundle->nativeSurface));
         if (bundle->surface == EGL_NO_SURFACE)
             printf("EGLBridge: eglCreateWindowSurface failed: %04x\n", eglGetError_p());
     } else {
@@ -174,12 +172,6 @@ void gl_make_current(gl_render_window_t* bundle) {
     if (eglMakeCurrent_p(g_EglDisplay, bundle->surface, bundle->surface, bundle->context))
     {
         currentBundle = bundle;
-        static int logged;
-        if (logged < 8) {
-            logged++;
-            printf("EGLBridge: made current %p, main %p, surface %p\n", bundle,
-                   pojav_environ->mainWindowBundle, bundle->surface);
-        }
     } else {
         if (hasSetMainWindow)
         {
@@ -195,9 +187,6 @@ void gl_make_current(gl_render_window_t* bundle) {
 }
 
 void gl_swap_buffers() {
-    static unsigned long swaps;
-    // The first frame, then every 600th
-    bool logSwap = swaps++ % 600 == 0;
     if (currentBundle->state == STATE_RENDERER_NEW_WINDOW)
     {
         eglMakeCurrent_p(g_EglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
@@ -213,9 +202,6 @@ void gl_swap_buffers() {
     {
         EGLBoolean swapped = eglSwapBuffers_p(g_EglDisplay, currentBundle->surface);
         EGLint error = swapped ? EGL_SUCCESS : eglGetError_p();
-        if (logSwap)
-            printf("EGLBridge: swap %lu on surface %p, result %d, error %04x\n",
-                   swaps, currentBundle->surface, swapped, error);
         if (error == EGL_BAD_SURFACE)
         {
             eglMakeCurrent_p(g_EglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
@@ -224,7 +210,7 @@ void gl_swap_buffers() {
             eglMakeCurrent_p(g_EglDisplay, currentBundle->surface, currentBundle->surface, currentBundle->context);
             __android_log_print(ANDROID_LOG_INFO, g_LogTag, "The window has died, awaiting window change");
         }
-    } else if (logSwap) printf("EGLBridge: swap %lu skipped, no surface\n", swaps);
+    }
 
 }
 
