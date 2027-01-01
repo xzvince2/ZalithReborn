@@ -55,9 +55,8 @@ public class LayoutConverter {
 
     private static CustomControls loadAndConvertIfNecessary(Context ctx, JSONObject layoutJobj, String jsonLayoutData, String jsonPath, boolean showError) throws Exception {
         if (Zl2LayoutConverter.isZl2(layoutJobj)) {
-            CustomControls layout = Zl2LayoutConverter.convert(layoutJobj);
-            if (jsonPath != null) layout.save(jsonPath);
-            return layout;
+            //Converted in memory only: the file stays as it is for the ZL2 player and editor
+            return Zl2LayoutConverter.convert(layoutJobj);
         }
         if (!layoutJobj.has("version")) { //v1 layout
             CustomControls layout = LayoutConverter.convertV1Layout(layoutJobj);

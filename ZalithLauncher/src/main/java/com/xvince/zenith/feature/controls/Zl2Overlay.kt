@@ -125,6 +125,9 @@ class Zl2Overlay(
             true
         }.getOrElse {
             android.util.Log.w("Zl2Overlay", "Could not load ${file.name}", it)
+            android.widget.Toast.makeText(
+                view.context, "Could not load this ZL2 layout: ${it.message}", android.widget.Toast.LENGTH_LONG
+            ).show()
             false
         }
     }
