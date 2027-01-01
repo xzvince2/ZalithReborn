@@ -98,7 +98,7 @@ class Zl2Overlay(
             if (!json.has("layers") || !json.has("editorVersion")) return false
             layout = ObservableControlLayout(loadLayoutFromFile(file))
             hasMenuButton = text.contains("launcher.event.switch_menu")
-            view.visibility = ComposeView.VISIBLE
+            view.visibility = android.view.View.VISIBLE
             true
         }.getOrElse {
             android.util.Log.w("Zl2Overlay", "Could not load ${file.name}", it)
@@ -114,7 +114,7 @@ class Zl2Overlay(
         moveOnly.clear()
         layout = null
         hasMenuButton = false
-        view.visibility = ComposeView.GONE
+        view.visibility = android.view.View.GONE
     }
 
     private fun handlePointer(change: PointerInputChange, isGrabbing: Boolean) {
