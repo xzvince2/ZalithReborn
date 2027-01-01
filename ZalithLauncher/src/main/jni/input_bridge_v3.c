@@ -472,6 +472,9 @@ void noncritical_send_mouse_button(__attribute__((unused)) JNIEnv* env, __attrib
 }
 
 void critical_send_screen_size(jint width, jint height) {
+    printf("GLFW: screen size %dx%d\n", width, height);
+    // A zero size makes Minecraft 26.2+ think it is minimized and stop showing frames
+    if (width <= 0 || height <= 0) return;
     pojav_environ->savedWidth = width;
     pojav_environ->savedHeight = height;
     // pojavInit pins the buffers to the starting size, so they have to follow later changes
