@@ -22,6 +22,7 @@ LOCAL_SRC_FILES := \
     framegen.c \
     bigcoreaffinity.c \
     egl_bridge.c \
+    frame_watch.c \
     ctxbridges/br_loader.c \
     ctxbridges/gl_bridge.c \
     ctxbridges/osm_bridge.c \

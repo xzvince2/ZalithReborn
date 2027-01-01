@@ -11,6 +11,7 @@
 
 #include <EGL/egl.h>
 #include <GL/osmesa.h>
+#include "frame_watch.h"
 #include "ctxbridges/egl_loader.h"
 #include "ctxbridges/osmesa_loader.h"
 #include "ctxbridges/renderer_config.h"
@@ -231,6 +232,7 @@ EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
 }
 
 EXTERNAL_API void pojavSwapBuffers() {
+    frame_watch_swapped();
     calculateFPS();
 
     static int logged;
@@ -255,6 +257,7 @@ EXTERNAL_API void pojavSwapBuffers() {
 void bigcore_apply_render_affinity(void);
 
 EXTERNAL_API void pojavMakeCurrent(void* window) {
+    if (window != NULL) frame_watch_start();
     bigcore_apply_render_affinity();
     if (pojav_environ->config_renderer == RENDERER_VK_ZINK
      || pojav_environ->config_renderer == RENDERER_GL4ES)
