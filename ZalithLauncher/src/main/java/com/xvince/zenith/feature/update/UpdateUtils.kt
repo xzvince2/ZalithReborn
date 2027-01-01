@@ -31,6 +31,8 @@ class UpdateUtils {
     companion object {
         @JvmField
         val sApkFile: File = File(PathManager.DIR_APP_CACHE, "cache.apk")
+        @JvmField
+        val sPatchFile: File = File(PathManager.DIR_APP_CACHE, "cache.patch")
         private var LAST_UPDATE_CHECK_TIME: Long = 0
 
         private const val URL_API_RELEASES = "https://api.github.com/repos/xzvince2/Zenith-Launcher/releases"
@@ -96,13 +98,17 @@ class UpdateUtils {
                         ?: names["ZenithLauncher-$version.apk"]
                         ?: continue
 
+                    val patch = names["${asset.getString("name").removeSuffix(".apk")}-from-${BuildConfig.VERSION_NAME}.patch"]
+
                     latest = LauncherVersion(
                         version,
                         if (release.isNull("body")) "" else release.getString("body"),
                         release.getString("published_at"),
                         asset.getString("browser_download_url"),
                         asset.getLong("size"),
-                        preRelease
+                        preRelease,
+                        patch?.getString("browser_download_url"),
+                        patch?.getLong("size") ?: 0
                     )
                 }
                 return latest

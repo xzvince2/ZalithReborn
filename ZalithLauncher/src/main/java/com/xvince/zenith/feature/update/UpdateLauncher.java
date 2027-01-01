@@ -38,6 +38,8 @@ public final class UpdateLauncher {
     private final Context context;
     private final LauncherVersion launcherVersion;
     private final String destinationFilePath;
+    private final boolean isPatch;
+    private final long downloadSize;
     private final Call call;
     private ProgressDialog dialog;
     private Timer timer;
@@ -47,12 +49,14 @@ public final class UpdateLauncher {
         this.context = context;
         this.launcherVersion = launcherVersion;
 
-        this.destinationFilePath = UpdateUtils.sApkFile.getAbsolutePath();
+        this.isPatch = launcherVersion.getPatchUrl() != null;
+        this.downloadSize = isPatch ? launcherVersion.getPatchSize() : launcherVersion.getFileSize();
+        this.destinationFilePath = (isPatch ? UpdateUtils.sPatchFile : UpdateUtils.sApkFile).getAbsolutePath();
         this.call = new OkHttpClient.Builder()
                 .writeTimeout(TIME_OUT.getFirst(), TIME_OUT.getSecond())
                 .build()
                 .newCall(
-                        UrlManager.createRequestBuilder(launcherVersion.getDownloadUrl()).build()
+                        UrlManager.createRequestBuilder(isPatch ? launcherVersion.getPatchUrl() : launcherVersion.getDownloadUrl()).build()
                 );
     }
 
@@ -60,12 +64,19 @@ public final class UpdateLauncher {
         this.call.enqueue(new Callback() {
             @Override
             public void onFailure(@NonNull Call call, @NonNull IOException e) {
+                if (isPatch && !isCanceled) {
+                    downloadFullApk(e);
+                    return;
+                }
                 UpdateUtils.showFailToast(context, context.getString(R.string.update_fail));
             }
 
             @Override
             public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
-                if (!response.isSuccessful()) {
+                if (!response.isSuccessful() && isPatch) {
+                    response.close();
+                    downloadFullApk(new IOException("Unexpected code " + response.code()));
+                } else if (!response.isSuccessful()) {
                     UpdateUtils.showFailToast(context, context.getString(R.string.update_fail_code, response.code()));
                     throw new IOException("Unexpected code " + response);
                 } else {
@@ -104,9 +115,9 @@ public final class UpdateLauncher {
                                 lastTime[0] = currentTime;
 
                                 String formattedDownloaded = formatFileSize(size);
-                                String totalSize = formatFileSize(launcherVersion.getFileSize());
+                                String totalSize = formatFileSize(downloadSize);
                                 handleDialog(dialog -> {
-                                    dialog.updateProgress(size, launcherVersion.getFileSize());
+                                    dialog.updateProgress(size, downloadSize);
                                     dialog.updateRate(rate > 0 ? rate : 0L);
                                     dialog.updateText(String.format(context.getString(R.string.update_downloading), formattedDownloaded, totalSize));
                                 });
@@ -131,10 +142,34 @@ public final class UpdateLauncher {
     }
 
     private void finish(File outputFile) {
-        handleDialog(Dialog::dismiss);
         timer.cancel();
+        if (isPatch) {
+            try {
+                PatchApplier.apply(new File(context.getApplicationInfo().sourceDir), outputFile, UpdateUtils.sApkFile);
+            } catch (Exception e) {
+                downloadFullApk(e);
+                return;
+            } finally {
+                FileUtils.deleteQuietly(outputFile);
+            }
+            outputFile = UpdateUtils.sApkFile;
+        }
+        handleDialog(Dialog::dismiss);
+        if (!isCanceled) UpdateUtils.installApk(context, outputFile);
+    }
 
-        UpdateUtils.installApk(context, outputFile);
+    /** The patch could not be used, for example because the installed APK is the universal one */
+    private void downloadFullApk(Exception reason) {
+        Logging.e("Update Launcher", "Could not update with the patch, downloading the APK", reason);
+        if (timer != null) timer.cancel();
+        handleDialog(Dialog::dismiss);
+        FileUtils.deleteQuietly(UpdateUtils.sPatchFile);
+        FileUtils.deleteQuietly(UpdateUtils.sApkFile);
+        if (isCanceled) return;
+        runInUIThread(() -> new UpdateLauncher(context, new LauncherVersion(
+                launcherVersion.getVersionName(), launcherVersion.getNotes(), launcherVersion.getPublishedAt(),
+                launcherVersion.getDownloadUrl(), launcherVersion.getFileSize(), launcherVersion.isPreRelease(),
+                null, 0)).start());
     }
 
     public void handleDialog(Consumer<ProgressDialog> func) {
@@ -146,6 +181,10 @@ public final class UpdateLauncher {
     private void handleDownloadError(Exception e) {
         if (isCanceled) {
             //已经取消了下载，不处理取消带来的任何异常
+            return;
+        }
+        if (isPatch) {
+            downloadFullApk(e);
             return;
         }
 
@@ -160,6 +199,7 @@ public final class UpdateLauncher {
         this.isCanceled = true;
         this.call.cancel();
         this.timer.cancel();
+        FileUtils.deleteQuietly(UpdateUtils.sPatchFile);
         FileUtils.deleteQuietly(UpdateUtils.sApkFile);
     }
 }

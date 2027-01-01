@@ -87,3 +87,24 @@ jobs:
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then PRE="--prerelease"; fi
           gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --verify-tag $PRE --title "$GITHUB_REF_NAME" --generate-notes || gh release view "$GITHUB_REF_NAME"
           gh release upload "$GITHUB_REF_NAME" ZalithLauncher/build/outputs/apk/release/*.apk --clobber
+
+      # Patches from the previous releases let the launcher download only what changed.
+      # A failure here only means a full download
+      - name: Attach update patches
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NEW=$(ls ZalithLauncher/build/outputs/apk/release/*.apk | head -1)
+          NAME=$(basename "$NEW" .apk)
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION%%-*}"
+          SUFFIX="${NAME#ZenithLauncher-$VERSION}"
+          for TAG in $(gh release list --exclude-drafts --limit 10 --json tagName --jq '.[].tagName' | grep -vx "$GITHUB_REF_NAME" | head -3); do
+            OLD="${TAG#v}"
+            OLD="${OLD%%-*}"
+            rm -rf old && mkdir old
+            gh release download "$TAG" --pattern "ZenithLauncher-$OLD$SUFFIX.apk" --dir old || continue
+            python3 scripts/make-patch.py old/*.apk "$NEW" "$NAME-from-$OLD.patch"
+            gh release upload "$GITHUB_REF_NAME" "$NAME-from-$OLD.patch" --clobber
+          done

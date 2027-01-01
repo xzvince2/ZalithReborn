@@ -40,7 +40,7 @@ class UpdateDialog(context: Context, private val launcherVersion: LauncherVersio
         binding.apply {
             versionName.text = StringUtils.insertSpace(context.getString(R.string.update_dialog_version), launcherVersion.versionName)
             updateTime.text = StringUtils.insertSpace(context.getString(R.string.update_dialog_time), StringUtils.formattingTime(launcherVersion.publishedAt))
-            fileSize.text = StringUtils.insertSpace(context.getString(R.string.update_dialog_file_size), formatFileSize(launcherVersion.fileSize))
+            fileSize.text = StringUtils.insertSpace(context.getString(R.string.update_dialog_file_size), formatFileSize(if (launcherVersion.patchUrl != null) launcherVersion.patchSize else launcherVersion.fileSize))
             versionType.text = StringUtils.insertSpace(context.getString(R.string.about_version_status), getVersionType())
 
             description.settings.javaScriptEnabled = false
