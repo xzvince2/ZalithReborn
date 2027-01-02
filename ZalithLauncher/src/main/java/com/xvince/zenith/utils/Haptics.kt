@@ -9,7 +9,11 @@ import com.xvince.zenith.setting.AllSettings
 object Haptics {
     @JvmStatic
     fun press(context: Context) {
-        if (!AllSettings.controlHaptics.getValue()) return
+        if (AllSettings.controlHaptics.getValue()) tick(context)
+    }
+
+    /** The tick itself, for things with their own on/off setting */
+    fun tick(context: Context) {
         val vibrator = context.getSystemService(Vibrator::class.java)?.takeIf { it.hasVibrator() } ?: return
         val strength = AllSettings.controlHapticStrength.getValue().coerceIn(1, 100)
         //Motors without amplitude control only get stronger with a longer pulse

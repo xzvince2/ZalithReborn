@@ -290,6 +290,27 @@ class AllSettings {
         val builtinKeyboardY = IntSettingUnit("builtinKeyboardY", 0)
 
         @JvmStatic
+        val builtinKeyboardPopup = BooleanSettingUnit("builtinKeyboardPopup", true)
+
+        @JvmStatic
+        val builtinKeyboardLongPress = BooleanSettingUnit("builtinKeyboardLongPress", true)
+
+        @JvmStatic
+        val builtinKeyboardAnimation = BooleanSettingUnit("builtinKeyboardAnimation", true)
+
+        @JvmStatic
+        val builtinKeyboardVibrate = BooleanSettingUnit("builtinKeyboardVibrate", false)
+
+        @JvmStatic
+        val builtinKeyboardDelay = IntSettingUnit("builtinKeyboardDelay", 350)
+
+        @JvmStatic
+        val builtinKeyboardHeight = IntSettingUnit("builtinKeyboardHeight", 100)
+
+        @JvmStatic
+        val builtinKeyboardWidth = IntSettingUnit("builtinKeyboardWidth", 68)
+
+        @JvmStatic
         val enableLogOutput = BooleanSettingUnit("enableLogOutput", false)
 
         @JvmStatic

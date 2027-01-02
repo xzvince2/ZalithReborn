@@ -814,4 +814,11 @@
     <string name="setting_driver_remove">Remove driver</string>
     <string name="setting_driver_remove_confirm">Delete the imported driver %s?</string>
     <string name="setting_driver_remove_none">There are no imported drivers to remove</string>
+    <string name="keyboard_popup">Show a popup on key press</string>
+    <string name="keyboard_long_press">Long press for more keys</string>
+    <string name="keyboard_animation">Animations</string>
+    <string name="keyboard_vibrate">Vibrate on key press</string>
+    <string name="keyboard_delay">Long press delay</string>
+    <string name="keyboard_height">Key height</string>
+    <string name="keyboard_width">Keyboard width</string>
 </resources>
