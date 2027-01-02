@@ -126,11 +126,11 @@ include $(BUILD_SHARED_LIBRARY)
 endif
 
 # Distant Horizons bundles a glibc build of its relocated zstd-jni, which cannot load on Android.
-# This is zstd-jni 1.6.0-3 (BSD, see zstd_dh/LICENSE) with the JNI names relocated to match,
+# This is zstd-jni 1.6.0-1 (BSD, see zstd_dh/LICENSE) with the JNI names relocated to match,
 # found through java.library.path before DH unpacks its own copy.
 include $(CLEAR_VARS)
 LOCAL_PATH := $(HERE_PATH)/zstd_dh
-LOCAL_MODULE := zstd-jni_dh-1.6.0
+LOCAL_MODULE := zstd-jni_dh-1.6.0-1
 LOCAL_C_INCLUDES := $(LOCAL_PATH) $(LOCAL_PATH)/common
 LOCAL_SRC_FILES := $(patsubst $(LOCAL_PATH)/%,%,$(wildcard $(LOCAL_PATH)/*.c $(LOCAL_PATH)/common/*.c \
     $(LOCAL_PATH)/compress/*.c $(LOCAL_PATH)/decompress/*.c $(LOCAL_PATH)/dictBuilder/*.c))
