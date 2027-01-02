@@ -1,14 +1,14 @@
 package com.xvince.zenith.ui.dialog
 
-import android.app.AlertDialog
+import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.content.Context
 import android.text.InputType
 import android.view.Gravity
+import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.RadioButton
-import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
@@ -54,13 +54,15 @@ object LaunchOptionDialogs {
                 setOnClickListener { addRow("", "") }
             })
         }
-        val dialog = AlertDialog.Builder(context)
+        val dialog = MaterialAlertDialogBuilder(context)
             .setTitle(R.string.setting_env_title)
             .setView(ScrollView(context).apply { addView(content) })
             .setPositiveButton(android.R.string.ok, null)
             .setNegativeButton(android.R.string.cancel, null)
             .create()
         dialog.show()
+        //Room for two text fields side by side
+        dialog.window?.setLayout((context.resources.displayMetrics.widthPixels * 0.8f).toInt(), WindowManager.LayoutParams.WRAP_CONTENT)
         //Set after showing, so a bad name keeps the dialog open
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val table = LinkedHashMap<String, String>()
@@ -95,18 +97,11 @@ object LaunchOptionDialogs {
             val found = runtimes.filter { it.versionString != null }
                 .associateWith { GarbageCollector.availableIn(it) }
             TaskExecutors.runInUIThread {
-                val group = RadioGroup(context).apply { setPadding(context.dp(20), context.dp(8), context.dp(20), 0) }
-                var dialog: AlertDialog? = null
+                val ids = ArrayList<String>()
+                val labels = ArrayList<String>()
                 fun add(id: String, label: String) {
-                    group.addView(RadioButton(context).apply {
-                        text = label
-                        isChecked = id == current
-                        setPadding(context.dp(4), context.dp(8), 0, context.dp(8))
-                        setOnClickListener {
-                            onSelect(id)
-                            dialog?.dismiss()
-                        }
-                    })
+                    ids.add(id)
+                    labels.add(label)
                 }
                 if (allowFollow) add("", context.getString(R.string.generic_default))
                 GarbageCollector.entries.forEach { collector ->
@@ -118,10 +113,14 @@ object LaunchOptionDialogs {
                         add(collector.id, "${context.getString(collector.title)}  (Java ${versions.joinToString()})")
                     }
                 }
-                dialog = AlertDialog.Builder(context)
+                //The same list dialog the other settings use
+                MaterialAlertDialogBuilder(context)
                     .setTitle(R.string.setting_gc_title)
-                    .setView(ScrollView(context).apply { addView(group) })
-                    .setNegativeButton(android.R.string.cancel, null)
+                    .setSingleChoiceItems(labels.toTypedArray(), ids.indexOf(current)) { dialog, which ->
+                        onSelect(ids[which])
+                        dialog.dismiss()
+                    }
+                    .setPositiveButton(android.R.string.cancel, null)
                     .show()
             }
         }

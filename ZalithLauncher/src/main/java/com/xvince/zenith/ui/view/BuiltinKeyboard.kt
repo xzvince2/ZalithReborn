@@ -1,7 +1,7 @@
 package com.xvince.zenith.ui.view
 
 import android.annotation.SuppressLint
-import android.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -408,7 +408,7 @@ class BuiltinKeyboard(context: Context) : LinearLayout(context) {
         slider(R.string.keyboard_delay, " ms", AllSettings.builtinKeyboardDelay, 150, 800)
         slider(R.string.keyboard_height, "%", AllSettings.builtinKeyboardHeight, 70, 140)
         slider(R.string.keyboard_width, "%", AllSettings.builtinKeyboardWidth, 45, 100)
-        AlertDialog.Builder(context)
+        MaterialAlertDialogBuilder(context)
             .setTitle(R.string.setting_builtin_keyboard_title)
             .setView(ScrollView(context).apply { addView(content) })
             .setPositiveButton(android.R.string.ok, null)
