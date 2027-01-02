@@ -32,6 +32,7 @@ import com.xvince.zenith.setting.AllSettings.Companion.versionIsolation
 import com.xvince.zenith.task.Task
 import com.xvince.zenith.task.TaskExecutors.Companion.getAndroidUI
 import com.xvince.zenith.ui.dialog.TipDialog
+import com.xvince.zenith.ui.dialog.LaunchOptionDialogs
 import com.xvince.zenith.ui.subassembly.adapter.ObjectSpinnerAdapter
 import com.xvince.zenith.utils.ZHTools
 import com.xvince.zenith.utils.file.FileTools.Companion.copyFileInBackground
@@ -112,6 +113,21 @@ class VersionConfigFragment : FragmentWithAnim(R.layout.fragment_version_config)
             }
             jvmArgsEdit.doAfterTextChanged { text ->
                 mTempConfig?.setJavaArgs(getEditableValue(text))
+            }
+
+            environmentButton.setOnClickListener {
+                val config = mTempConfig ?: return@setOnClickListener
+                LaunchOptionDialogs.environment(requireContext(), config.getEnvironment()) { config.setEnvironment(it) }
+            }
+            garbageCollectorButton.setOnClickListener {
+                val config = mTempConfig ?: return@setOnClickListener
+                //Only this instance's Java when one is chosen, otherwise any installed one may be used
+                val all = MultiRTUtils.getRuntimes()
+                val chosen = config.getJavaDir().removePrefix(Tools.LAUNCHERPROFILES_RTPREFIX)
+                val runtimes = all.filter { it.name == chosen }.ifEmpty { all }
+                LaunchOptionDialogs.garbageCollector(
+                    requireContext(), runtimes, config.getGarbageCollector(), true
+                ) { config.setGarbageCollector(it) }
             }
 
             val totalRam = Tools.getTotalDeviceMemory(requireContext())

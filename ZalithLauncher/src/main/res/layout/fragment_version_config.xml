@@ -255,6 +255,28 @@
                         android:textSize="@dimen/_13ssp" />
 
                     <TextView
+                        android:id="@+id/environment_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:background="@drawable/background_item"
+                        android:padding="@dimen/padding_heavy"
+                        android:text="@string/setting_env_title"
+                        android:textColor="@color/black_or_white"
+                        android:textSize="@dimen/_13ssp" />
+
+                    <TextView
+                        android:id="@+id/garbage_collector_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:background="@drawable/background_item"
+                        android:padding="@dimen/padding_heavy"
+                        android:text="@string/setting_gc_title"
+                        android:textColor="@color/black_or_white"
+                        android:textSize="@dimen/_13ssp" />
+
+                    <TextView
                         android:id="@+id/ram_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

@@ -25,6 +25,10 @@ class VersionConfig(private var versionPath: File) : Parcelable {
     private var customInfo: String = ""
     /** MB, 0 follows the launcher setting */
     private var ramAllocation: Int = 0
+    /** NAME=value lines, added over the launcher's */
+    private var environment: String = ""
+    /** Empty follows the launcher setting */
+    private var garbageCollector: String = ""
 
     constructor(
         filePath: File,
@@ -36,7 +40,9 @@ class VersionConfig(private var versionPath: File) : Parcelable {
         control: String = "",
         customPath: String = "",
         customInfo: String = "",
-        ramAllocation: Int = 0
+        ramAllocation: Int = 0,
+        environment: String = "",
+        garbageCollector: String = ""
     ) : this(filePath) {
         this.isolationType = isolationType
         this.javaDir = javaDir
@@ -47,6 +53,8 @@ class VersionConfig(private var versionPath: File) : Parcelable {
         this.customPath = customPath
         this.customInfo = customInfo
         this.ramAllocation = ramAllocation
+        this.environment = environment
+        this.garbageCollector = garbageCollector
     }
 
     fun copy(): VersionConfig = VersionConfig(versionPath,
@@ -58,7 +66,9 @@ class VersionConfig(private var versionPath: File) : Parcelable {
         getStringNotNull(control),
         getStringNotNull(customPath),
         getStringNotNull(customInfo),
-        ramAllocation
+        ramAllocation,
+        getStringNotNull(environment),
+        getStringNotNull(garbageCollector)
     )
 
     fun save() {
@@ -131,6 +141,14 @@ class VersionConfig(private var versionPath: File) : Parcelable {
 
     fun setRamAllocation(ramAllocation: Int) { this.ramAllocation = ramAllocation }
 
+    fun getEnvironment(): String = getStringNotNull(environment)
+
+    fun setEnvironment(environment: String) { this.environment = environment }
+
+    fun getGarbageCollector(): String = getStringNotNull(garbageCollector)
+
+    fun setGarbageCollector(garbageCollector: String) { this.garbageCollector = garbageCollector }
+
     /** What the game is actually launched with */
     fun getEffectiveRamAllocation(): Int =
         if (ramAllocation > 0) ramAllocation else AllSettings.ramAllocation.value.getValue()
@@ -144,7 +162,9 @@ class VersionConfig(private var versionPath: File) : Parcelable {
                 this.getControl() == otherConfig.getControl() &&
                 this.getCustomPath() == otherConfig.getCustomPath() &&
                 this.getCustomInfo() == otherConfig.getCustomInfo() &&
-                this.getRamAllocation() == otherConfig.getRamAllocation())
+                this.getRamAllocation() == otherConfig.getRamAllocation() &&
+                this.getEnvironment() == otherConfig.getEnvironment() &&
+                this.getGarbageCollector() == otherConfig.getGarbageCollector())
     }
 
     private fun getIsolationTypeNotNull(type: IsolationType?) = type ?: IsolationType.FOLLOW_GLOBAL
@@ -162,6 +182,8 @@ class VersionConfig(private var versionPath: File) : Parcelable {
         dest.writeString(getStringNotNull(customPath))
         dest.writeString(getStringNotNull(customInfo))
         dest.writeInt(ramAllocation)
+        dest.writeString(getStringNotNull(environment))
+        dest.writeString(getStringNotNull(garbageCollector))
     }
 
     companion object CREATOR : Parcelable.Creator<VersionConfig> {
@@ -182,7 +204,8 @@ class VersionConfig(private var versionPath: File) : Parcelable {
             val customPath = parcel.readString().orEmpty()
             val customInfo = parcel.readString().orEmpty()
             val ramAllocation = parcel.readInt()
-            return VersionConfig(versionPath, isolationType, javaDir, javaArgs, renderer, driver, control, customPath, customInfo, ramAllocation)
+            return VersionConfig(versionPath, isolationType, javaDir, javaArgs, renderer, driver, control, customPath, customInfo, ramAllocation,
+                parcel.readString().orEmpty(), parcel.readString().orEmpty())
         }
 
         override fun newArray(size: Int): Array<VersionConfig?> {

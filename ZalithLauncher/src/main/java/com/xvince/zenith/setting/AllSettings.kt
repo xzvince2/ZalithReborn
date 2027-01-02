@@ -147,6 +147,12 @@ class AllSettings {
         val javaArgs = StringSettingUnit("javaArgs", "")
 
         @JvmStatic
+        val environmentVariables = StringSettingUnit("environmentVariables", "")
+
+        @JvmStatic
+        val garbageCollector = StringSettingUnit("garbageCollector", "default")
+
+        @JvmStatic
         val ramAllocation = lazy {
             //涉及到Context初始化，需要进行懒加载
             IntSettingUnit("allocation", LauncherPreferences.findBestRAMAllocation(ContextExecutor.getApplication()))

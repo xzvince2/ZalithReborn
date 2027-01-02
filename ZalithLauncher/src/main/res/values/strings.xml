@@ -821,4 +821,17 @@
     <string name="keyboard_delay">Long press delay</string>
     <string name="keyboard_height">Key height</string>
     <string name="keyboard_width">Keyboard width</string>
+    <string name="setting_env_title">Environment variables</string>
+    <string name="setting_env_desc">Variables set before the game starts. An instance can add its own, which win over these</string>
+    <string name="env_name">Name</string>
+    <string name="env_value">Value</string>
+    <string name="env_add">Add variable</string>
+    <string name="env_bad_name">Not a valid variable name: %1$s</string>
+    <string name="setting_gc_title">Garbage collector</string>
+    <string name="setting_gc_desc">How Java frees memory. Only collectors your Java runtimes include are listed; Shenandoah and ZGC may not start on some devices</string>
+    <string name="gc_default">Default (leave as is)</string>
+    <string name="gc_g1">G1GC</string>
+    <string name="gc_shenandoah">Shenandoah</string>
+    <string name="gc_zgc">ZGC (non-generational)</string>
+    <string name="gc_zgc_generational">ZGC (generational)</string>
 </resources>

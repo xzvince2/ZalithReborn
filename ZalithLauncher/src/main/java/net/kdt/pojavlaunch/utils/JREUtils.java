@@ -1,5 +1,7 @@
 package net.kdt.pojavlaunch.utils;
 
+import com.xvince.zenith.feature.version.GarbageCollector;
+import com.xvince.zenith.feature.version.EnvironmentTable;
 import com.xvince.zenith.feature.version.VersionConfig;
 import static com.xvince.zenith.utils.path.PathManager.DIR_NATIVE_LIB;
 import static net.kdt.pojavlaunch.Architecture.ARCH_X86;
@@ -371,6 +373,12 @@ public final class JREUtils {
             envMap.put("ZALITH_VERSION_CODE", String.valueOf(ZHTools.getVersionCode()));
         }
 
+        //The player's tables come last so they win; the instance's over the launcher's
+        envMap.putAll(EnvironmentTable.parse(AllSettings.getEnvironmentVariables().getValue()));
+        if (gameVersion != null) {
+            envMap.putAll(EnvironmentTable.parse(gameVersion.getVersionConfig().getEnvironment()));
+        }
+
         for (Map.Entry<String, String> env : envMap.entrySet()) {
             Logger.appendToLog("Added custom env: " + env.getKey() + "=" + env.getValue());
             try {
@@ -407,6 +415,23 @@ public final class JREUtils {
         } catch (NumberFormatException e) {
             return cores;
         }
+    }
+
+    /** A chosen collector replaces any in the arguments; one this Java lacks is left alone */
+    private static void applyGarbageCollector(Version gameVersion, String runtimeHome, int javaVersion, List<String> args) {
+        String id = gameVersion.getVersionConfig().getGarbageCollector();
+        if (id.isEmpty()) id = AllSettings.getGarbageCollector().getValue();
+        GarbageCollector collector = GarbageCollector.fromId(id);
+        if (collector == GarbageCollector.DEFAULT) return;
+        Runtime runtime = MultiRTUtils.forceReread(new File(runtimeHome).getName());
+        if (!GarbageCollector.Companion.availableIn(runtime).contains(collector)) {
+            Logger.appendToLog("This Java runtime has no " + collector + ", keeping its default collector");
+            return;
+        }
+        for (int i = args.size() - 1; i >= 0; i--) {
+            if (args.get(i).matches("-XX:[+-](Use\\w*GC|ZGenerational)")) args.remove(i);
+        }
+        args.addAll(collector.args(javaVersion));
     }
 
     /** JVM flags of the chosen profile */
@@ -485,6 +510,7 @@ public final class JREUtils {
         userArgs.add("-XX:ActiveProcessorCount=" + javaThreadCount());
 
         userArgs.addAll(JVMArgs);
+        if (gameVersion != null) applyGarbageCollector(gameVersion, runtimeHome, javaVersion, userArgs);
         //First, so the user's own arguments win
         if (gameVersion != null) userArgs.addAll(0, profileArgs(javaVersion, userArgs));
         activity.runOnUiThread(() -> Toast.makeText(activity, activity.getString(R.string.autoram_info_msg, VersionConfig.currentRamAllocation()), Toast.LENGTH_SHORT).show());

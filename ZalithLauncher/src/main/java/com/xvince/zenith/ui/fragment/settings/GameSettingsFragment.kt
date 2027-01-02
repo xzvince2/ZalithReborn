@@ -14,6 +14,8 @@ import com.xvince.zenith.R
 import com.xvince.zenith.databinding.SettingsFragmentGameBinding
 import com.xvince.zenith.setting.AllSettings
 import com.xvince.zenith.task.TaskExecutors
+import com.xvince.zenith.ui.dialog.LaunchOptionDialogs
+import net.kdt.pojavlaunch.multirt.MultiRTUtils
 import com.xvince.zenith.ui.fragment.settings.wrapper.BaseSettingsWrapper
 import com.xvince.zenith.ui.fragment.settings.wrapper.EditTextSettingsWrapper
 import com.xvince.zenith.ui.fragment.settings.wrapper.ListSettingsWrapper
@@ -136,6 +138,18 @@ class GameSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragment
             binding.javaArgsLayout,
             binding.javaArgsEdittext
         )
+
+        BaseSettingsWrapper(context, binding.environmentLayout) {
+            LaunchOptionDialogs.environment(requireContext(), AllSettings.environmentVariables.getValue()) {
+                AllSettings.environmentVariables.put(it).save()
+            }
+        }
+
+        BaseSettingsWrapper(context, binding.garbageCollectorLayout) {
+            LaunchOptionDialogs.garbageCollector(
+                requireContext(), MultiRTUtils.getRuntimes(), AllSettings.garbageCollector.getValue(), false
+            ) { AllSettings.garbageCollector.put(it).save() }
+        }
 
         val deviceRam = Tools.getTotalDeviceMemory(context)
         val maxRAM = if (Architecture.is32BitsDevice() || deviceRam < 2048) min(
