@@ -145,6 +145,20 @@ class GameSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragment
             }
         }
 
+        ListSettingsWrapper(
+            context,
+            AllSettings.jvmProfile,
+            binding.jvmProfileLayout,
+            binding.jvmProfileTitle,
+            binding.jvmProfileValue,
+            arrayOf(
+                getString(R.string.generic_default),
+                getString(R.string.jvm_profile_smooth),
+                getString(R.string.jvm_profile_low_memory)
+            ),
+            arrayOf("default", "smooth", "low_memory")
+        )
+
         BaseSettingsWrapper(context, binding.garbageCollectorLayout) {
             LaunchOptionDialogs.garbageCollector(
                 requireContext(), MultiRTUtils.getRuntimes(), AllSettings.garbageCollector.getValue(), false

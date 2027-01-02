@@ -263,71 +263,6 @@
             </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             <com.xvince.zenith.ui.layout.AnimRelativeLayout
-                android:id="@+id/customResolution_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_16sdp">
-
-                <TextView
-                    android:id="@+id/customResolution_title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_alignParentEnd="true"
-                    android:text="@string/custom_resolution"
-                    android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_14ssp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/customResolution_value"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/customResolution_title"
-                    android:layout_alignParentStart="true"
-                    android:layout_alignParentEnd="true"
-                    android:text="@string/custom_resolution_off" />
-            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
-
-            <com.xvince.zenith.ui.layout.AnimRelativeLayout
-                android:id="@+id/keepAspectRatio_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/ripple_rounded"
-                android:padding="@dimen/_16sdp">
-
-                <TextView
-                    android:id="@+id/keepAspectRatio_title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:layout_toStartOf="@+id/keepAspectRatio"
-                    android:text="@string/custom_resolution_keep_aspect"
-                    android:textColor="@color/black_or_white"
-                    android:textSize="@dimen/_14ssp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/keepAspectRatio_summary"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/keepAspectRatio_title"
-                    android:layout_alignParentStart="true"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:layout_toStartOf="@+id/keepAspectRatio"
-                    android:text="@string/overlay_aspect_desc" />
-
-                <Switch
-                    android:id="@+id/keepAspectRatio"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
-            </com.xvince.zenith.ui.layout.AnimRelativeLayout>
-
-            <com.xvince.zenith.ui.layout.AnimRelativeLayout
                 android:id="@+id/ignoreNotch_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -464,6 +399,73 @@
                     android:layout_marginEnd="@dimen/_12sdp"
                     android:background="@drawable/background_text"
                     tools:text="0" />
+
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout
+                    android:layout_below="@id/resolutionRatio_value"
+                    android:id="@+id/customResolution_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/ripple_rounded"
+                    android:padding="@dimen/_16sdp">
+
+                    <TextView
+                        android:id="@+id/customResolution_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentEnd="true"
+                        android:text="@string/custom_resolution"
+                        android:textColor="@color/black_or_white"
+                        android:textSize="@dimen/_14ssp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/customResolution_value"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/customResolution_title"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentEnd="true"
+                        android:text="@string/custom_resolution_off" />
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
+
+                <com.xvince.zenith.ui.layout.AnimRelativeLayout
+                    android:layout_below="@id/customResolution_layout"
+                    android:id="@+id/keepAspectRatio_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/ripple_rounded"
+                    android:padding="@dimen/_16sdp">
+
+                    <TextView
+                        android:id="@+id/keepAspectRatio_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_toStartOf="@+id/keepAspectRatio"
+                        android:text="@string/custom_resolution_keep_aspect"
+                        android:textColor="@color/black_or_white"
+                        android:textSize="@dimen/_14ssp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/keepAspectRatio_summary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/keepAspectRatio_title"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_toStartOf="@+id/keepAspectRatio"
+                        android:text="@string/overlay_aspect_desc" />
+
+                    <Switch
+                        android:id="@+id/keepAspectRatio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true" />
+                </com.xvince.zenith.ui.layout.AnimRelativeLayout>
             </com.xvince.zenith.ui.layout.AnimRelativeLayout>
 
             <com.xvince.zenith.ui.layout.AnimRelativeLayout

@@ -143,6 +143,12 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
     private fun showResolution() {
         val value = AllSettings.customResolution.getValue()
         binding.customResolutionValue.text = value.ifEmpty { getString(R.string.custom_resolution_off) }
+        //A custom size replaces the scale, so the slider does nothing while one is set
+        val custom = value.isNotEmpty()
+        binding.resolutionRatio.isEnabled = !custom
+        listOf(binding.resolutionRatio, binding.resolutionRatioPreview, binding.resolutionRatioValue)
+            .forEach { it.alpha = if (custom) 0.4f else 1f }
+        binding.keepAspectRatioLayout.visibility = if (custom) View.VISIBLE else View.GONE
     }
 
     private fun chooseResolution() {
@@ -244,7 +250,6 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
 
         binding.driverDownload.setOnClickListener { ZHTools.openLink(context, UrlManager.URL_FCL_DRIVER_PLUGIN) }
 
-        showResolution()
         BaseSettingsWrapper(context, binding.customResolutionLayout) { chooseResolution() }
         SwitchSettingsWrapper(
             context,
@@ -352,6 +357,8 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
         }
 
         changeResolutionRatioPreview(AllSettings.resolutionRatio.getValue())
+        //After the slider is set up
+        showResolution()
         computeVisibility()
     }
 

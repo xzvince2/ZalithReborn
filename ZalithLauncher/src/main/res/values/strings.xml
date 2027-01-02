@@ -510,7 +510,7 @@
     <string name="setting_mesa_glthread_title">Multithreaded GL (Zink)</string>
     <string name="setting_mesa_glthread_desc">May raise FPS with Zink renderers. Turn it off if you see glitches or crashes.</string>
     <string name="setting_jvm_profile_title">JVM Profile</string>
-    <string name="setting_jvm_profile_desc">How Java manages memory. Smooth aims for fewer stutters, Low memory takes less RAM but may pause longer.</string>
+    <string name="setting_jvm_profile_desc">How Java manages memory. Smooth aims for fewer stutters, Low memory takes less RAM but may pause longer. Choosing a garbage collector below overrides the one this picks.</string>
     <string name="jvm_profile_smooth">Smooth</string>
     <string name="jvm_profile_low_memory">Low memory</string>
     <string name="setting_core_affinity_title">Core Affinity</string>

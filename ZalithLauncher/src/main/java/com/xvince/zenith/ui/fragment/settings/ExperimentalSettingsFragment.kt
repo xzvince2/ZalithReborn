@@ -67,20 +67,6 @@ class ExperimentalSettingsFragment :
 
         ListSettingsWrapper(
             context,
-            AllSettings.jvmProfile,
-            binding.jvmProfileLayout,
-            binding.jvmProfileTitle,
-            binding.jvmProfileValue,
-            arrayOf(
-                getString(R.string.generic_default),
-                getString(R.string.jvm_profile_smooth),
-                getString(R.string.jvm_profile_low_memory)
-            ),
-            arrayOf("default", "smooth", "low_memory")
-        )
-
-        ListSettingsWrapper(
-            context,
             AllSettings.coreAffinity,
             binding.coreAffinityLayout,
             binding.coreAffinityTitle,
