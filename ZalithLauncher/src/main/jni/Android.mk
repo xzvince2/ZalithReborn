@@ -130,8 +130,7 @@ endif
 # found through java.library.path before DH unpacks its own copy.
 include $(CLEAR_VARS)
 LOCAL_PATH := $(HERE_PATH)/zstd_dh
-LOCAL_MODULE := zstd-jni_dh
-LOCAL_MODULE_FILENAME := libzstd-jni_dh-1.6.0
+LOCAL_MODULE := zstd-jni_dh-1.6.0
 LOCAL_C_INCLUDES := $(LOCAL_PATH) $(LOCAL_PATH)/common
 LOCAL_SRC_FILES := $(patsubst $(LOCAL_PATH)/%,%,$(wildcard $(LOCAL_PATH)/*.c $(LOCAL_PATH)/common/*.c \
     $(LOCAL_PATH)/compress/*.c $(LOCAL_PATH)/decompress/*.c $(LOCAL_PATH)/dictBuilder/*.c))
